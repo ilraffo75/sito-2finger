@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ceneri – Racconti – 2finger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="reader.css">
+</head>
+<body data-accent="blue">
+
+<!-- Barra superiore (link + controlli) generata dal motore -->
+<div id="topbarSlot"></div>
+
+<!-- Menu dei capitoli -->
+<div id="chapterMenu" class="wrap">
+  <h1 class="menu-title" id="storyTitle"></h1>
+  <p class="menu-sub" id="storySub"></p>
+  <p class="menu-intro" id="storyIntro"></p>
+  <ul class="chapter-list" id="chapterList"></ul>
+</div>
+
+<!-- Lettore capitolo -->
+<div id="reader" class="wrap">
+  <div class="ch-header">
+    <div class="ch-eyebrow" id="chEyebrow">Capitolo I</div>
+    <h2 class="ch-title" id="chTitle"></h2>
+    <div class="ch-divider"></div>
+  </div>
+  <div class="ch-body" id="chBody"></div>
+  <div class="ch-nav">
+    <button class="nav-btn" id="prevBtn" onclick="prevChapter()">← Precedente</button>
+    <button class="nav-btn center" onclick="showChapterMenu()">Indice capitoli</button>
+    <button class="nav-btn" id="nextBtn" onclick="nextChapter()">Successivo →</button>
+  </div>
+</div>
+
+<!-- Blocco voto a stelle (appare solo sull'ultimo capitolo) -->
+<div id="voteBox" class="wrap vote-box" style="display:none;"></div>
+
+<!-- Il motore condiviso -->
+<script src="reader.js"></script>
+
+<!-- ═══════════════════════════════════════════════════════════
+     DATI DEL RACCONTO — modifica SOLO da qui in giù per un nuovo racconto
+     STORY DATA — to create a new story, copy this file and edit only below
+     ═══════════════════════════════════════════════════════════ -->
+<script>
+const story = {
+  title: "Ceneri",
+  storyId: "ceneri",
+  author: "Raffaele \"2finger\" Bonfanti",
+  intro: "Berlino, aprile 1945. Il Reich è in fiamme e il führer prepara la sua uscita di scena curando ogni dettaglio. Un finale alternativo basato su fatti storici reali.",
+  chapters: [
+    {
+        "title": "L'ultima passeggiata",
+        "paragraphs": [
+            "<strong class=\"meter\">Berlino, 29 aprile 1945 — ore 18:30</strong>",
+            "L'aria serale di quegli ultimi giorni di aprile cominciava a essere piacevolmente tiepida, e lui portò volentieri a passeggio il suo pastore tedesco nel grande giardino adiacente agli uffici.",
+            "Decise di fare un ultimo giro verso l'enorme costruzione dove lavorava: alte colonne e lunghi corridoi a volta, statue scure e muscolose in posizione guardinga, inanimate ma intimidatrici, come se la sola fierezza della posa bastasse a tenere lontano qualunque malintenzionato da porte e finestre di quell'immensa magione. L'emblema che il mondo intero conosceva svettava su bandiere e stendardi, onnipresente su tutto il palazzo. Il simbolo che aveva portato con orgoglio per tutti quegli anni…",
+            "Un boato, seguito dal guaito della cagna, lo riportò al presente.",
+            "«Hai ragione, Blondi. Meglio rientrare, le esplosioni sono sempre più vicine.»",
+            "Tirò con decisione il guinzaglio e tornò verso il giardino, dove lo attendevano sua moglie e due soldati, fermi a qualche passo da lei.",
+            "«Giù è tutto pronto. Quando vuoi, possiamo andare» sussurrò la giovane moglie, lanciando subito dopo un'occhiata di sottecchi alla cagna, come a dire: <em>deve proprio venire anche lei?</em>",
+            "«Bene» rispose il marito, abbassandosi ad accarezzare Blondi. Il gesto diceva: <em>certo, senza di lei non mi muovo.</em>",
+            "Entrati nel rifugio, camminarono dritti verso i loro alloggi evitando gli sguardi dei presenti. Lui era stato chiaro: nessuno doveva sapere dei loro piani. Neppure quelli che avevano ricevuto istruzioni dettagliate su come comportarsi il giorno seguente, una volta entrati nelle loro stanze. Persone fidate, che avevano vissuto con loro per anni e con le quali avevano condiviso ogni cosa. Ma c'era troppo in ballo.",
+            "Seduti soli a tavola, lui le chiese di ripetere per filo e per segno i piani dell'indomani. A ogni minimo accenno di incertezza la fulminava con lo sguardo. Finito il riepilogo, lei disse soddisfatta: «Adesso mangiamo…»",
+            "La guardò in silenzio, severo, e la fece sentire in colpa prima ancora di aprire bocca.",
+            "«Mangiamo?» sibilò. «Domani ci giochiamo tutto in poche manciate di minuti. Minuti cruciali, studiati secondo per secondo. Un solo errore, un solo gesto sbagliato, e non ci sarà una seconda occasione. E tu mi vieni a dire di mangiare?» La voce era salita parecchio, quasi fuori controllo. «Ti farei ripetere la lezione altre mille volte, se necessario!» concluse pestando entrambe le mani sul tavolo e facendo tremare piatti e posate.",
+            "Blondi alzò lo sguardo dalla ciotola, lì accanto, osservò il padrone per qualche secondo, poi tornò al suo cibo di prima scelta.",
+            "I cinque secondi di silenzio che seguirono sembrarono cinque minuti.",
+            "«Scusa. Hai ragione» ammise la moglie.",
+            "«Bene» proseguì lui. «<em>Adesso</em> mangiamo. E dopo andiamo a vedere un film, prima di riposare.» Il tono era tornato normale, il comportamento premuroso e amorevole di sempre.",
+            "Lei era abituata a quei cambi d'umore repentini. Capiva la responsabilità che portava sulle spalle e lo ringraziò in silenzio di poter fare parte dei suoi piani. Con gli altri lui doveva essere soltanto il leader; con lei divideva segreti che non aveva mai confidato a nessuno. Ogni tanto quel lato oscuro saltava fuori anche quando erano soli, come poco prima, ma solo quando il discorso toccava i piani a cui aveva dedicato la vita. Nei rari momenti di quotidianità la guardava ancora come le prime volte che si erano conosciuti.",
+            "Finita la cena si sedettero sul divano a guardare un film su Sherlock Holmes, forse per la decima volta. Poi andarono a letto, e consumarono sotto le coperte la loro prima notte di nozze."
+        ]
+    },
+    {
+        "title": "L'addio",
+        "paragraphs": [
+            "<strong class=\"meter\">Berlino, 30 aprile 1945 — ore 15:00</strong>",
+            "Nel lungo corridoio sotterraneo, le persone rimaste attesero in fila per dare l'ultimo saluto al capo che per tanti anni avevano appoggiato e servito. Alcuni piangevano apertamente, altri in rigoroso silenzio. L'aria era tesa. Un funerale sarebbe stato meno deprimente: a un funerale si accompagna il defunto, già nella bara, sottoterra. Quello, invece, era come sotterrare una persona ancora viva.",
+            "Con sguardo fiero e la moglie al fianco, il leader fece i suoi addii, ringraziò tutti per la devozione alla causa e strinse le mani a uno a uno. Poi entrò nei suoi alloggi e chiuse la porta dietro di sé.",
+            "La fila impiegò un po' a sciogliersi, come se, restando immobili nella precisa posizione in cui avevano ricevuto l'ultimo saluto, il leader non avrebbe mai varcato quella soglia.",
+            "Nel giro di una decina di minuti rimasero in pochi davanti alla porta. Nessuno sapeva cosa sarebbe accaduto di lì a poco, e ogni minimo rumore li faceva sobbalzare.",
+            "Poi un gran botto li sollevò da terra di parecchi centimetri per lo spavento: un colpo di pistola, secco, dall'interno della stanza.",
+            "Si guardarono in faccia stupiti, come se non si aspettassero un simile frastuono. Passò più di un minuto prima che qualcuno trovasse il coraggio di bussare. Nessuna risposta. Uno dei presenti prese fiato e aprì.",
+            "Lo spettacolo era da far gelare il sangue — non tanto per la scena cruenta, quanto per le persone che la stavano rappresentando: il loro leader e la sua signora, accasciati vicini sul divano, entrambi morti. Per avvelenamento lei; per un colpo di pistola alla testa, e la fiala di cianuro ancora fra i denti, lui.",
+            "I presenti si irrigidirono davanti a quell'orrore e, come gesto estremo di rispetto, alzarono il braccio destro e con la mano tesa urlarono in coro:",
+            "<strong class=\"meter\">«Heil, mein Führer!»</strong>"
+        ]
+    },
+    {
+        "title": "L'ultimo brindisi",
+        "paragraphs": [
+            "<strong class=\"meter\">Berlino, 2 maggio 1945 — ore 11:00</strong>",
+            "All'esterno del Führerbunker, gli uomini incaricati di eseguire gli ultimi ordini ricevuti dal loro leader stavano finendo di nasconderne le prove. Le esplosioni erano ormai costanti e assordanti; restare in superficie era diventato un azzardo.",
+            "Il comandante Wilhelm Burgdorf, primo assistente del führer, ordinò agli altri tre soldati di rientrare. Il compito era assolto: adesso ognuno poteva decidere della propria vita. L'Armata Rossa sarebbe entrata a momenti, e l'ultimo battaglione delle SS che ancora combatteva strenuamente in superficie, ignaro di tutto, avrebbe resistito un'ora, forse due.",
+            "Tornato nel bunker, si sedette accanto al suo amico, il generale Krebs.",
+            "«Hans» salutò, appoggiando sul tavolo due bicchieri e una bottiglia di scotch. «Ce lo facciamo, un ultimo goccio?»",
+            "«Volentieri, Wilh. Versa, e riempi tutto il bicchiere.»",
+            "Il comandante li riempì fino all'orlo e, nel sollevarli, ne rovesciarono buona parte sul tavolo: avevano le mani che tremavano. Si guardarono in faccia e scoppiarono a ridere, versando altro liquore per terra. L'alcool non era ancora entrato in circolo, e sembravano già ubriachi. Era il nervosismo di quei giorni. Era un futuro rimasto senza scopo.",
+            "Ripensarono a quello che era successo due giorni prima.",
+            "Erano stati loro due i primi a entrare nella stanza. Loro i primi a vedere il leader riverso senza vita sul divano, la testa capovolta all'indietro. Avevano assistito a visioni e morti ben peggiori, ma Hitler non meritava una fine simile. Lui avrebbe dovuto sopravvivere: era lui la loro ragione di vita.",
+            "Dopo qualche secondo di silenziosa ammirazione per l'eccellente ruolo di capo che aveva svolto, gli avevano reso il saluto militare e avevano avvolto i due corpi in un paio di coperte. Con l'aiuto di altri soldati li avevano portati fuori dal bunker, davanti agli sguardi avviliti di chi sapeva cosa contenesse una di quelle coperte grigie.",
+            "Li avevano adagiati delicatamente in una buca scavata in precedenza nel giardino della cancelleria, impregnando bene le coperte con diverse taniche di benzina. Le disposizioni erano precise: <em>dovevano restare solo le ceneri.</em> Nessuno voleva che gli Alleati appendessero quei corpi in qualche piazza per farne scempio, come era successo al collega italiano, Mussolini.",
+            "Era stato Burgdorf ad accendere il fiammifero, restando poi a osservare la scena in riverente silenzio, con le fiamme che si riflettevano nelle sue lacrime.",
+            "La mattina dopo, il 1° maggio, erano tornati a controllare che il fuoco avesse fatto il suo dovere: i corpi erano anneriti, irriconoscibili, ma le fiamme non li avevano consumati del tutto, e non c'era più benzina per finire l'opera. Avevano ripetuto l'operazione con un'altra dozzina di corpi: fra questi, quello di Goebbels, che aveva sostituito per un giorno il führer nel ruolo di Cancelliere, e quello di sua moglie Magda, che aveva avuto il coraggio di uccidere tutti e sei i suoi figli avvelenandoli nel sonno. Tutti nella stessa buca. La mattina del 2 maggio l'avevano coperta di terra, per nascondere ancora per qualche tempo le tracce di quello che avevano fatto.",
+            "«Hans» disse all'improvviso Burgdorf, dopo aver bevuto d'un fiato il suo scotch. «Quando abbiamo avvolto nelle coperte i corpi del führer e della signora… non hai notato niente di insolito?»",
+            "Krebs lo guardò con sguardo complice, uno sguardo che diceva: <em>io so quello che ho visto, ma non lo ammetterò mai ad alta voce.</em>",
+            "«Mi fa piacere che l'abbia notato anche tu.»",
+            "In quell'istante un boato, seguito da una nuvola di fumo, interruppe conversazione e bevuta. I sovietici erano entrati nel bunker.",
+            "Burgdorf sapeva che restava poco tempo per decidere delle proprie vite. Nel tumulto di voci che arrivava dall'ingresso, propose l'ultimo brindisi: «Lunga vita al führer!» E invece di alzare il bicchiere, sollevò la pistola puntandosela alla tempia.",
+            "«Lunga vita al führer!» ripeté Krebs, brindando con la stessa moneta.",
+            "Prima di premere il grilletto si guardarono compiaciuti: sicuri di essere riusciti nell'intento, e contenti di portarsi quel segreto nella tomba."
+        ]
+    },
+    {
+        "title": "Al di là della porta",
+        "paragraphs": [
+            "<strong class=\"meter\">Berlino, 30 aprile 1945 — ore 15:12 · Due giorni prima</strong>",
+            "Non appena la porta della stanza si chiuse alle loro spalle, Eva fu tentata di girare la chiave. Poi ripensò all'addestramento ricevuto: <em>non insospettire nessuno.</em> Chi aspettava fuori sapeva che si sarebbero uccisi e aveva l'ordine di entrare subito dopo lo sparo; una porta chiusa a chiave sarebbe stata un controsenso.",
+            "Il führer si diresse quasi volando verso l'entrata segreta, nascosta sotto una piastrella del pavimento identica in tutto alle altre: stesse dimensioni, stesse fughe sottili, nemmeno un graffio a distinguerla. Impossibile da individuare e, soprattutto, da aprire: l'unico modo era da sotto. Bussò sulla piastrella con la nocca: tre colpi consecutivi, uno isolato, poi altri tre. Uno scatto, il rumore di un meccanismo che si azionava. La botola si sollevò, rivelando una ruota di metallo simile alla chiusura stagna di un sottomarino, collegata a robuste braccia di ferro che, aperte, tenevano la piastrella ben ancorata al pavimento.",
+            "«Salite» sussurrò Hitler alle persone che attendevano all'interno.",
+            "Dal buco spuntò la testa di un cane lupo, che Hitler sollevò e adagiò a terra. Lo seguirono una donna bionda e un uomo di costituzione minuta. Erano vestiti esattamente come Eva Braun e Adolf Hitler.",
+            "«Heil» dissero all'unisono, con toni ben diversi da quelli usati solitamente.",
+            "Eva sapeva del piano, ma non aveva mai visto quelle due persone, e rimase di stucco. La donna era praticamente identica a lei: forse solo sua sorella avrebbe capito che era una sosia. E lui aveva lo stesso sguardo austero, gli stessi capelli neri pettinati con la riga di fianco, gli stessi baffetti di suo marito. Si chiese se non si fossero mai scambiati di ruolo, e in quali circostanze; preferì non conoscere la risposta. Guardò il cane: era antipatico quanto quello vero.",
+            "La prima dose di veleno era già stata somministrata: il cane lupo fece pochi passi e si accasciò al suolo, senza emettere alcun verso.",
+            "Fu il turno della «Eva Braun copia» che, prima di ingerire la sua parte di cianuro, sussurrò i nomi dei suoi tre figli. Era un'austriaca scovata da uno degli scagnozzi del führer e deportata con la scusa di una discendenza ebrea; vista l'impressionante somiglianza con la futura moglie del capo, era stata tenuta da parte, nascosta in uno dei campi. Le avevano promesso che, in cambio del suo suicidio — in un luogo e in un modo che avrebbe saputo al momento opportuno — i suoi tre figli sarebbero stati liberati. Aveva accettato, senza sospettare che i suoi ragazzi erano già finiti in una fossa comune insieme a centinaia di altri: non si potevano correre rischi di rivendicazioni future.",
+            "La donna si sedette sul divano, spezzò la fiala fra i denti e crollò nel giro di un paio di secondi, in una posizione innaturale: le punte dei piedi e le ginocchia unite, lo sguardo rivolto al soffitto con il collo all'indietro, le braccia piegate dallo spasmo del veleno. Le mani, abbandonate in grembo, erano mani segnate dal lavoro e dalla fame. Mani che Eva Braun non aveva mai avuto.",
+            "Il sosia del führer assistette inorridito alla scena. Era finito in quella situazione per qualche debito di gioco: lui, puro tedesco di razza ariana, non meritava una fine così assurda e ingloriosa solo per azzerare i debiti e liberare la moglie dagli strozzini. E poi, di sosia di Hitler ne aveva visti altri: perché avevano scelto proprio lui come führer suicida? Decise in un istante che non avrebbe fatto quella fine. Alzò lo sguardo dalla donna morta, indurito dalla decisione, pronto ad affrontare il führer.",
+            "Non ne ebbe il tempo. Incontrò gli occhi del leader, si vide premere la canna della pistola sulla tempia, e il nero più totale lo avvolse.",
+            "Il vero führer lesse la perplessità sul viso di Eva. «Ho visto il suo sguardo» disse. «Era come il mio, quando non sono favorevole a certe decisioni. Stava per ritrattare gli accordi presi. Semplicemente, non gli ho dato scelta: gli accordi con il führer non si ritrattano.»",
+            "Ma adesso i piani avevano subito un contrattempo: lo sparo, arrivato prima del previsto, avrebbe attirato dentro la stanza gli uomini rimasti fuori ad attendere. Mantenendo la calma, prese la fialetta di cianuro dalla tasca del traditore, gliela infilò in bocca e, serrandogli la mascella, gliela spezzò fra i denti. Lasciò cadere la pistola ai piedi del divano, dove era scivolato il corpo. Lo osservò un istante: fra tutti i sosia che gli avevano procurato negli anni — morti al suo posto nei vari attentati, e fatti sparire con discrezione — questo era quello che gli somigliava di più.",
+            "Ordinò a Eva di scendere nel buco. Le passò Blondi, poi scese gli scalini anche lui. Afferrò la ruota metallica e richiuse dolcemente la botola sopra la propria testa, girandola piano, sentendo le braccia di ferro infilarsi nelle fessure create apposta per bloccare la chiusura. L'ultimo giro di ruota tirò la piastrella verso il basso fino a farla combaciare a filo con il pavimento, senza il minimo gradino, senza il minimo spiraglio. Da sopra arrivò il suono di qualcuno che bussava alla porta: fra pochi secondi la stanza si sarebbe riempita di persone. Affrettò il passo nell'unica direzione possibile: dieci metri sotto Berlino, verso la libertà.",
+            "Più avanti il tunnel si allargava. C'erano armadietti e sedie e, appesi all'interno delle ante, specchi grandi quanto un viso. Eva prese le forbici dal suo armadietto e cominciò a tagliare i capelli al marito, che intanto si radeva i baffetti più famosi del mondo. Poi mischiò alcuni prodotti e li spalmò con un pennello sui capelli di lui, e infine sui propri. A completare l'opera, indossarono gli abiti civili appesi nell'armadio centrale, abbandonando i vecchi sulle sedie. Hitler controllò i nuovi documenti e ne consegnò una parte alla moglie, che li mise in tasca.",
+            "«Buongiorno, signora Ruth Reines» disse il führer con un sorriso soddisfatto.",
+            "«Buongiorno a lei, signor Ralph Reines» rispose la moglie, con un sorriso che si allargava sempre di più.",
+            "Era irriconoscibile, con quei semplici ritocchi: capelli cortissimi, tinti di un biondo chiarissimo tendente al bianco, abiti dismessi e non proprio nuovi. Sembrava un semplice contadino berlinese scampato alla guerra. Ed Eva, tinta di rosso, con un foulard di seta scadente a raccogliere i capelli e il viso leggermente sporco di polvere, pareva appena uscita da una casa crollata.",
+            "Forse tutta quella messinscena non sarebbe nemmeno servita: il tunnel portava addirittura fuori dalle mura di Berlino, e nessuno, tranne chi l'aveva costruito, sapeva dove sbucava. E chi l'aveva costruito non avrebbe mai potuto raccontarlo, perché gli sfortunati operai che l'avevano portato a termine erano stati cremati, malgrado il loro volere. Ma la prudenza non era mai troppa.",
+            "Camminarono a lungo, in silenzio, mentre sopra le loro teste il Reich bruciava.",
+            "A circa cinque chilometri dal Führerbunker, il signore e la signora Reines, seguiti dall'inseparabile pastore tedesco, sbucarono da un'uscita segreta in una zona circondata da alberi quasi tutti abbattuti, vicino alle macerie di qualche casa ormai inabitabile. Il rumore dell'artiglieria sovietica era fortissimo anche lì, e Hitler — anzi, il signor Reines — fu costretto a tenere saldamente al guinzaglio Blondi per evitare che scappasse via.",
+            "L'uscita era già pronta per esplodere di lì a qualche ora, per non renderla individuabile e non insospettire le truppe nemiche di un'eventuale fuga. E con lei sarebbe crollato l'intero tunnel: cariche piazzate a intervalli regolari lo avrebbero fatto franare su se stesso, tratto dopo tratto, fino all'ultimo cunicolo sotto la stanza del bunker. Nessun passaggio da scoprire, nessun vuoto sotto quella piastrella: soltanto terra e detriti, indistinguibili dalle macerie che erano ormai Berlino. Chiunque avesse scavato, avrebbe trovato l'ennesima cantina crollata sotto le bombe. E un'esplosione in più, in quei giorni, non l'avrebbe notata nessuno.",
+            "Due giorni dopo, un comandante e un generale avrebbero brindato con le pistole, portandosi un sospetto nella tomba. I sovietici avrebbero passato al setaccio il bunker per mesi, stanza per stanza, calpestando migliaia di volte una piastrella identica a tutte le altre. E scavando nel giardino della cancelleria avrebbero riesumato due corpi bruciati solo a metà.",
+            "Ma non aveva alcuna importanza: quelle spoglie annerite, che il mondo intero avrebbe conosciuto come i resti di Adolf Hitler ed Eva Braun, non erano mai state loro.",
+            "Di loro due non era rimasto niente.<br>Nemmeno le ceneri."
+        ]
+    }
+]
+};
+initStory(story);
+</script>
+<!-- Sistema voti a stelle (Firebase) -->
+<script type="module">
+  import { initStarWidget } from "./voti.js";
+  window.initStarWidget = initStarWidget;
+  // Se siamo gia sull'ultimo capitolo quando il modulo carica, lo attiviamo
+  const vb = document.getElementById("voteBox");
+  if (vb && vb.style.display !== "none" && !vb.dataset.ready && window.__story && window.__story.storyId) {
+    vb.dataset.ready = "1";
+    initStarWidget(vb, window.__story.storyId);
+  }
+</script>
+<!-- Sistema bilingue IT/EN (l'interfaccia; il racconto resta in italiano) -->
+<script src="../lang.js"></script>
+<script>initLang();</script>
+</body>
+</html>

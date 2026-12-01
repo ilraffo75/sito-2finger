@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Il Faro – Racconti – 2finger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="reader.css">
+</head>
+<body>
+
+<!-- Barra superiore (link + controlli) generata dal motore -->
+<div id="topbarSlot"></div>
+
+<!-- Menu dei capitoli -->
+<div id="chapterMenu" class="wrap">
+  <h1 class="menu-title" id="storyTitle"></h1>
+  <p class="menu-sub" id="storySub"></p>
+  <p class="menu-intro" id="storyIntro"></p>
+  <ul class="chapter-list" id="chapterList"></ul>
+</div>
+
+<!-- Lettore capitolo -->
+<div id="reader" class="wrap">
+  <div class="ch-header">
+    <div class="ch-eyebrow" id="chEyebrow">Capitolo I</div>
+    <h2 class="ch-title" id="chTitle"></h2>
+    <div class="ch-divider"></div>
+  </div>
+  <div class="ch-body" id="chBody"></div>
+  <div class="ch-nav">
+    <button class="nav-btn" id="prevBtn" onclick="prevChapter()">← Precedente</button>
+    <button class="nav-btn center" onclick="showChapterMenu()">Indice capitoli</button>
+    <button class="nav-btn" id="nextBtn" onclick="nextChapter()">Successivo →</button>
+  </div>
+</div>
+
+<!-- Blocco voto a stelle (appare solo sull'ultimo capitolo) -->
+<div id="voteBox" class="wrap vote-box" style="display:none;"></div>
+
+<!-- Il motore condiviso -->
+<script src="reader.js"></script>
+
+<!-- ═══════════════════════════════════════════════════════════
+     DATI DEL RACCONTO — modifica SOLO da qui in giù per un nuovo racconto
+     STORY DATA — to create a new story, copy this file and edit only below
+     ═══════════════════════════════════════════════════════════ -->
+<script>
+const story = {
+  title: "Il Faro",
+  storyId: "il-faro",
+  author: "Raffaele \"2finger\" Bonfanti",
+  intro: "Ti risvegli sul fondo di un dirupo, senza ricordare chi sei. L'unica luce nel buio è un vecchio faro che domina la scogliera…",
+  chapters: [
+    {
+        "title": "Nel dirupo",
+        "paragraphs": [
+            "Il fragore delle onde sulle rocce e lo stridio dei gabbiani mi risvegliano di soprassalto.",
+            "Apro gli occhi e mi ritrovo disteso sulle rocce, in un dirupo subito sotto un sentiero ghiaioso che collega la terraferma a un faro mai visto prima. Come sono arrivato qui?",
+            "Al di là delle onde e dei gabbiani, non si sentono altri rumori. Un odore di marciume permea l'aria. A giudicare dalla poca luce presente, deve essere quasi l'alba — o forse il sole è appena tramontato.",
+            "Mi metto a sedere, guardandomi intorno: in lontananza distinguo una piccola strada e delle case che la costeggiano, ma nessun movimento. Guardando verso il mare, non vedo imbarcazioni, nemmeno ormeggiate. Non c'è anima viva. È come se fossi piombato in uno di quei film post-apocalittici, l'unico superstite di una catastrofe inimmaginabile.",
+            "Ma le stranezze non finiscono qui.",
+            "Quando provo ad alzarmi, una gamba mi cede, facendomi crollare nuovamente sul pavimento di roccia. Mi guardo la gamba sinistra, che pulsa come se me l'avessero trapanata — ed effettivamente sembra aver subito proprio quel tipo di trattamento. Appena sotto al ginocchio, un pezzo appuntito di osso sporge dalla pelle, coperto da macchie di sangue secco.",
+            "\"Se la vedesse Juliet, di sicuro si sentirebbe male!\" penso, con un mezzo sorriso sulle labbra. Peccato non ricordi affatto chi diavolo sia Juliet…",
+            "\"Ma porc…! E questo come me lo sono fatto?!\" esclamo. Il suono della mia voce sembra innaturale in mezzo a tutto questo silenzio.",
+            "Stringo i denti e provo di nuovo ad alzarmi. Anche se un po' traballante, mi ritrovo finalmente in piedi.",
+            "Mi arrampico a fatica sul crinale di roccia. Una volta in cima, mi ritrovo su un sentiero ghiaioso; poco distante, la sagoma del faro svetta solitaria contro il cielo. Dalla parte opposta, la strada si addentra nell'entroterra, scomparendo tra accumuli di detriti che si fanno sempre più fitti man mano che lo sguardo si allontana. In fondo, qualcosa sembra sbarrare il passaggio, ma è troppo lontano per distinguere di cosa si tratti.",
+            "Con la gamba in queste condizioni, non posso pretendere di fare molta strada senza un appoggio, così decido di dirigermi verso il faro, che si trova a poche decine di metri da me."
+        ]
+    },
+    {
+        "title": "Il corpo",
+        "paragraphs": [
+            "Il faro è davvero imponente. Si erge fiero per almeno trenta metri, una torre solitaria che domina la costa. I muri, segnati dal tempo, sono screpolati e chiazzati di muschio, consumati dall'aria salmastra e dagli spruzzi incessanti delle onde. In alcuni punti la pittura è ormai scomparsa, lasciando intravedere la pietra grigia sottostante. In cima, la lampada è racchiusa in una gabbia di ferro arrugginito che cigola a ogni folata di vento, mentre le finestre, strette e verticali, danno l'impressione di occhi vigili puntati sull'oceano.",
+            "C'è una porta che conduce all'interno del faro. Provo ad aprirla ma è chiusa a chiave. Poi noto alcuni barili di legno abbandonati sotto una delle finestre: ne estraggo un'asse e la uso come stampella rudimentale. È meglio di niente.",
+            "\"Se la vedesse Juliet, di sicuro sarebbe stupita dal mio ingegno,\" penso, con un mezzo sorriso sulle labbra. Ma chi è questa Juliet... ricordo il suo nome e il suo viso, ma non chi sia e cosa rappresenti per me.",
+            "Fatto sta che ora, grazie alla stampella, riesco a camminare meglio, così decido di andare a ispezionare l'entroterra. Arrivato in fondo, mi avvicino alla recinzione che chiude il lato opposto del sentiero. Non c'è verso di passarci: il filo spinato la circonda completamente. Ma qualcosa attira la mia attenzione — delle tracce di trascinamento si dirigono verso la rete, e tra i rifiuti ammassati intravedo qualcosa di impigliato nel filo di ferro.",
+            "Scosto il primo sacco e mi trovo di fronte a una scena raccapricciante.",
+            "Nascosto alla vista, scorgo i resti di una persona infilzata nella recinzione. La parte superiore del corpo giace a faccia in giù, schiacciata contro il terreno come in un ultimo, disperato tentativo di fuggire. Il filo spinato che si trova immediatamente sopra è cosparso di frammenti di pelle lacerati; il volto è diventato irriconoscibile. Sulla schiena, all'altezza della scapola, si intravede il segno di un morso di qualche animale selvatico. Le gambe sono in una posizione innaturale, rivolte dalla parte opposta al busto, con i piedi che puntano verso il cielo. I jeans logori sulle ginocchia avvolgono le gambe come un sudario funebre.",
+            "Frugando nella tasca, trovo delle chiavi arrugginite. \"Spero siano le chiavi del faro…\" penso, e mentre lo faccio, ho come la sensazione che respiri ancora — in modo impercettibile.",
+            "Mi allontano in fretta e, tornato al faro, provo subito le chiavi appena recuperate: con un forte cigolio, la porta si apre, consentendomi di entrare."
+        ]
+    },
+    {
+        "title": "Segni di vita… pochi",
+        "paragraphs": [
+            "Gli interni del faro sono fatiscenti. Il pavimento è cosparso di sporcizia. Ruggine e ragnatele hanno divorato i colori originali delle pareti. Una rampa di scale dall'aspetto traballante conduce ai piani superiori. All'improvviso sento il rumore di una porta che scricchiola provenire da sopra.",
+            "Salgo.",
+            "Superato l'ultimo gradino, mi accorgo con sorpresa che qualcuno dev'essere stato in questa stanza fino a poco fa. Le due lampade a olio appoggiate sui comodini sono ancora accese, e le condizioni del letto e del pavimento fanno pensare che vengano tenuti puliti. Sul comodino, tra alcune confezioni di medicinali, un foglietto scritto a mano. Dice:",
+            "<em>\"Juliet, tesoro. Anche nelle difficoltà, riesci sempre a tirare fuori il meglio. Ti voglio bene, tuo Sam.\"</em>",
+            "Juliet! Ancora lei! Forse abita qui e a breve la potrò incontrare e chiederle se sono io questo Sam che ha scritto la lettera.",
+            "Cerco anche tra le lenzuola e, nascosta nel bordino del materasso, trovo una monetina da un penny. Osservandola da vicino, noto che ha i bordi consumati e irregolari, come se fosse stata sfregata ripetutamente contro qualcosa.",
+            "Proseguo verso il piano superiore. Anche questo ambiente sembra piuttosto accogliente — qualcuno è riuscito in qualche modo a rendere abitabili queste vecchie stanze abbandonate. Qualcosa mi dice che Juliet è responsabile di questi abbellimenti.",
+            "Una porta di legno chiude il passaggio alle scale che salgono verso la punta del faro. Il portone è serrato da un meccanismo rudimentale: al posto della toppa c'è solo un bullone con una larga fessura piatta, graffiata come se venisse girata spesso. Estraggo la monetina e provo a usarla come cacciavite.",
+            "Mentre tento di ruotare il bullone, un forte colpo proveniente dall'altra parte fa tremare la porta e mi fa sobbalzare. La moneta mi sfugge di mano e rotola via, sospinta dalla fortuna avversa. Impreco sottovoce.",
+            "Mi abbasso a cercarla. Prima esamino tutto il pavimento del salotto, poi torno nella stanza da letto ma sembra sparita nel nulla. Come ultimo tentativo scendo al piano terra e rovisto fra la sporcizia accatastata, dove fortunatamente riesco a trovarla. La raccolgo e risalgo e senza perdere altro tempo, mi dirigo ancora alla porta col bullone.",
+            "Al secondo tentativo, il bullone cede. Salgo l'ultima rampa di scale che porta in cima.",
+            "La sommità del faro è occupata per gran parte dalla zona centrale dai resti della lanterna. Le lenti, che una volta concentravano la luce in un fascio visibile a chilometri di distanza, giacciono in mille pezzi sul pavimento di legno marcio. I vetri della cupola sono per lo più rotti o mancanti, e la gabbia arrugginita che dovrebbe proteggere dalle cadute accidentali è ormai un guscio di ruggine e muschio. Meglio starne lontano.",
+            "Non c'è anima viva.",
+            "Era stato quindi il vento che entrava dai vetri rotti a causare il cigolio e lo sbattere del portone? Eppure sento che c'è qualcuno.",
+            "Mi avvicino al meccanismo centrale che regge i resti delle lenti. E allora, con uno scatto fulmineo, sbuca fuori lei — Juliet — brandendo una grossa spranga di ferro."
+        ]
+    },
+    {
+        "title": "Juliet",
+        "paragraphs": [
+            "\"Sei ancora vivo, maledetto!\" sbraita Juliet, impaurita.",
+            "Preso alla sprovvista, indietreggio di un passo.",
+            "\"Se abbiamo litigato, per favore perdonami!\" le dico con voce bassa, quasi supplichevole.",
+            "L'espressione di Juliet si incrina: la diffidenza lascia spazio a un lampo di confusione, poi di sorpresa. \"Ma tu… riesci a parlare?\" mormora, incerta.",
+            "Qualcosa, però, si sveglia dentro di me. Una rabbia repressa, primordiale. Scatto in avanti come una molla, ma la gamba rotta rallenta i miei movimenti. Juliet reagisce d'istinto: si sposta di lato all'ultimo secondo, gira il busto e fa roteare la sbarra con tutta la forza che ha. Il colpo mi arriva di traverso, al fianco destro.",
+            "Volo all'indietro.",
+            "La schiena sbatte contro la rete metallica di protezione. Il metallo stride e si piega sotto il mio peso. Un istante di silenzio irreale — poi la rete cede con un crack secco."
+        ]
+    },
+    {
+        "title": "In caduta libera",
+        "paragraphs": [
+            "<strong class=\"meter\">A 30 metri dal suolo</strong>",
+            "Il vento gelido sul viso e sui radi capelli risveglia i miei ultimi ricordi. Non la mia vita intera. Solo gli ultimi avvenimenti. Come flash, man mano che le rocce si avvicinano, rivedo tutto quanto.",
+            "<strong class=\"meter\">28 metri — Primo flashback</strong>",
+            "<em>\"Juliet! Scappa!\"</em> sento urlare alla mia destra. Di fronte a me, mentre la trattengo per le spalle, vedo il volto terrorizzato di Juliet che mi respinge con le braccia, ansimando per la fatica. Poi un forte colpo alla tempia mi scaraventa al suolo. Delle braccia mi trascinano via da lei, che si rannicchia esausta contro il muro scrostato del faro. Da lontano sento che sussurra: <em>\"Grazie, Sam.\"</em>",
+            "Direi che non ringraziava me. E non sono io Sam.",
+            "<strong class=\"meter\">25 metri — Flashback</strong>",
+            "<em>\"Juliet, cosa ti ho fatto?\"</em> mi domando, assalito da un profondo senso di colpa. L'uomo che l'ha difesa mi ha già portato fuori dal faro e prosegue verso la discarica nell'entroterra, trascinandomi per una gamba. Nella semi-incoscienza, mi accorgo che le mie braccia lasciano leggeri solchi sul terreno — simili a quelli che ho notato vicino alla recinzione di filo spinato dove giaceva il cadavere.",
+            "<strong class=\"meter\">22 metri — Flashback</strong>",
+            "Arriviamo al punto in cui si trovava il cadavere da cui ho preso le chiavi. Sam prende una breve rincorsa per lanciarmi fra i rifiuti. Nel momento in cui mi scaglia con forza, sento uno schiocco — come un asse di legno che si spezza. Con la coda dell'occhio vedo il mio ginocchio sinistro piegato in modo innaturale, con l'osso che fuoriesce in due punti.",
+            "Stranamente non ricordo dolore. Ma quel rumore mi dà una carica improvvisa, sufficiente a farmi scattare in piedi sulla gamba sana e assalire Sam, che nel frattempo si è già girato per tornare al faro, convinto di essersi liberato di me.",
+            "<strong class=\"meter\">18 metri — Flashback</strong>",
+            "Ricordo chiaramente di averlo addentato alla spalla. Non so perché non l'abbia semplicemente colpito alla nuca: il mio istinto mi ha suggerito di morderlo. Il sapore del sangue tra i denti e poi in gola mi ha trasmesso una strana carica, permettendomi di stringere la presa fino a strappargli un grosso lembo di carne. Le sue urla hanno squarciato il silenzio. Si è fiondato su di me per finirmi e siamo rotolati lottando sulla rete di filo spinato.",
+            "<strong class=\"meter\">15 metri — Flashback</strong>",
+            "In qualche modo ho avuto la meglio. Lui è finito con la faccia contro la parte più tesa del filo spinato, che gli ha scarnificato metà del volto. Io, cadendogli addosso, l'ho schiacciato contro gli spuntoni, lasciandolo poi riverso a faccia in giù tra la spazzatura.",
+            "<strong class=\"meter\">13 metri — Flashback</strong>",
+            "Il ricordo successivo è il mio tentativo di tornare al faro. Con la gamba fratturata, trascinata per tutta la strada come un peso morto, sono arrivato vicino al bivio. Lì, la gamba sana ha ceduto, facendomi barcollare e precipitare nel dirupo che costeggia il sentiero. Devo aver perso i sensi e parte della memoria.",
+            "Ed ora eccomi qui, a tredici metri dalla mia fine.",
+            "<strong class=\"meter\">10 metri</strong>",
+            "Un grosso frammento di vetro della finestra del faro fluttua come a rallentatore vicino ai miei occhi, riflettendo la mia immagine in modo distorto. Quello che vedo non può essere reale. Il mio volto è sfigurato. Riesco a vedere la mia stessa arcata dentale superiore: manca gran parte del labbro, il che mi conferisce un ghigno spaventoso. Un orecchio penzola inerme sulla guancia, attaccato solo da un sottile lembo di pelle.",
+            "Ma la cosa più terrificante non sono le ferite. Sono gli occhi. Occhi vitrei e senza vita.",
+            "Come quelli di uno zombie.",
+            "<strong class=\"meter\">5 metri — Secondo flashback</strong>",
+            "Questa immagine risveglia in me un ultimo flash: era una giornata nuvolosa, con molto vento. Ero tornato in quel luogo che non vedevo da vent'anni — lo stesso in cui avevo lavorato almeno dieci come guardiano del faro. Mentre stavo entrando dalla porta, un uomo mi assalì urlando e mi addentò a una spalla. In qualche modo riuscii ad allontanarlo e a fuggire. Ma non andai molto lontano. Da quel momento, il mio corpo subì una lenta trasformazione — febbre alta, allucinazioni, tremori. Poi il nulla. La mia memoria salta da quel periodo confuso al momento in cui mi ritrovo con Juliet davanti agli occhi e ricevo la botta in testa.",
+            "È tutto chiaro ora. Stavo cercando di farle del male — di mangiarla — perché non sono altro che uno zombie affamato.",
+            "<strong class=\"meter\">2,5 metri</strong>",
+            "Non so spiegarmi come mai abbia ancora coscienza e riesca a ragionare come una persona normale. Forse il colpo alla testa ricevuto da Sam ha risvegliato la mia parte umana, assopita dall'istinto di sopravvivenza della mia parte animalesca. Fatto sta che ora, grazie a questa consapevolezza, posso morire in pace e senza rimorsi. Almeno Juliet, chiunque essa sia, potrà cercare di sopravvivere in questa apocalisse.",
+            "<strong class=\"meter\">1 metro</strong>",
+            "Manca poco allo schianto, ma riesco ancora a scorgere, con i miei occhi vitrei e privi di vita, Juliet in cima al faro che mi osserva con un'espressione fiera e compiaciuta.",
+            "Poi, poco prima del mio appuntamento con le rocce sottostanti, intravedo alle sue spalle Sam — l'uomo con le chiavi del faro — avventarsi sul suo collo con la bocca spalancata.",
+            "<strong class=\"meter\">50 centimetri</strong>",
+            "Penso di aver lasciato la porta del faro aperta… D'altronde, sono solo uno zombie.",
+            "<strong class=\"meter\">2 centimetri</strong>",
+            "<strong class=\"splat\">SPLAT!!!</strong>"
+        ]
+    }
+]
+};
+initStory(story);
+</script>
+<!-- Sistema voti a stelle (Firebase) -->
+<script type="module">
+  import { initStarWidget } from "./voti.js";
+  window.initStarWidget = initStarWidget;
+  // Se siamo gia sull'ultimo capitolo quando il modulo carica, lo attiviamo
+  const vb = document.getElementById("voteBox");
+  if (vb && vb.style.display !== "none" && !vb.dataset.ready && window.__story && window.__story.storyId) {
+    vb.dataset.ready = "1";
+    initStarWidget(vb, window.__story.storyId);
+  }
+</script>
+<!-- Sistema bilingue IT/EN (l'interfaccia; il racconto resta in italiano) -->
+<script src="../lang.js"></script>
+<script>initLang();</script>
+</body>
+</html>

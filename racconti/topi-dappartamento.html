@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topi d'appartamento – Racconti – 2finger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="reader.css">
+</head>
+<body data-accent="gray">
+
+<!-- Barra superiore (link + controlli) generata dal motore -->
+<div id="topbarSlot"></div>
+
+<!-- Menu dei capitoli -->
+<div id="chapterMenu" class="wrap">
+  <h1 class="menu-title" id="storyTitle"></h1>
+  <p class="menu-sub" id="storySub"></p>
+  <p class="menu-intro" id="storyIntro"></p>
+  <ul class="chapter-list" id="chapterList"></ul>
+</div>
+
+<!-- Lettore capitolo -->
+<div id="reader" class="wrap">
+  <div class="ch-header">
+    <div class="ch-eyebrow" id="chEyebrow">Capitolo I</div>
+    <h2 class="ch-title" id="chTitle"></h2>
+    <div class="ch-divider"></div>
+  </div>
+  <div class="ch-body" id="chBody"></div>
+  <div class="ch-nav">
+    <button class="nav-btn" id="prevBtn" onclick="prevChapter()">← Precedente</button>
+    <button class="nav-btn center" onclick="showChapterMenu()">Indice capitoli</button>
+    <button class="nav-btn" id="nextBtn" onclick="nextChapter()">Successivo →</button>
+  </div>
+</div>
+
+<!-- Blocco voto a stelle (appare solo sull'ultimo capitolo) -->
+<div id="voteBox" class="wrap vote-box" style="display:none;"></div>
+
+<!-- Il motore condiviso -->
+<script src="reader.js"></script>
+
+<!-- ═══════════════════════════════════════════════════════════
+     DATI DEL RACCONTO — modifica SOLO da qui in giù per un nuovo racconto
+     STORY DATA — to create a new story, copy this file and edit only below
+     ═══════════════════════════════════════════════════════════ -->
+<script>
+const story = {
+  title: "Topi d'appartamento",
+  storyId: "topi-dappartamento",
+  author: "Raffaele \"2finger\" Bonfanti",
+  intro: "Erik e Bill svaligiano ville scegliendo le vittime dai social network: entra, arraffa, esci. Ma una notte, in un giardino troppo buio, il colpo perfetto prende una piega inattesa.",
+  chapters: [
+    {
+        "title": "Il colpo",
+        "paragraphs": [
+            "Quella notte il cielo era coperto da fitte nubi e non filtrava neppure un piccolo raggio di luna a illuminare anche parzialmente il giardino della casa. Senza un minimo di luce, quella zona sembrava un lungo tunnel con le lampadine rotte; Erik non avrebbe mai immaginato che all'aperto ci potesse essere un'oscurità totale come quella notte.",
+            "Ogni suo passo era cauto.",
+            "Il giorno prima era passato ad ispezionare quella zona con il suo socio Bill, per pianificare come sempre un furto perfetto e senza intoppi. Nei 32 appartamenti svaligiati in tre mesi, il loro motto era «entra, arraffa, esci». Il tutto senza coinvolgere i proprietari delle abitazioni: si ritenevano ladri gentiluomini, loro.",
+            "«Dannazione Bill» pensò mentre scavalcava la recinzione del giardino, voltandosi a osservare dietro di sé, ma vedendo solo il nero assoluto. «Dove diavolo sei finito?»",
+            "Di solito cercavano su internet i bersagli da colpire. Navigando anonimamente nei social network, leggevano i fatti altrui che noncuranti scrivevano sulla bacheca pubblica: qualunque cosa gli passasse per la testa. Anche le loro intenzioni di andare in ferie, dove, quando e per quanti giorni.",
+            "Così Bill ed Erik, facendo diversi controlli sui nomi delle persone che pubblicizzavano la loro partenza da casa, riuscivano a risalire all'indirizzo esatto e a segnare il tutto su un calendario sviluppato appositamente per andare a fargli visita. Ovviamente mentre loro erano ad abbronzarsi su qualche spiaggia.",
+            "Intanto Erik proseguiva all'interno del giardino nella più totale oscurità, sapendo comunque che davanti a lui c'era solo erba. Infatti la visita del giorno precedente era servita a quello: accertarsi di non trovare ostacoli o allarmi o cani o altro che potesse farli scoprire da qualche vicino di casa.",
+            "«Spero ti fischino le orecchie in questo momento, Bill!» fu il pensiero di Erik mentre protendeva in avanti le braccia. Ormai la casa doveva essere vicina e voleva evitare di sbatterci contro il naso.",
+            "Quando l'avevano vista il giorno prima, osservando la distanza che c'era tra la casa e la strada, avevano optato per l'utilizzo degli occhiali per la visione notturna. La zona era piuttosto isolata, c'erano solo due case nelle vicinanze, a circa un centinaio di metri una dall'altra. La strada invece era a quasi mezzo chilometro e la luce dei lampioni non sarebbe arrivata fino a lì. Inoltre, visto che non si lasciavano sfuggire dettagli, le previsioni del tempo davano nuvoloso ma con una percentuale di precipitazioni del 20%.",
+            "Sapevano che sarebbe stato molto buio la notte della loro visita.",
+            "Peccato che gli occhiali avrebbe dovuto portarli Bill! Che dopo un'ora di attesa non era ancora arrivato. Così Erik aveva deciso di cominciare da solo. Era un lavoro troppo ghiotto per lasciarselo sfuggire, e poi la coppia che viveva lì sarebbe stata fuori solo il week-end, quindi non potevano rimandare.",
+            "«Visitiamo ancora un paio di case e poi possiamo ritirarci per un bel po' di tempo a goderci il frutto del nostro lavoro» era stato il commento di Bill mentre osservavano il loro calendario il mese precedente. «Direi che non è il caso di andare oltre, la polizia ha aumentato i controlli e non vorrei che ci prendessero prima di avere la possibilità di spenderlo.»",
+            "«Vuoi fermarti proprio adesso che stiamo andando alla grande?» fu la risposta di Erik. «Non ci prenderanno, non hanno prove su di noi e agiamo sempre con molta cautela. Anche le due volte che ci hanno ripreso le telecamere di quelle villette, avevamo il passamontagna che copriva persino gli occhi!»",
+            "«Quindi tu vorresti proseguire?» gli chiese Bill, osservandolo con un sopracciglio alzato.",
+            "«Certo! Con o senza di te» ribatté il suo socio, guardandolo deciso negli occhi. «E mi troverò un altro socio che non faccia tutte queste menate. Tiratene pure fuori, Bill, non mi offendo, amici come prima…»",
+            "Bill aveva capito che non poteva uscirne così facilmente. Soprattutto perché prima non erano mai stati amici: si erano conosciuti per caso quattro mesi fa; quindi se avessero preso Erik non ci avrebbero messo molto a trovare anche lui. Avrebbe sicuramente cantato! Era vero che non sapevano molto l'uno dell'altro — non conosceva nemmeno il cognome di Erik o dove abitasse — ma il luogo in cui si trovavano per studiare i piani era pieno delle loro impronte.",
+            "«D'accordo Erik» si arrese Bill. «Proseguiamo pure, ma diamoci per lo meno un traguardo a cui arrivare. Non possiamo rischiare tutta la vita.»",
+            "«10 milioni di dollari a testa» fu l'immediata risposta del compare.",
+            "Bill rimase sbalordito dall'ingordigia di quell'uomo.",
+            "«Ma Erik…» cercò di dissuaderlo. «Dopo due mesi abbiamo messo da parte, tra contanti, gioielli ed elettronica varia, circa 500.000 dollari a testa. Come puoi pretendere di raggiungere una cifra simile? Ci vorranno anni!»",
+            "«Il tempo che ci vuole» fu la risposta di Erik, che si alzò andando verso la porta dell'appartamento e facendogli capire che l'argomento era chiuso. «Vado a prendere delle tenaglie nuove e una nuova scatola di guanti. Intanto curiosa un po' tra quegli sfigati dei social network per trovare le nostre prossime vittime.»",
+            "I pensieri di Erik, mentre appoggiava finalmente le mani alla parete esterna della casa, andarono a quel giorno. Possibile che il suo socio avesse deciso così all'improvviso di abbandonarlo? Era passato un mese da allora e l'argomento non era più saltato fuori, quindi aveva considerato quel discorso una debolezza momentanea di Bill. Ma ora, non vedendolo arrivare, gli venne qualche dubbio.",
+            "<em>«Mi vendicherò, socio. Ah, se mi vendicherò per questo bello scherzetto! Brutto…»</em>",
+            "Non fece in tempo a concludere il pensiero sull'appellativo per Bill che fu investito da una fortissima luce in pieno volto, che lo rese completamente indifeso e immobile, come uno scoiattolo che attraversa la strada mentre passa un'automobile con gli abbaglianti accesi.",
+            "«Aaaah!» si lasciò sfuggire Erik, un po' per la sorpresa, un po' per il dolore provocato agli occhi. Quell'improvvisa luce gli aveva trapassato gli occhi provocandogli un intenso dolore, come se fosse stato punto da un ago, passando attraverso le pupille spalancate nel tentativo di far arrivare anche solo un piccolo segnale luminoso al cervello.",
+            "Con le mani davanti agli occhi, dopo qualche secondo allargò le dita per cercare di capire cosa fosse successo. Il giorno prima non aveva visto nessun faro che si illuminasse al passaggio di qualcuno o qualcosa. Avevano studiato tutto a tavolino, come sempre, nei minimi dettagli.",
+            "Si erano appostati a circa trecento metri dalla casa, verso sera, osservando una signora sulla quarantina che aiutava il marito, decisamente più anziano di lei, a caricare la macchina con un paio di valigie. Dopodiché avevano chiuso la casa ed erano partiti con l'auto.",
+            "Erik aveva acceso l'AR.Drone, una specie di elicottero con quattro eliche, che fece decollare tramite uno smartphone di ultima generazione. Entrambi frutto di una visita a un appartamento ben rifornito di chincaglierie elettroniche radiocomandate.",
+            "Era già da diverso tempo che utilizzavano quel metodo per entrare nei giardini che circondavano le case da svaligiare, per avere un'idea più precisa di cosa si sarebbero trovati a dover affrontare. Erik era diventato un pilota provetto. Una volta che la casa era deserta, facevano decollare il drone fino a un'altezza di 30 metri, così da non poter essere individuato facilmente. Bill guidava l'auto stando sotto di esso fino a una cinquantina di metri dalla casa da verificare. Poi parcheggiava e prendeva appunti su un block notes mentre Erik guardava nel grosso display del telefono e pilotava l'elicottero, facendolo girare intorno a tutta la casa.",
+            "Se trovavano anche solo la minima traccia di un allarme perimetrale o di un cane di grossa taglia, passavano alla casa successiva. Tanto di polli da visitare ne avevano un'infinità. Inutile correre rischi inutili.",
+            "Eppure quella notte qualcosa stava andando per il verso sbagliato. Possibile che gli fosse sfuggita la presenza di quella luce perimetrale quando aveva effettuato il sopralluogo con il drone?",
+            "Gli occhi cominciavano a bruciargli meno e la vista si stava adattando a quella luce, tanto da consentirgli di ricominciare a vedere, per lo meno i contorni degli oggetti. Guardando nella direzione del portico d'ingresso della casa, gli parve di scorgere la figura di un uomo nascosta nell'ombra, al di là del vetro. La figura era completamente immobile, quindi pensò di aver scambiato qualche vestiario, lasciato in una particolare posizione all'interno della casa, per una figura umana, e non ci fece più caso.",
+            "La sua priorità adesso era nascondersi in quell'oscurità, nel caso qualche vicino avesse sentito il suo urlo e stesse guardando nella sua direzione, notando un uomo incappucciato fermo nel giardino di una casa che avrebbe dovuto essere deserta.",
+            "Con gli occhi semichiusi e con una mano che lo riparava dalla forte luce, si diresse il più velocemente possibile verso l'ingresso. Non appena fu avvolto dalle tenebre, cominciò a rilassarsi, guardandosi intorno per vedere se si fosse accesa qualche luce dalle case limitrofe.",
+            "Immerso nel silenzio di quella notte buia, l'unico rumore che sentiva era quello del suo cuore che batteva all'impazzata. Lasciò spegnere la luce perimetrale e, dopo un paio di minuti, non vedendo movimenti nei dintorni, si diresse verso la porta, estraendo dalla tasca del marsupio un set di grimaldelli. Sempre nella più completa oscurità, tastò la porta alla ricerca della serratura e, con estrema facilità, grazie ad anni di esperienza e allenamento, con pochi semplici movimenti delle mani riuscì a scassinarla.",
+            "Un mezzo sorriso si dipinse sul suo volto e aprì soddisfatto la porta. Non appena sollevò lo sguardo per alzarsi, rimase pietrificato e la sua espressione mutò in un secondo: un'altra luce era puntata nei suoi occhi, proveniente da una piccola torcia portatile. Ma a impensierirlo era una grossa canna di fucile che si trovava a un metro dalla sua faccia, imbracciata da un uomo che non sembrava avere intenzioni pacifiche.",
+            "Aveva ancora un ginocchio a terra, mentre era appena riuscito a sollevare l'altro appoggiandosi sul piede. In automatico le braccia gli si alzarono verso l'alto.",
+            "«Non spari, non sono armato!» esclamò Erik, con gli occhi semichiusi, allo sconosciuto nell'ombra.",
+            "«Dentro!» sibilò il proprietario del fucile.",
+            "In quei pochi secondi di tempo, Erik doveva prendere una decisione che gli avrebbe consentito di vivere o di morire. Se gli avesse ubbidito e fosse entrato, forse sarebbe riuscito a convincere il proprietario che non avrebbe opposto resistenza e che avrebbe aspettato buono buono l'arrivo della polizia, finendo in carcere ma vivo. Se avesse tentato la fuga da quella distanza, la possibilità che l'altro sbagliasse mira era assai esigua: sarebbe sicuramente stato colpito a morte.",
+            "Decise che il carcere era la soluzione meno dolorosa e ubbidì al proprietario del fucile. Si alzò lentamente in piedi, tenendo sempre le braccia sollevate, e fece due passi verso la canna del fucile, mentre lo sconosciuto indietreggiava mantenendo il metro di distanza.",
+            "Poi l'esplosione.",
+            "I piombini del fucile squarciarono il volto di Erik, penetrando nel cranio e aprendolo in diversi punti, facendo schizzare materia cerebrale in giro per la sala. Il resto del corpo, seguendo le leggi della fisica, si accasciò inerme sul tappeto, sporcandolo col sangue che usciva a fiotti dai resti della testa maciullata.",
+            "Dopo qualche istante, l'uomo sparò un altro colpo in direzione della porta d'ingresso, scheggiando appena lo stipite. Si diresse al telefono che si trovava a pochi metri di distanza, su un tavolino alle sue spalle, e compose il numero della polizia."
+        ]
+    },
+    {
+        "title": "Epilogo",
+        "paragraphs": [
+            "<strong class=\"meter\">Il giorno dopo, il giornale locale riportava in prima pagina</strong>",
+            "<em>«Ultimo colpo dei topi d'appartamento soprannominati I Fantasmi»</em>",
+            "Si è concluso in tragedia il tentato furto di questa notte da parte dei ladri soprannominati I Fantasmi, che da oltre due mesi razziavano le ville di ignari proprietari senza mai farsi vedere o sentire da nessuno. Uno dei ladri è rimasto vittima di W.O., che sarebbe dovuto partire per il lago durante il week-end ma all'ultimo momento, per motivi di lavoro, è dovuto restare in città.",
+            "«A mia moglie ho detto di andare pure con suo padre al lago, visto che ormai avevamo prenotato lo chalet» ci ha raccontato W.O. «Così, intanto che lei partiva con suo padre, ho acquistato nel vicino discount un faro esterno perimetrale e un led da interno. Tornato a casa ho installato il faro proprio fuori dalla porta, in una posizione elevata per illuminare meglio il giardino, mentre in camera da letto ho installato il led, collegato al faro esterno, in modo che si accendessero insieme: così avrei potuto vederlo anche dalla camera.»",
+            "Il signor W.O. ha continuato raccontandoci che verso le 3:00 di notte ha notato il led che si illuminava, svegliandolo. Siccome era un periodo in cui si parlava spesso di furti, si è messo subito in allarme e, imbracciato il suo fucile regolarmente registrato, è andato a vedere se non si trattasse di qualche gatto randagio.",
+            "«Sono andato lentamente verso l'ingresso, sperando di vedere passare un gatto nel giardino. Invece ho trovato la porta semiaperta e ho sentito degli strani rumori. È stato allora che li ho visti! Uno stava rovistando nei cassetti della sala mentre l'altro, quello che ora è disteso sul pavimento di casa mia, non appena mi ha notato ha cominciato ad avanzare deciso verso di me. Io sono andato nel panico e, puntandogli il fucile, gli ho intimato di fermarsi. Lui ha continuato a venirmi contro e io, facendo un passo indietro, ho premuto il grilletto e…»",
+            "Il signor W.O. ha voluto interrompere l'intervista, in evidente stato di shock. Come dargli torto; trovarsi di fronte a due malviventi non è cosa da tutti i giorni, soprattutto per la gente tranquilla di questa città.",
+            "Il resto della storia ci è stato descritto dall'agente Brody della polizia locale, che ha ricevuto la chiamata dalla centrale dopo che il signor W.O. ha denunciato immediatamente l'accaduto:",
+            "«Dopo aver sparato il primo colpo, che ha centrato il malcapitato ladro, il suo complice deve avere capito che se non voleva fare la sua stessa fine avrebbe fatto bene a darsela a gambe, così è corso fuori dalla porta a gambe levate. Dopodiché, il signor W.O. ci ha detto di avere sparato un altro colpo, documentato da alcuni pallini conficcatisi nello stipite della porta, con lo scopo di intimidire ulteriormente il ladro ed evitare che tornasse a vendicare il compagno. Infatti di lui non c'è traccia e pensiamo che dopo questa disavventura andrà il più lontano possibile. Noi speriamo che in futuro si dedichi ad attività più lecite, ma una cosa possiamo dirla per certo: i furti dei Fantasmi sono arrivati al capolinea. E per questo possiamo tutti ringraziare il solerte e fortunato William Osburn, per gli amici Bill!»"
+        ]
+    }
+]
+};
+initStory(story);
+</script>
+<!-- Sistema voti a stelle (Firebase) -->
+<script type="module">
+  import { initStarWidget } from "./voti.js";
+  window.initStarWidget = initStarWidget;
+  // Se siamo gia sull'ultimo capitolo quando il modulo carica, lo attiviamo
+  const vb = document.getElementById("voteBox");
+  if (vb && vb.style.display !== "none" && !vb.dataset.ready && window.__story && window.__story.storyId) {
+    vb.dataset.ready = "1";
+    initStarWidget(vb, window.__story.storyId);
+  }
+</script>
+<!-- Sistema bilingue IT/EN (l'interfaccia; il racconto resta in italiano) -->
+<script src="../lang.js"></script>
+<script>initLang();</script>
+</body>
+</html>

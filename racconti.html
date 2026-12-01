@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Racconti brevi – 2finger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="racconti/reader.css">
+</head>
+<body>
+
+<div id="topbarSlot"></div>
+
+<div id="menu" class="wrap">
+  <h1 class="menu-title" data-i18n="stories_title">Racconti brevi</h1>
+  <p class="menu-sub" data-i18n="stories_sub">Storie brevi e gratuite di Raffaele "2finger" Bonfanti</p>
+  <ul class="story-list" id="storyList"></ul>
+</div>
+
+<script src="racconti/reader.js"></script>
+
+<!-- ═══════════════════════════════════════════════════════════
+     ELENCO DEI RACCONTI — per aggiungerne uno, aggiungi una riga qui
+     STORY INDEX — to add a story, add one line to this list
+     ═══════════════════════════════════════════════════════════ -->
+<script>
+const racconti = [
+  {
+    name: "Il Faro",
+    genre: { it: "Horror", en: "Horror" },
+    desc: {
+      it: "Un risveglio nel buio, un vecchio faro e una verità che è meglio non ricordare.",
+      en: "Waking in the dark, an old lighthouse and a truth best left forgotten."
+    },
+    icon: "🗼",
+    file: "racconti/il-faro.html"
+  },
+  {
+    name: "Ceneri",
+    genre: { it: "Storico / Thriller", en: "Historical / Thriller" },
+    desc: {
+      it: "Berlino, aprile 1945. Il Reich è in fiamme e il führer prepara la sua uscita di scena curando ogni dettaglio, per un finale alternativo basato su fatti storici reali.",
+      en: "Berlin, April 1945. The Reich is in flames and the Führer prepares his exit down to the last detail — an alternative ending grounded in real historical facts."
+    },
+    icon: "🔥",
+    file: "racconti/ceneri.html"
+  },
+  {
+    name: "Avventure a Kutweak",
+    subtitle: "Quella volta in cui Jack ruppe lo stipite al Pollicino senza tirare imprecazioni",
+    genre: { it: "Commedia demenziale", en: "Absurdist comedy" },
+    desc: {
+      it: "Kutweak, città dove gli avvoltoi muggiscono e i bar servono molliche calde. Jack Raoul Hossy insegue la sua Coja, maestra del travestimento, tra fughe rovinose, stipiti traditori e rivelazioni afrodisiacissime. Una detective story demenziale dove nulla ha senso e va benissimo così.",
+      en: "Kutweak, a city where vultures moo and bars serve warm crumbs. Jack Raoul Hossy chases his Coja, a master of disguise, through disastrous escapes, treacherous door frames and most-aphrodisiac revelations. An absurd detective story where nothing makes sense — and that's just fine."
+    },
+    icon: "🕵️",
+    file: "racconti/kutweak.html"
+  },
+  {
+    name: "Topi d'appartamento",
+    genre: { it: "Noir / Thriller", en: "Noir / Thriller" },
+    desc: {
+      it: "Due ladri scelgono le vittime dai social e svaligiano ville senza farsi notare. Ma una notte, in un giardino troppo buio, il colpo perfetto prende una piega inattesa.",
+      en: "Two thieves pick their victims from social media and rob villas without a trace. But one night, in a too-dark garden, the perfect heist takes an unexpected turn."
+    },
+    icon: "🐭",
+    file: "racconti/topi-dappartamento.html"
+  }
+  // ── Per aggiungere un racconto, copia il blocco qui sopra e modifica name/genre/desc/icon/file ──
+  // I campi genre e desc hanno due lingue: it (italiano) e en (inglese).
+  // Il campo "subtitle" è opzionale: usalo per distinguere episodi con lo stesso nome (es. una serie).
+  // ,{
+  //   name: "Titolo nuovo racconto",
+  //   subtitle: "Sottotitolo opzionale",
+  //   genre: { it: "Genere", en: "Genre" },
+  //   desc: { it: "Descrizione italiana.", en: "English description." },
+  //   icon: "📖",
+  //   file: "racconti/nome-file.html"
+  // }
+];
+
+// Build the index (uses the shared top bar without the "Racconti" link, since we're already here)
+document.getElementById('topbarSlot').innerHTML = buildTopbar({ showStoryList: false });
+
+const list = document.getElementById('storyList');
+
+// Costruisce (o ricostruisce) l'elenco nella lingua corrente.
+// Builds/rebuilds the story list in the current language.
+function buildStoryList() {
+  const lang = (typeof __lang !== 'undefined') ? __lang : 'it';
+  list.innerHTML = '';
+  racconti.forEach(r => {
+    const genre = (typeof r.genre === 'object') ? r.genre[lang] : r.genre;
+    const desc  = (typeof r.desc  === 'object') ? r.desc[lang]  : r.desc;
+    // storyId ricavato dal nome file (es. "racconti/il-faro.html" -> "il-faro")
+    const storyId = r.file.split('/').pop().replace('.html', '');
+    const a = document.createElement('a');
+    a.className = 'story-item';
+    a.href = r.file;
+    a.innerHTML =
+      '<span class="si-icon">' + (r.icon || '📖') + '</span>' +
+      '<span class="si-text">' +
+        '<span class="si-name">' + r.name + '</span>' +
+        (r.subtitle ? '<span class="si-subtitle">' + r.subtitle + '</span>' : '') +
+        (genre ? '<span class="si-genre">' + genre + '</span>' : '') +
+        '<span class="si-desc">' + desc + '</span>' +
+      '</span>' +
+      '<span class="si-rating" id="rat-' + storyId + '"></span>' +
+      '<span class="si-arrow">→</span>';
+    list.appendChild(a);
+  });
+  // Recupero le medie voti (asincrono, riempie gli spazi man mano)
+  window.__racconti_for_ratings = racconti;
+  if (window.loadRatings) window.loadRatings(racconti);
+}
+
+// Carica il sistema lingua, poi costruisce la lista.
+// After the language system loads, (re)build the list on every language change.
+window.__onLangChange = buildStoryList;
+</script>
+<script src="lang.js"></script>
+<script>
+  initLang();
+  buildStoryList();
+</script>
+<!-- Sistema voti: recupera le medie da mostrare nelle card -->
+<script type="module">
+  import { getRating } from "./racconti/voti.js";
+  window.loadRatings = async function(racconti) {
+    for (const r of racconti) {
+      const storyId = r.file.split('/').pop().replace('.html', '');
+      const el = document.getElementById('rat-' + storyId);
+      if (!el) continue;
+      try {
+        const { avg, count } = await getRating(storyId);
+        if (count > 0) {
+          el.innerHTML = '<span class="rat-star">★</span> ' + avg.toFixed(1) +
+                         ' <span class="rat-count">· ' + count + (count === 1 ? ' voto' : ' voti') + '</span>';
+        }
+      } catch (e) { /* silenzioso: se non c'è connessione, nessuna media */ }
+    }
+  };
+  // Le card sono già state costruite: riempio le medie ora
+  if (window.__racconti_for_ratings) window.loadRatings(window.__racconti_for_ratings);
+</script>
+</body>
+</html>

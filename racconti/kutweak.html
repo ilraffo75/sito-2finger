@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avventure a Kutweak – Racconti – 2finger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="reader.css">
+</head>
+<body data-accent="green">
+
+<!-- Barra superiore (link + controlli) generata dal motore -->
+<div id="topbarSlot"></div>
+
+<!-- Menu dei capitoli -->
+<div id="chapterMenu" class="wrap">
+  <h1 class="menu-title" id="storyTitle"></h1>
+  <p class="menu-sub" id="storySub"></p>
+  <p class="menu-intro" id="storyIntro"></p>
+  <ul class="chapter-list" id="chapterList"></ul>
+</div>
+
+<!-- Lettore capitolo -->
+<div id="reader" class="wrap">
+  <div class="ch-header">
+    <div class="ch-eyebrow" id="chEyebrow">Capitolo I</div>
+    <h2 class="ch-title" id="chTitle"></h2>
+    <div class="ch-divider"></div>
+  </div>
+  <div class="ch-body" id="chBody"></div>
+  <div class="ch-nav">
+    <button class="nav-btn" id="prevBtn" onclick="prevChapter()">← Precedente</button>
+    <button class="nav-btn center" onclick="showChapterMenu()">Indice capitoli</button>
+    <button class="nav-btn" id="nextBtn" onclick="nextChapter()">Successivo →</button>
+  </div>
+</div>
+
+<!-- Blocco voto a stelle (appare solo sull'ultimo capitolo) -->
+<div id="voteBox" class="wrap vote-box" style="display:none;"></div>
+
+<!-- Il motore condiviso -->
+<script src="reader.js"></script>
+
+<!-- ═══════════════════════════════════════════════════════════
+     DATI DEL RACCONTO — modifica SOLO da qui in giù per un nuovo racconto
+     STORY DATA — to create a new story, copy this file and edit only below
+     ═══════════════════════════════════════════════════════════ -->
+<script>
+const story = {
+  title: "Avventure a Kutweak",
+  storyId: "kutweak",
+  subtitle: "Quella volta in cui Jack ruppe lo stipite al Pollicino senza tirare imprecazioni",
+  author: "Raffaele \"2finger\" Bonfanti",
+  note: "La prima versione è stata scritta a quattro mani, su carta da lettere, con la mia carissima amica Isabella IBE.",
+  intro: "Kutweak, città dove gli avvoltoi muggiscono e i bar servono molliche calde. Jack Raoul Hossy insegue la sua Coja, maestra del travestimento, tra fughe rovinose, stipiti traditori e rivelazioni afrodisiacissime.",
+  chapters: [
+    {
+        "title": "Il Camaleonte",
+        "paragraphs": [
+            "Quel giorno, nella città di Kutweak, sentivo che sarebbe successo qualcosa di insolito; gli uccellini nitrivano invece di cinguettare, gli avvoltoi muggivano invece di… di… beh, invece di fare il loro solito verso. I miei amici Hantel e Gresel suonavano, con uno sgangherato pianoforte a coda mozza, la hit del momento «Voglio andare a vivere in campagna», come se già non bastasse la loro uggiosa vita contadina.",
+            "Gestivano il bar Pollicino da più di 20 anni e ne andavano fieri perché era sempre pieno di gente; infatti era l'unico bar nel quale si servivano molliche calde.",
+            "Io invece, Jack Raoul Hossy, me ne stavo seduto a bere un buon Stercodivitello caldo. Al tavolo vicino si trovava un tipo sospetto, vestito alla Colombo, con un cappello stile Indiana Jones, una sciarpa di Armani e un apparecchio per i denti vecchio stile. Grondava di sudore, eppure non accennava a togliersi nemmeno i guanti e gli scarponi da sci.",
+            "Il maledetto mi pedinava da seduto, glielo leggevo negli occhi e sulla fronte, anche se la scritta «Ti sto pedinando» stava pian piano scomparendo, cancellata dalle gocce di sudore. Aveva sempre gli occhi puntati su di me. Ogni tanto usava il sinistro per controllare l'orologio, ma il destro restava inchiodato nella stessa posizione.",
+            "Tutto ciò mi indusse a pensare ad un soprannome: il «Camaleonte»."
+        ]
+    },
+    {
+        "title": "Tentata fuga",
+        "paragraphs": [
+            "Erano ormai le 19:00 e per distrarmi dallo sguardo fisso del Camaleonte ordinai dell'altro Stercodivitello. Chiamai la mia cameriera preferita, Dixie, che arrivò con il solito tanga ascellare color pelle e due noci di cocco piazzate esattamente dove dovevano stare.",
+            "Intanto il Camaleonte si era abbassato la sciarpa di Armani e si era tolto l'apparecchio per denti vecchio stile.",
+            "Il mio cuore cominciò a battere sempre più forte quando vidi che si stava togliendo gli scarponi da sci, così bevvi tutto d'un fiato quel drink marroncino fumante e mi alzai, dirigendomi verso la porta.",
+            "Arrivato all'uscio, mi tolsi i calzoni e alzai i miei slip fino a sembrare in perizoma e poi mi voltai verso Dixie, mostrandole le natiche. Era il rituale per dirle: «Ci vediamo domani sera, salutami Hantel e Gresel».",
+            "Ma tirai troppo l'elastico delle mutande verso l'alto, così l'elastico si strappò con il classico suono di un elastico che si strappa, facendomi rimanere nudo dalla vita in giù.",
+            "Rovesciai il primo tavolo a portata di mano per distrarre il Camaleonte. Presi la tovaglia, avvolgendola al collo come un mantello e uscii volando dal locale.",
+            "Mi ricordai tardi che non sapevo volare.",
+            "Questo gesto mi costrinse, per i successivi due giorni, a fare impacchi freddi alle parti basse, che avevo fatto strisciare sul pavimento mentre «volavo».",
+            "Ma in quel momento, vidi qualcosa che aveva dell'incredibile, facendomi dimenticare del bruciore ai miei attributi. Avrei preferito diventare cieco, sordo, muto, impot… beh, non esageriamo… fatto sta che il Camaleonte si stava trasformando!"
+        ]
+    },
+    {
+        "title": "Rivelazioni pericolose",
+        "paragraphs": [
+            "No, non stava cambiando semplicemente colore, era qualcosa di più afrodisiaco, oserei dire afrodisiacissimo! Ormai aveva appoggiato sul tavolino la sciarpa, l'apparecchio per i denti (vecchio stile) e gli scarponi da sci. Il tanfo che ne uscì mi provocò un leggero conato di vomito che mi costrinse ad appoggiarmi allo stipite; un giramento di testa mi colpì quando riconobbi quei piedi. Erano cosparsi di peli! Crescevano ovunque, persino sotto le unghie e di lato.",
+            "Cercai di ritrovare la calma.",
+            "Allora il Camaleonte, che ormai non era più il Camaleonte di prima, si tolse anche il cappello di Indy, rivelando una folta chioma rossa che le coprì il viso. Con una finezza da far paura tirò indietro la testa, e i capelli, seguendo le leggi della fisica, si spostarono all'indietro, mostrando finalmente il suo viso per quello che realmente era: Coja.",
+            "A parte l'incuranza per i piedi, lei era fantastica, aveva un corpo spettacolare che era ancora più spettacolare mentre si toglieva l'impermeabile di Colombo e metteva in risalto la sua quarta esagerata, con una scollatura da arresto cardiaco. Il suo fondoschiena era un culo con i fiocchi, probabilmente perché si era dimenticata di togliere dal vestito i nastri che aveva messo a Natale dell'anno scorso. Salendo di inquadratura arrivai agli occhi, color viola prugna, talmente limpidi da farmi intravedere il nocciolo… Il suo nasino alla francese mi fece venire di quelle voglie incontrollate di andare a fare il salto con gli sci che quasi le chiesi se mi prestava gli scarponi. Ma quando lo sguardo arrivò alla sua bocca, si accesero tanti piacevoli ricordi e lo stipite della porta non resse più il peso; facendo un rumore simile a quello di uno stipite che si rompe, si ruppe.",
+            "Caddi ma mi rialzai in tempo record, dato che ero atterrato su un formicaio; guardai per un'ultima volta la mia Coja che, porca Coja, era proprio lei, e scappai di corsa fuori dal Pollicino nell'immensa città di Kutweak."
+        ]
+    },
+    {
+        "title": "Ripensamenti inutili",
+        "paragraphs": [
+            "Continuai a correre, superando una ridicola casa rosa con i balconi trasparenti e, raggiunto un contenitore ecologico per il vetro, mi accorsi di essere appena passato davanti a casa mia. Così tornai indietro ed entrai… quei balconi trasparenti proprio non riuscivo a ricordarmeli…",
+            "In lontananza si sentì una potente esplosione che mi fece venire voglia di fumare una sigaretta e iniziai a pensare ancora a quella Coja. Il tempo mi aveva fatto dimenticare quanto fosse brava a travestirsi! Fu per questo che tre anni fa credetti di essere stato abbandonato: alzandomi una mattina, la cercai ovunque ma non riuscii a trovarla, così me ne andai lontano per dimenticarla e pochi giorni dopo un avvoltoio mi portò una lettera con scritto:",
+            "<em>«…ero il comodino… Baci, Coja».</em>",
+            "Ma che importava ora? Lei era nuovamente lontana.",
+            "Poi mi ricordai di averla vista poco fa al Pollicino!",
+            "Indossate delle mutande quasi nuove, mi buttai dal balcone trasparente, precipitandomi di nuovo da Hantel e Gresel. Vidi che l'ingresso era stato scardinato; qualche delinquente aveva distrutto e rubato lo stipite della porta. Dall'altro lato della strada notai anche un camion ribaltato che bruciava.",
+            "Mi affacciai all'ingresso e diedi una rapida occhiata alle persone presenti nel locale: Coja era sparita!"
+        ]
+    },
+    {
+        "title": "Ogni lasciata è persa",
+        "paragraphs": [
+            "L'avevo persa di nuovo!"
+        ]
+    },
+    {
+        "title": "Il capitolo 5 era solo per enfasi",
+        "paragraphs": [
+            "Cominciai a saltare e battere i piedi per terra come un bambino piccolo e viziato. Ma capii che non avrei ottenuto altro che costernazione e frustrazione reagendo in quel modo; decisi anche di smetterla di parlare così difficile se volevo capire qualcosa di quello che pensavo.",
+            "Entrai e mi sedetti al tavolo di prima. Mi accorsi che fuori dalla finestra una figura inquietante mi osservava, reggendo fra le mani un fazzoletto insanguinato.",
+            "Mister Inquietante X, così battezzato in quel momento, si accorse di essere stato visto e si lanciò nel locale, spaccando il vetro con la testa. Si girarono tutti spaventati e incuriositi da quel frastuono, rimanendo a bocca aperta: quel tale aveva una cospicua capigliatura bionda che gli copriva praticamente tutta la faccia ad eccezione di un particolare, impossibile da non individuare: il naso! Fu proprio quel naso a salvarmi da un infarto, che fu sostituito da una sonora loffa.",
+            "«Perry Nason!» esclamai con un sorriso serafico. «Che magnifica entrata ad effetto!»",
+            "«Jack Raoul Hossy!» disse, scostandosi i capelli dalla fronte. «Ho una cosa da riferirti e non ti farà piacere. Ma prima gradirei del ghiaccio da mettere sul naso visto che l'ho appena usato per sfondare la finestra…»"
+        ]
+    },
+    {
+        "title": "Il gran finale!",
+        "paragraphs": [
+            "«Praticamente, la storia è questa…» cominciò il discorso Perry mentre faceva gli impacchi al naso e io al mio pacco. «Quando sei uscito dal locale, con lo stipite incastrato fra i glutei, la dolce Coja ti ha rincorso ma nell'attraversare la strada non ha guardato a destra e a sinistra. Puoi immaginarti il resto… proprio in quel momento passava un'autocisterna piena di benzina che, per cercare di evitarla, l'ha colpita in pieno. Così facendo, l'autocisterna si è ribaltata, rovesciando litri e litri di benzina sui resti squarciati della povera Coja. Dopo qualche secondo c'è stata una fragorosa esplosione che mi ha fatto piombare in testa questo…»",
+            "Perry mise una mano nella tasca, dalla quale estrasse un fazzoletto sporco di sangue e fuliggine. Lo appoggiò sul tavolo e lo aprì piano, ma talmente piano che non riuscii a trattenere uno sbadiglio.",
+            "Anche se un po' bruciacchiati, i peli che uscivano da sotto le unghie lo distinguevano da qualunque dito di essere umano: era l'alluce della mia Coja!",
+            "Ero felice!",
+            "Ora Coja era tutta mia… beh, un pezzo, perlomeno. E sicuramente non avrei più corso il rischio di perderla; come potrebbe un alluce travestirsi da solo?",
+            "Con una cifra di cose in testa, uscii dal Pollicino con un alluce in tasca ringraziando il mio amicone Perry e mi diressi tronfio verso il tramonto… e per fortuna che questo non è un film, altrimenti sarei in controluce!"
+        ]
+    }
+]
+};
+initStory(story);
+</script>
+<!-- Sistema voti a stelle (Firebase) -->
+<script type="module">
+  import { initStarWidget } from "./voti.js";
+  window.initStarWidget = initStarWidget;
+  // Se siamo gia sull'ultimo capitolo quando il modulo carica, lo attiviamo
+  const vb = document.getElementById("voteBox");
+  if (vb && vb.style.display !== "none" && !vb.dataset.ready && window.__story && window.__story.storyId) {
+    vb.dataset.ready = "1";
+    initStarWidget(vb, window.__story.storyId);
+  }
+</script>
+<!-- Sistema bilingue IT/EN (l'interfaccia; il racconto resta in italiano) -->
+<script src="../lang.js"></script>
+<script>initLang();</script>
+</body>
+</html>
