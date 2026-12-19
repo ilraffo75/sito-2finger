@@ -3110,7 +3110,7 @@ function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;try{update(
 
 // ---------- input ----------
 function onDown(e){
-  initAudio();const x=e.clientX,y=e.clientY;G.press={x,y,t:performance.now()};
+  initAudio();const x=e.clientX,y=(e.clientY-SAT);G.press={x,y,t:performance.now()};
   for(let i=G.btnsLast.length-1;i>=0;i--){const b=G.btnsLast[i];if(x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h){b.fn();return}}
   if(G.overlay==='name'){NI.blur();return}
   if(G.state==='intro'){introTap();return}
@@ -3122,15 +3122,19 @@ function onDown(e){
   let px=x,py=y;if(G.boardM){const q=G.boardM.inverse().transformPoint(new DOMPoint(x,y));px=q.x;py=q.y}
   const t=tileAt(px,py);if(G.tool){if(t)useTool(t);else G.tool=null;return}if(t)tapTile(t);else if(G.sel){G.sel=null;SFX.release()}
 }
-cv.addEventListener('pointerdown',e=>{e.preventDefault();G.ptr={x:e.clientX,y:e.clientY,touch:e.pointerType!=='mouse'};onDown(e)});
+cv.addEventListener('pointerdown',e=>{e.preventDefault();G.ptr={x:e.clientX,y:(e.clientY-SAT),touch:e.pointerType!=='mouse'};onDown(e)});
 addEventListener('pointerup',e=>{if(G.state==='cow')cowUp();patchUp();if(G.state==='map'&&G.mapDrag){if(!G.mapDrag.moved)mapTap(G.mapDrag.x0,G.mapDrag.y0);G.mapDrag=null}});
 cv.addEventListener('wheel',e=>{if(G.state==='map'){G.mapScroll=mapClamp(G.mapScroll-e.deltaY);e.preventDefault()}},{passive:false});addEventListener('pointercancel',()=>{if(G.cow)G.cow.drag=null});
-cv.addEventListener('pointermove',e=>{if(G.state==='map'&&G.mapDrag){const d=e.clientY-G.mapDrag.y0;if(Math.abs(d)>8)G.mapDrag.moved=true;G.mapScroll=mapClamp(G.mapDrag.s0+d)}if(G.state==='cow')cowMove(e.clientX,e.clientY);patchMove(e.clientX,e.clientY);if(e.pointerType==='mouse'||e.buttons)G.ptr={x:e.clientX,y:e.clientY,touch:e.pointerType!=='mouse'}});
+cv.addEventListener('pointermove',e=>{if(G.state==='map'&&G.mapDrag){const d=(e.clientY-SAT)-G.mapDrag.y0;if(Math.abs(d)>8)G.mapDrag.moved=true;G.mapScroll=mapClamp(G.mapDrag.s0+d)}if(G.state==='cow')cowMove(e.clientX,(e.clientY-SAT));patchMove(e.clientX,(e.clientY-SAT));if(e.pointerType==='mouse'||e.buttons)G.ptr={x:e.clientX,y:(e.clientY-SAT),touch:e.pointerType!=='mouse'}});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{if(G.state!=='play')return;const k=e.key.toLowerCase();if(k==='escape'||k==='p'){G.overlay=G.overlay==='pause'?null:G.overlay||'pause'}else if(G.overlay)return;else if(k==='h')useHint();else if(k==='s')useShuffle();else if(k==='z'||k==='backspace')undo()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(G.state==='play'&&!G.overlay)G.overlay='pause';if(AC&&AC.state==='running')AC.suspend().catch(()=>{})}else if(AC&&sndOn)AC.resume().catch(()=>{})});
 let rzT=0;
-function resize(){W=innerWidth;H=innerHeight;DPR=Math.min(devicePixelRatio||1,3);appW=Math.min(W,520);appX=(W-appW)/2;UI.top=H<700?92:106;UI.bot=H<700?96:108;
+// iPhone home-screen mode: keep the game out of the status bar and the home indicator
+let SAT=0,SAB=0,saProbe=null;
+function readSafe(){if(!saProbe){saProbe=document.createElement('div');saProbe.style.cssText='position:fixed;top:0;left:0;width:0;height:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none';document.body.appendChild(saProbe)}
+  const cs=getComputedStyle(saProbe),q=new URLSearchParams(location.search);SAT=parseFloat(cs.paddingTop)||0;SAB=parseFloat(cs.paddingBottom)||0;if(q.has('sat'))SAT=+q.get('sat');if(q.has('sab'))SAB=+q.get('sab')}
+function resize(){readSafe();W=innerWidth;H=innerHeight-SAT-SAB;cv.style.position='fixed';cv.style.left='0';cv.style.top=SAT+'px';DPR=Math.min(devicePixelRatio||1,3);appW=Math.min(W,520);appX=(W-appW)/2;UI.top=H<700?92:106;UI.bot=H<700?96:108;
   cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cv.style.width=W+'px';cv.style.height=H+'px';buildBG();menuSlab=null;if(G.tiles.length)fitBoard()}
 addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(resize,120)});
 
