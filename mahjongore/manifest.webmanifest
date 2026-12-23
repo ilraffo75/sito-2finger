@@ -3,7 +3,7 @@
   "short_name": "MahjonGore",
   "start_url": "./",
   "scope": "./",
-  "display": "fullscreen",
+  "display": "standalone",
   "orientation": "portrait",
   "background_color": "#140808",
   "theme_color": "#140808",
