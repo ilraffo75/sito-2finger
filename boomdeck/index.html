@@ -48,7 +48,44 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .hs{position:absolute;width:6px;height:6px;background:#ffe066}.s1{left:8%;top:22%;background:#ff5a36}.s2{right:6%;top:12%}.s3{right:12%;bottom:14%;background:#ffb000}.s4{left:14%;bottom:8%;background:#4dd4ff}
 #menu{background:#12131a}
 #lbB{margin:0 0 10px}
-.mrow{display:flex;justify-content:center}.mrow .btn{margin:0;width:calc(50% - 5px)}
+.mrow2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.mrow2 .sq{height:auto!important;margin:0!important;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:18px;line-height:1.1}.mrow2 b{font:700 13px "Space Grotesk",sans-serif}.mrow2 small{font-size:11px;color:var(--amb)}
+#thOv{background:#12131a}#thOv .box{max-width:460px}#thSub{color:var(--dim);font-size:12px;margin:2px 0 10px;text-align:center}
+#thGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:60vh;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;margin:0 0 12px;padding:2px}
+.thc{background:var(--panel);border:2px solid #2a2c38;border-radius:12px;padding:7px;text-align:center;color:var(--ink);font:inherit;cursor:pointer}.thc.on{border-color:#5ee6a0;box-shadow:0 0 0 2px #5ee6a033}.thc:disabled{cursor:default}
+.thp{height:98px;border-radius:8px;margin-bottom:6px;position:relative;overflow:hidden}
+.thp .tcb,.thp .tcf{position:absolute;width:46px;height:64px;border-radius:5px;top:16px}
+.thp .tcb{left:calc(50% - 6px);transform:rotate(12deg);box-shadow:0 4px 0 #0006}
+.thp .tcf{left:calc(50% - 36px);transform:rotate(-8deg);background:#f3f1ea;display:grid;place-items:center;box-shadow:0 4px 0 #0007;transition:transform .2s}
+.thp .tcf svg{width:32px;height:32px;display:block}
+.thp .tcf.back{background:repeating-linear-gradient(45deg,#2a2c38 0 4px,#1f2230 4px 8px);box-shadow:inset 0 0 0 2px #3a3c4a,0 4px 0 #0007}
+.thc.lk .thp{filter:saturate(.35) brightness(.7)}
+.thc.on .tcf{animation:thbob 1.6s ease-in-out infinite}@keyframes thbob{50%{transform:rotate(-5deg) translateY(-3px)}}
+.thc:not(:disabled):active .tcf{transform:rotate(-2deg) scale(1.05)}
+.thc b{font-family:Silkscreen,monospace;font-weight:400;font-size:13px}
+.thc .pl{display:inline-block;margin-top:4px;font-size:11px;padding:2px 7px;border-radius:6px;background:#2a2c38;color:#ffb000;line-height:1.3}
+.thc.on .pl{background:#1f3a2c;color:#5ee6a0}.thc .pl.go{background:#3a2a10;color:#ffe066}.thc .pl.soon{background:#2a2c38;color:var(--dim)}
+@media (prefers-reduced-motion:reduce){.thc.on .tcf{animation:none}}
+.thc b{display:block}
+.tp-classic{background:linear-gradient(160deg,#262938,#12131a)}.tp-halloween{background:linear-gradient(#3a1a4a,#140a18 70%,#3a2614 70%)}.tp-pirates{background:linear-gradient(#1d4a66,#0f2a3a 65%,#c9a86a 65%)}.tp-space{background:radial-gradient(circle at 70% 30%,#4b2c7a,#0a0a18 70%)}.tp-winter{background:linear-gradient(#9ad0ec,#e8f4fa 70%,#fff 70%)}.tp-gold{background:linear-gradient(160deg,#ffe066,#c98a00)}.tp-neon{background:linear-gradient(160deg,#ff2e9a,#1a0a2a 55%,#4dd4ff)}.tp-champion{background:linear-gradient(160deg,#5a2a7a,#1a0a2a)}
+#achOv{background:#12131a}#achOv .box{max-width:460px}#achSub{color:var(--dim);font-size:12px;margin:2px 0 10px;text-align:center}
+#achTot{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}#achTot span{background:var(--panel);border-radius:8px;padding:4px 8px;font-size:13px}
+#achList{text-align:left;max-height:58vh;overflow-x:hidden;overflow-y:auto;padding-right:2px;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}#achList .at{min-width:0;overflow-wrap:anywhere}#achList .ach{min-width:0;max-width:100%;box-sizing:border-box}#achList h3{font:12px Silkscreen,monospace;margin:12px 2px 4px;color:var(--ink)}
+.ach{background:var(--panel);border:1px solid #2a2c38;border-radius:10px;padding:9px 11px;margin:6px 0}.ach.ok{border-color:#5ee6a066}
+.at{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:14px}.at i{font-style:normal;font-size:11px;padding:3px 7px;border-radius:6px;background:#2a2c38;color:var(--amb);white-space:nowrap}.ach.ok .at i{background:#1f3a2c;color:#5ee6a0}
+.ach .bar{height:7px;border-radius:4px;background:#2a2c38;margin-top:7px;overflow:hidden}.ach .bar b{display:block;height:100%;background:linear-gradient(90deg,#ffb000,#ff5a36)}.ach.ok .bar b{background:#5ee6a0}
+.ap{font-size:11px;color:var(--dim);margin-top:4px}
+#achToast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:40;background:#1c1d26;border:2px solid #ffb000;border-radius:12px;padding:10px 16px;text-align:center;box-shadow:0 10px 30px #000a;min-width:240px;max-width:92vw;pointer-events:none}
+#achToast[hidden]{display:none}#achToast b{display:block;font:13px Silkscreen,monospace;color:#ffb000}#achToast span{display:block;font-weight:700;margin-top:4px}#achToast small{display:block;margin-top:4px;color:#5ee6a0;font-size:12px}
+#achToast.dly{border-color:#5ee6a0}#achToast.dly b{color:#5ee6a0}
+.dly{background:#161f1a;border:1px solid #5ee6a044;border-radius:12px;padding:8px 9px 4px;margin:0 0 6px}.dlyh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px 2px}.dlyh b{font:12px Silkscreen,monospace;color:#5ee6a0}.dlyh span{font-size:11px;color:var(--dim)}
+.ach.dc .at span{min-width:0}.ach.dc i.pr{color:var(--dim)}.rt{flex:none;border:0;border-radius:7px;background:#ffb000;color:#12131a;font:700 12px 'Space Grotesk',sans-serif;padding:6px 10px;cursor:pointer;animation:rtp 1.1s ease-in-out infinite}@keyframes rtp{50%{transform:scale(1.07)}}
+.dbank{margin:6px 0 2px;padding:6px;border:1px dashed #ffb00088;border-radius:9px;background:#2a1f10;color:#ffe066;font-size:12px;text-align:center}.dnote{font-size:11px;color:var(--dim);margin:6px 2px 4px!important;text-align:left}
+.mrow2 .sq{position:relative}.mrow2 .dot{position:absolute;top:6px;right:8px;width:10px;height:10px;border-radius:50%;background:#ffb000;box-shadow:0 0 0 2px #12131a;animation:rtp 1.1s ease-in-out infinite}
+.mb-bonus{display:block;font:700 11px 'Space Grotesk',sans-serif;color:#ffe066}
+@media (prefers-reduced-motion:reduce){.rt,.mrow2 .dot{animation:none}}
+#achToast.in{animation:achin .35s ease-out}@keyframes achin{from{transform:translate(-50%,-30px);opacity:0}}
+.trb{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:4px;font-size:11px;vertical-align:-3px}.trb.t1{background:#4a3218}.trb.t2{background:#3a3f4c}.trb.t3{background:#5a4510}.trb.t4{background:#3a1a4a}
+.mrow{display:flex;justify-content:center}@media (max-height:600px){.mrow2{margin:6px 0}.mrow2 .sq{padding:5px 4px;font-size:15px}#menu .hero{width:min(120px,34vw)}}.mrow .btn{margin:0;width:calc(50% - 5px)}
 @media (prefers-reduced-motion:reduce){.hcard.front,.spark{animation:none}}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
 #contE{grid-column:1;grid-row:1}#contH{grid-column:2;grid-row:1}#newG{grid-column:1;grid-row:2}#newH{grid-column:2;grid-row:2}
@@ -89,6 +126,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 #hand{display:flex;align-items:flex-end;justify-content:center;gap:24px;margin-top:12px;min-height:124px}
 .brow{display:flex;gap:8px}#bagB{position:relative;min-width:40px;height:36px;display:grid;place-items:center}#bagB[hidden]{display:none}#bagB.off{opacity:.35}#bagN[hidden]{display:none}
 #bagTray{position:fixed;left:12px;right:12px;bottom:190px;z-index:20;background:#1c1d26;border:2px solid #ffb000;border-radius:14px;padding:12px;box-shadow:0 10px 30px #000a;max-width:460px;margin:0 auto}
+#bagBk{display:none;position:fixed;inset:0;z-index:19;background:#0008}#bagTray:not([hidden])+#bagBk{display:block}
 #bagTray h3{margin:0 0 8px;font:14px Silkscreen,monospace;color:#ffb000;display:flex;justify-content:space-between;align-items:baseline;gap:8px}#bagTray h3 small{color:var(--dim);font:12px 'Space Grotesk',sans-serif}
 .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .slot{background:#12131a;border:1px solid #2e3040;border-radius:10px;padding:10px 6px;text-align:center;font:12px 'Space Grotesk',sans-serif;color:var(--ink);min-height:86px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
@@ -257,7 +295,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 .perk.off{opacity:.4}
 .price{float:right;color:#4dd4ff;font-weight:700;text-align:right}.price s{display:block;font-size:15px;line-height:1;margin-bottom:2px;font-weight:500;color:var(--dim);text-decoration-thickness:2px;text-decoration-color:#ff5a3c}.price .up{color:var(--cy)}.price i{font-style:normal;color:#ffb000}
 .infl{display:block;margin-top:4px;font-size:12px;font-weight:600;color:#ffb000;letter-spacing:.3px}
-.ov{position:fixed;inset:0;z-index:10;background:#12131af2;display:flex;align-items:center;justify-content:center;padding:20px}
+.ov{position:fixed;inset:0;z-index:10;background:#12131af2;display:flex;align-items:flex-start;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}.ov>.box{margin:auto 0}
 .ov[hidden]{display:none}
 .box{width:100%;max-width:420px;text-align:center}
 .box h1{font-family:Silkscreen;font-size:46px;line-height:1;margin:0 0 6px;color:var(--hot)}
@@ -290,7 +328,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
     <div id="side2"><div class="brow"><button class="ib" id="bagB" hidden><svg viewBox="0 0 10 11" width="20" height="20" shape-rendering="crispEdges"><path fill="#ffb000" d="M3 0h4v1h1v2h1v1h1v6H9v1H1v-1H0V4h1V3h1V1h1zM4 1v2h2V1z"/><path fill="#c98a00" d="M2 6h6v2H2z"/><path fill="#12131a" d="M4 6h2v1H4z"/></svg><span class="bdg" id="bagN"></span></button><button class="ib" id="pinfo"><svg viewBox="0 0 10 10" width="20" height="20" shape-rendering="crispEdges"><path d="M6 0H3L1 5h3L2 10l7-6H5z" fill="#ffb000"/></svg><span class="bdg" id="pcount"></span></button></div><span class="sub" id="nextL"></span><div id="peek"></div></div>
   </div>
 </div>
-<div id="bagTray" hidden><h3><span id="bagT"></span><small id="bagS"></small></h3><div class="slots" id="bagSlots"></div><div class="bagAct"><button class="no" id="bagNo"></button><button class="go" id="bagGo"></button></div></div>
+<div id="bagTray" hidden><h3><span id="bagT"></span><small id="bagS"></small></h3><div class="slots" id="bagSlots"></div><div class="bagAct"><button class="no" id="bagNo"></button><button class="go" id="bagGo"></button></div></div><div id="bagBk"></div>
 <canvas id="fx"></canvas>
 <div class="ov" id="menu"><div class="box">
   <h1>BOOM<br>DECK</h1><p id="mBest"></p><p id="mWeek" hidden></p>
@@ -311,8 +349,11 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 <g class="spark"><path fill="#ffe066" d="M24 10h2v2h-2z"/><path fill="#ff5a36" d="M26 8h1v1h-1zM23 8h1v1h-1zM27 11h1v1h-1zM25 7h1v1h-1z"/><path fill="#ffb000" d="M26 9h1v1h-1zM23 11h1v1h-1z"/></g>
 </svg></div><i class="hs s1"></i><i class="hs s2"></i><i class="hs s3"></i><i class="hs s4"></i></div>
   <div class="modes"><button class="btn cont ez" id="contE" hidden></button><button class="btn cont hard" id="contH" hidden></button><button class="btn mode ez" id="newG"></button><button class="btn mode hard" id="newH"></button></div>
-  <button class="btn alt" id="lbB"></button><div class="mrow"><button class="btn alt" id="howB"></button></div><p id="whoL" hidden><span id="whoN"></span><button class="linkbtn" id="whoC"></button><span id="ver">v1.8</span></p><p id="iosHint" hidden></p>
+  <button class="btn alt" id="lbB"></button><div class="mrow2"><button class="btn alt sq" id="chB"></button><button class="btn alt sq" id="thB"></button><button class="btn alt sq" id="howB"></button></div><p id="whoL" hidden><span id="whoN"></span><button class="linkbtn" id="whoC"></button><span id="ver">v1.9</span></p><p id="iosHint" hidden></p>
 </div></div>
+<div class="ov" id="achOv" hidden><div class="box"><h2 id="achTitle"></h2><p id="achSub"></p><div id="achTot"></div><div id="achList"></div><button class="btn" id="achClose"></button></div></div>
+<div id="achToast" hidden></div>
+<div class="ov" id="thOv" hidden><div class="box"><h2 id="thTitle"></h2><p id="thSub"></p><div id="thGrid"></div><button class="btn" id="thClose"></button></div></div>
 <div class="ov" id="perkOv" hidden><div class="box"><h2 id="pTitle"></h2><p id="pSub" style="color:var(--cy);font-weight:700;font-size:20px"></p><div id="perks"></div><button class="btn alt" id="rerollB" hidden></button><button class="btn" id="nextR"></button></div></div>
 <div class="ov" id="infoOv" hidden><div class="box"><h2 id="iTitle"></h2><div id="iList" style="max-height:62vh;overflow:auto"></div><button class="btn alt" id="iClose"></button></div></div>
 <div class="tip" id="tip" hidden></div>
@@ -332,7 +373,7 @@ const TARGET=10;const tg=p=>p&&p.ob==='target'||p&&p.ob==='curse'?p.target:TARGE
 const OBS=['target','crack','curse','parity','works','lava'],OBU={lock:3,target:3,crack:4,curse:5,parity:4,works:5,lava:5}; // column obstacles and the round they start to appear
 const T={
 it:{best:"Record",round:"Round",deck:"Mazzo",combo:"Combo",discard:"Scarta",next:"Prossime",newG:"Nuova partita",cont:"Continua · Round ",
-rules:["Tocca una colonna per metterci la carta in mano.","Arriva a <b>10 esatto</b>: la colonna esplode e fai punti. Più carte = più punti.","Superi 10: la colonna si spegne e perdi un ♥.","<b>✸</b> fa esplodere subito una colonna. <b>×2</b> ne raddoppia il valore. Tocca una carta speciale in mano per sapere cosa fa.","<b>TRYHARD:</b> carte cattive: <b>−2</b> toglie, <b>≋</b> nebbia nasconde il totale per 3 turni, il <b>7</b> fa sballare facilmente, il <b>Ladro</b> ti toglie i punti della sua colonna quando esplode (una ✸ lo ferma).","<b>TRYHARD:</b> se non usi una colonna per 15 carte si chiude col <b>lucchetto</b> per 3 turni (un lucchetto grigio ti avvisa 3 carte prima). Colonne speciali: bersaglio diverso da 10, crepa, maledetta, <b>pari/dispari</b> (accetta solo quelle carte) <b>lavori in corso</b> (si chiude e si riapre a ogni carta giocata) e <b>lava</b> (a ogni carta giocata scioglie di 1 la carta più in basso).","Finisci il mazzo: ogni colonna esplosa è una bomba da usare in miniera per trovare gemme ◆, da spendere in potenziamenti come il <b>Jolly</b>. Attenzione: più gemme hai, più il negozio rincara!","<b>TRYHARD:</b> nel negozio puoi mettere fino a 3 power up nello <b>zaino</b> 🎒 e attivarli tu all'inizio di un round, prima della prima carta. Il Ladro ruba anche dallo zaino!"],
+rules:["Tocca una colonna per metterci la carta in mano.","Arriva a <b>10 esatto</b>: la colonna esplode e fai punti. Più carte = più punti.","Superi 10: la colonna si spegne e perdi un ♥.","<b>✸</b> fa esplodere subito una colonna. <b>×2</b> ne raddoppia il valore. Tocca una carta speciale in mano per sapere cosa fa.","<b>TRYHARD:</b> carte cattive: <b>−2</b> toglie, <b>≋</b> nebbia nasconde il totale per 3 turni, il <b>7</b> fa sballare facilmente, il <b>Ladro</b> ti toglie i punti della sua colonna quando esplode (una ✸ lo ferma).","<b>TRYHARD:</b> se non usi una colonna per 15 carte si chiude col <b>lucchetto</b> per 3 turni (un lucchetto grigio ti avvisa 3 carte prima). Colonne speciali: bersaglio diverso da 10, crepa, maledetta, <b>pari/dispari</b> (accetta solo quelle carte) <b>lavori in corso</b> (si chiude e si riapre a ogni carta giocata) e <b>lava</b> (a ogni carta giocata scioglie di 1 la carta più in basso).","Finisci il mazzo: ogni colonna esplosa è una bomba da usare in miniera per trovare gemme ◆, da spendere in potenziamenti come il <b>Jolly</b>. Attenzione: più gemme hai, più il negozio rincara!","<b>TRYHARD:</b> nel negozio puoi mettere fino a 3 power up nello <b>zaino</b> 🎒 e attivarli tu all'inizio di un round, prima della prima carta. Il Ladro ruba anche dallo zaino!","<b>TRYHARD:</b> completa le <b>Sfide</b> 🏆 per guadagnare trofei (il più alto compare accanto al tuo nome) e sbloccare nuovi temi grafici 🎨.","<b>Sfide di oggi</b> 🎁: ogni giorno 3 sfide facili, valide in EZ e TRYHARD. Ritira ogni ricompensa nella schermata Sfide per avere +1 mossa nella prossima miniera."],
 roundDone:"Round superato!",pick:"Scegli un potenziamento",over:"Game over",again:"Riprova",menu:"Menu",reached:"Round raggiunto",newRec:"Nuovo record!",unlock:"NUOVO",shield:"Scudo!",bust:"Sballato!",saved:"Salvato al round ",
 p:{peek:["Occhio lungo","Vedi le prossime carte: 2, poi 3 al livello 2."],heart:["Cuore extra","+1 ♥ subito (massimo 5)."],discard:["Cestino","+1 scarto per round."],boom:["Più botto","+50% punti dalle esplosioni."],chain:["Reazione a catena","Un'esplosione aggiunge +1 alle colonne vicine: se arrivano a 10, esplodono anche loro."],shield:["Scudo","Il primo sballo di ogni round non costa cuori (+1 per livello)."],pile4:["Quarta colonna","Gioca con 4 colonne."],reroll:["Rimescola","Tienilo finché vuoi: nel negozio ti permette di rifare l'estrazione dei premi proposti. Si consuma con l'uso."],tf:["2finger","Tienilo finché vuoi: quando lo usi fa esplodere insieme tutte le colonne con delle carte, ognuna vale totale × 5. Si consuma con l'uso."],
 net:["Rete di sicurezza","Una volta per round, se una colonna arriva a 11 torna a 10 ed esplode."],defib:["Defibrillatore","Una volta per partita, quando perdi l'ultimo cuore ne recuperi 1."],
@@ -342,10 +383,10 @@ sweep:["Spazzino","Una volta per round svuoti una colonna, senza penalità né p
 steady:["Combo salda","Il primo sballo di ogni round non azzera la combo."],dyna:["Carica di dinamite","Le carte ✸ escono più spesso e valgono ×8 invece di ×5."],
 big:["Grande botto","Una colonna che esplode con 4 o più carte dà +100 punti."],fuse:["Miccia lunga","In miniera ogni bomba scava 3 caselle invece di 2."],
 nose:["Fiuto del minatore","+1 bomba in miniera se finisci il round senza sballare."]},
-contShort:"CONTINUA",cfTitle:"Nuova partita {m}?",cfSub:"La partita salvata (round {r}) andrà persa.",cfYes:"Sì, ricomincia",destroyed:"Distrutte",bonusD:"BONUS DISTRUZIONE!",cdBomb:"Fa esplodere subito la colonna: punti = totale × {m}. Su una colonna speciale distrugge l'ostacolo, anche il lucchetto.",cdX2:"Raddoppia il totale della colonna, poi sparisce.",cdMinus:"Toglie 2 dal totale della colonna (non scende sotto 0).",cdFog:"Vale 0. Per 3 turni non vedi il totale della colonna su cui la metti.",cdSeven:"Una carta da 7: attento, fa sballare facilmente!",left:"carte rimaste",askName:"Come ti chiami?",askSub:"Il nome compare nella classifica online. Non serve registrarsi.",play:"Gioca",cancel:"Annulla",needName:"Scrivi un nome per giocare.",badName:"Questo nome non è consentito: ti abbiamo dato un nome a caso. Puoi sceglierne un altro o tenerlo.",playingAs:"Giochi come",bagT:"ZAINO",bagS:"Attivabile prima della prima carta",bagEmpty:"vuoto",bagUse:"Attiva",bagPick:"Scegli un oggetto",bagInShop:"si usa nel negozio",buyNow:"Prossimo round",buyKeep:"Tienilo",buyBag:"Nello zaino",bagFull:"Zaino pieno",thiefBag:"Il Ladro ha preso:",potm:"Giocatore di {m}:",games:"partite",potmMe:"sei tu! 🎉",rerollB:"Rimescola i premi",mineKeys:"(o usa le frecce ← ↓ →)",perAll:"SEMPRE",perWeek:"QUESTA SETTIMANA",wkLeft:"Si azzera lunedì alle 00:00 · mancano {d}g {h}h",wkTitle:"Settimana",wkFirst:"nessuno ha ancora giocato, sii il primo!",wkYouTop:"sei 1°!",wkYou:"tu sei",wkGo:"tocca a te!",gameBy:"buon divertimento by",pickName:"scegli un nome",change:"cambia",savedAs:"Salvato in classifica come",saving:"Salvataggio in classifica…",pendingMsg:"Sei offline: il punteggio verrà inviato in classifica appena possibile.",howTo:"Come si gioca",ezSub:"Niente ostacoli, power up per tutta la partita",hardSub:"Ostacoli, carte cattive, power up a tempo",turns:"turni",ob_lock:"Colonna bloccata!",ob_target:"Nuovo bersaglio!",ob_crack:"Crepa!",ob_curse:"Colonna maledetta!",freed:"Libera!",crumble:"Crollata!",oneRound:"Solo prossimo round",board:"Classifica",namePh:"Il tuo nome",saveSc:"Salva in classifica",loading:"Caricamento…",offline:"Classifica non disponibile qui: funziona sul sito.",empty:"Ancora nessun punteggio. Sii il primo!",iosHint:"Per giocare a tutto schermo su iPhone: tocca Condividi e poi “Aggiungi alla schermata Home”.",active:"Power up attivi",noPerks:"Nessun power up attivo in questa partita.",close:"Chiudi",aDiscard:"Scarta",thiefN:"LADRO",aJolly:"Jolly",jollyNo:"Qui il Jolly non serve",cdThief:"Ladro: resta nella colonna. Quando la colonna esplode, i punti vengono TOLTI dal totale. Una ✸ Bomba lo annulla.",ob_parity:"Colonna pari/dispari!",ob_works:"Lavori in corso!",ob_lava:"Colonna di lava!",idleLock:"Colonna inattiva: bloccata!",even:"PARI",odd:"DISPARI",works:"LAVORI",robbed:"DERUBATO!",thiefOff:"Ladro sventato!",wrongPar:"Carta non valida qui",aFile:"Lima −1",aSweep:"Spazza",saved2:"Salvo!",net:"Salvato!",noOffer:"Hai già tutto al massimo!",
+contShort:"CONTINUA",cfTitle:"Nuova partita {m}?",cfSub:"La partita salvata (round {r}) andrà persa.",cfYes:"Sì, ricomincia",destroyed:"Distrutte",bonusD:"BONUS DISTRUZIONE!",cdBomb:"Fa esplodere subito la colonna: punti = totale × {m}. Su una colonna speciale distrugge l'ostacolo, anche il lucchetto.",cdX2:"Raddoppia il totale della colonna, poi sparisce.",cdMinus:"Toglie 2 dal totale della colonna (non scende sotto 0).",cdFog:"Vale 0. Per 3 turni non vedi il totale della colonna su cui la metti.",cdSeven:"Una carta da 7: attento, fa sballare facilmente!",left:"carte rimaste",askName:"Come ti chiami?",askSub:"Il nome compare nella classifica online. Non serve registrarsi.",play:"Gioca",cancel:"Annulla",needName:"Scrivi un nome per giocare.",badName:"Questo nome non è consentito: ti abbiamo dato un nome a caso. Puoi sceglierne un altro o tenerlo.",playingAs:"Giochi come",rulesB:"Regole",achT:"SFIDE",achT2:"Sfide",achSub:"Trofei: solo partite TRYHARD · i progressi restano su questo telefono",achDone:"Sfida completata!",achTheme:"Hai sbloccato il tema",trophy:"trofeo",tier1:"BRONZO",tier2:"ARGENTO",tier3:"ORO",tier4:"LEGGENDA",achOk:"completata",achRec:"Record: round {v}",achRecS:"Record: {v} punti",achMonkBest:"Migliore senza acquisti: round {v}",achStreak:"Migliore serie: {v}",achChampHint:"Controllato ogni lunedì e a inizio mese",ach_r12:"Arriva al round 12",ach_c500:"Distruggi {n} colonne",ach_r17:"Arriva al round 17",ach_p10k:"{n} punti in una partita",ach_curse25:"Fai esplodere {n} colonne maledette",ach_r20:"Arriva al round 20",ach_p15k:"{n} punti in una partita",ach_clean3:"{n} round di fila senza perdere cuori",ach_monk6:"\"Il Monaco\": round {n} senza comprare nulla",ach_r25:"Arriva al round 25",ach_p25k:"{n} punti in una partita",ach_champ:"1° della settimana o giocatore del mese",th_classic:"🃏 Classico",dlyT:"Sfide di oggi",dlyNew:"nuove tra {t}",dlyRit:"Ritira +1",dlyGot:"Ritirata",dlyBank:"Mosse bonus per la prossima miniera: {n}",dlyUnl:"Ricompensa giornaliera sbloccata",dlyGo:"Ritirala in Sfide",dlyDay:"Giornata completata!",dlyNote:"Valgono in EZ e TRYHARD. Ogni ricompensa dà +1 mossa in miniera. Ritirale tutte e 3 entro oggi per contare la giornata.",dlyDays:"Giornate completate: {n}",dlyMenu:"oggi {n}/3",mineBonus:"+{n} bonus",dc_p3k:"Fai 3.000 punti in una partita",dc_r5:"Arriva al round 5",dc_clean3:"3 round di fila senza perdere cuori",dc_cols15:"Fai esplodere 15 colonne",dc_rboom4:"Fai esplodere 4 colonne in un round",dc_combo3:"Fai una combo ×3",dc_spec2:"Distruggi 2 colonne speciali (TRYHARD)",dc_depth10:"Scava fino a 10 m in miniera",dc_gems25:"Raccogli 25 gemme",dc_buy3:"Compra 3 power-up",dc_bag1:"Usa un oggetto dello zaino (TRYHARD)",dc_games3:"Finisci 3 partite",dc_bomb8:"Fai esplodere con ✸ una colonna da 8 o più",ach_d10:"Completa {n} giornate di sfide",ach_d30:"Completa {n} giornate di sfide",ach_d75:"Completa {n} giornate di sfide",thB:"Temi",thT:"Temi",thSub:"Sblocca i temi vincendo le sfide TRYHARD. Cambiano solo l'aspetto, il gioco resta uguale.",thOn:"In uso",thUse:"Usa",thSoon:"In arrivo",thNeed:"Sfida: {c}",mineC:"Cripte",mineH:"Catacombe",mineHelpH:"Ogni zucca esplosiva scava 2 caselle nella direzione scelta. Ogni 10 metri il valore dei dolcetti si moltiplica.",mineHelpC:"Ogni barile apre 2 caselle nella direzione scelta. Ogni 10 metri il valore dei tesori si moltiplica.",th_castle:"🏰 Castello",th_halloween:"💀 Halloween",th_pirates:"🏴‍☠️ Pirati",th_space:"🚀 Spazio",th_winter:"❄️ Inverno",th_gold:"👑 Oro reale",th_neon:"🕹️ Neon arcade",th_champion:"🎖️ Campione",bagT:"ZAINO",bagS:"Attivabile prima della prima carta",bagEmpty:"vuoto",bagUse:"Attiva",bagPick:"Scegli un oggetto",bagInShop:"si usa nel negozio",buyNow:"Prossimo round",buyKeep:"Tienilo",buyBag:"Nello zaino",bagFull:"Zaino pieno",thiefBag:"Il Ladro ha preso:",potm:"Giocatore di {m}:",games:"partite",potmMe:"sei tu! 🎉",rerollB:"Rimescola i premi",mineKeys:"(o usa le frecce ← ↓ →)",perAll:"SEMPRE",perWeek:"QUESTA SETTIMANA",wkLeft:"Si azzera lunedì alle 00:00 · mancano {d}g {h}h",wkTitle:"Settimana",wkFirst:"nessuno ha ancora giocato, sii il primo!",wkYouTop:"sei 1°!",wkYou:"tu sei",wkGo:"tocca a te!",gameBy:"buon divertimento by",pickName:"scegli un nome",change:"cambia",savedAs:"Salvato in classifica come",saving:"Salvataggio in classifica…",pendingMsg:"Sei offline: il punteggio verrà inviato in classifica appena possibile.",howTo:"Come si gioca",ezSub:"Niente ostacoli, power up per tutta la partita",hardSub:"Ostacoli, carte cattive, power up a tempo",turns:"turni",ob_lock:"Colonna bloccata!",ob_target:"Nuovo bersaglio!",ob_crack:"Crepa!",ob_curse:"Colonna maledetta!",freed:"Libera!",crumble:"Crollata!",oneRound:"Solo prossimo round",board:"Classifica",namePh:"Il tuo nome",saveSc:"Salva in classifica",loading:"Caricamento…",offline:"Classifica non disponibile qui: funziona sul sito.",empty:"Ancora nessun punteggio. Sii il primo!",iosHint:"Per giocare a tutto schermo su iPhone: tocca Condividi e poi “Aggiungi alla schermata Home”.",active:"Power up attivi",noPerks:"Nessun power up attivo in questa partita.",close:"Chiudi",aDiscard:"Scarta",thiefN:"LADRO",aJolly:"Jolly",jollyNo:"Qui il Jolly non serve",cdThief:"Ladro: resta nella colonna. Quando la colonna esplode, i punti vengono TOLTI dal totale. Una ✸ Bomba lo annulla.",ob_parity:"Colonna pari/dispari!",ob_works:"Lavori in corso!",ob_lava:"Colonna di lava!",ob_lavaH:"Mani di zombie!",idleLock:"Colonna inattiva: bloccata!",even:"PARI",odd:"DISPARI",works:"LAVORI",robbed:"DERUBATO!",thiefOff:"Ladro sventato!",wrongPar:"Carta non valida qui",aFile:"Lima −1",aSweep:"Spazza",saved2:"Salvo!",net:"Salvato!",noOffer:"Hai già tutto al massimo!",
 lock:"Si sblocca al round ",perfect:"10! Perfetto!",mine:"Miniera",bombsL:"Bombe",depth:"Profondità",collect:"Vai al negozio →",gotL:"gemme ottenute",shop:"Negozio",inflL:"Sei ricco! Inflazione",nextRound:"Prossimo round →",maxed:"Al massimo",mineHelp:"Ogni bomba scava 2 caselle nella direzione scelta. Ogni 10 metri il valore delle gemme si moltiplica.",noBombs:"Nessuna esplosione: niente miniera stavolta."},
 en:{best:"Best",round:"Round",deck:"Deck",combo:"Combo",discard:"Discard",next:"Next",newG:"New game",cont:"Continue · Round ",
-rules:["Tap a column to place the card in your hand.","Hit <b>exactly 10</b>: the column explodes and scores. More cards = more points.","Go over 10: the column fizzles and you lose a ♥.","<b>✸</b> detonates a column at once. <b>×2</b> doubles its value. Tap a special card in your hand to see what it does.","<b>TRYHARD:</b> bad cards: <b>−2</b> subtracts, <b>≋</b> fog hides the total for 3 turns, the <b>7</b> busts easily, the <b>Thief</b> takes away the points of its column when it explodes (a ✸ stops it).","<b>TRYHARD:</b> leave a column unused for 15 cards and it gets <b>locked</b> for 3 turns (a grey padlock warns you 3 cards before). Special columns: target other than 10, crack, cursed, <b>even/odd</b> (only takes those cards) <b>roadworks</b> (closes and reopens with every card played) and <b>lava</b> (melts the bottom card by 1 with every card played).","Empty the deck: every exploded column becomes a bomb for the mine, where you dig for gems ◆ to spend on perks like the <b>Joker</b>. Careful: the more gems you hold, the pricier the shop gets!","<b>TRYHARD:</b> in the shop you can put up to 3 perks in your <b>backpack</b> 🎒 and switch them on yourself at the start of a round, before the first card. The Thief steals from the backpack too!"],
+rules:["Tap a column to place the card in your hand.","Hit <b>exactly 10</b>: the column explodes and scores. More cards = more points.","Go over 10: the column fizzles and you lose a ♥.","<b>✸</b> detonates a column at once. <b>×2</b> doubles its value. Tap a special card in your hand to see what it does.","<b>TRYHARD:</b> bad cards: <b>−2</b> subtracts, <b>≋</b> fog hides the total for 3 turns, the <b>7</b> busts easily, the <b>Thief</b> takes away the points of its column when it explodes (a ✸ stops it).","<b>TRYHARD:</b> leave a column unused for 15 cards and it gets <b>locked</b> for 3 turns (a grey padlock warns you 3 cards before). Special columns: target other than 10, crack, cursed, <b>even/odd</b> (only takes those cards) <b>roadworks</b> (closes and reopens with every card played) and <b>lava</b> (melts the bottom card by 1 with every card played).","Empty the deck: every exploded column becomes a bomb for the mine, where you dig for gems ◆ to spend on perks like the <b>Joker</b>. Careful: the more gems you hold, the pricier the shop gets!","<b>TRYHARD:</b> in the shop you can put up to 3 perks in your <b>backpack</b> 🎒 and switch them on yourself at the start of a round, before the first card. The Thief steals from the backpack too!","<b>TRYHARD:</b> complete the <b>Challenges</b> 🏆 to earn trophies (your best one shows next to your name) and unlock new visual themes 🎨.","<b>Today's challenges</b> 🎁: 3 easy challenges every day, in EZ and TRYHARD. Claim each reward in the Challenges screen for +1 move in your next mine."],
 roundDone:"Round cleared!",pick:"Pick a perk",over:"Game over",again:"Try again",menu:"Menu",reached:"Round reached",newRec:"New record!",unlock:"NEW",shield:"Shield!",bust:"Bust!",saved:"Saved at round ",
 p:{peek:["Sharp eye","See the next cards: 2, then 3 at level 2."],heart:["Extra heart","+1 ♥ right now (max 5)."],discard:["Trash can","+1 discard per round."],boom:["Bigger boom","+50% explosion points."],chain:["Chain reaction","An explosion adds +1 to neighbour columns: if they hit 10, they blow too."],shield:["Shield","Your first bust each round costs no heart (+1 per level)."],pile4:["Fourth column","Play with 4 columns."],reroll:["Reroll","Keep it as long as you like: in the shop it lets you redraw the offered items. Used up once played."],tf:["2finger","Keep it as long as you like: when used it blows up every column with cards at once, each worth total × 5. Used up once played."],
 net:["Safety net","Once per round, a column that hits 11 drops back to 10 and explodes."],defib:["Defibrillator","Once per game, when you lose your last heart you get 1 back."],
@@ -355,7 +396,7 @@ sweep:["Sweeper","Once per round, empty a column with no penalty and no points."
 steady:["Steady combo","Your first bust each round doesn't reset the combo."],dyna:["Dynamite pack","✸ cards show up more often and score ×8 instead of ×5."],
 big:["Big bang","A column exploding with 4 or more cards gives +100 points."],fuse:["Long fuse","In the mine each bomb digs 3 tiles instead of 2."],
 nose:["Miner's nose","+1 mine bomb if you finish the round without busting."]},
-contShort:"CONTINUE",cfTitle:"New {m} game?",cfSub:"Your saved game (round {r}) will be lost.",cfYes:"Yes, start over",destroyed:"Destroyed",bonusD:"DESTRUCTION BONUS!",cdBomb:"Blows up the column at once: points = total × {m}. On a special column it destroys the obstacle, the lock too.",cdX2:"Doubles the column's total, then disappears.",cdMinus:"Takes 2 off the column's total (never below 0).",cdFog:"Worth 0. For 3 turns you can't see the total of the column you put it on.",cdSeven:"A 7: careful, it busts easily!",left:"cards left",askName:"What's your name?",askSub:"Your name appears in the online leaderboard. No sign-up needed.",play:"Play",cancel:"Cancel",needName:"Type a name to play.",badName:"That name isn't allowed, so you got a random one. Pick another or keep it.",playingAs:"Playing as",bagT:"BACKPACK",bagS:"Usable before the first card",bagEmpty:"empty",bagUse:"Use",bagPick:"Pick an item",bagInShop:"used in the shop",buyNow:"Next round",buyKeep:"Keep it",buyBag:"In the backpack",bagFull:"Backpack full",thiefBag:"The Thief took:",potm:"Player of {m}:",games:"games",potmMe:"that's you! 🎉",rerollB:"Reroll the offers",mineKeys:"(or use the arrow keys ← ↓ →)",perAll:"ALL TIME",perWeek:"THIS WEEK",wkLeft:"Resets Monday at 00:00 · {d}d {h}h left",wkTitle:"Week",wkFirst:"nobody has played yet, be the first!",wkYouTop:"you're 1st!",wkYou:"you're",wkGo:"your turn!",gameBy:"have fun · by",pickName:"choose a name",change:"change",savedAs:"Saved to the leaderboard as",saving:"Saving to the leaderboard…",pendingMsg:"You're offline: the score will be sent to the leaderboard as soon as possible.",howTo:"How to play",ezSub:"No obstacles, power-ups last all run",hardSub:"Obstacles, bad cards, timed power-ups",turns:"turns",ob_lock:"Column locked!",ob_target:"New target!",ob_crack:"Crack!",ob_curse:"Cursed column!",freed:"Freed!",crumble:"Collapsed!",oneRound:"Next round only",board:"Leaderboard",namePh:"Your name",saveSc:"Save to leaderboard",loading:"Loading…",offline:"Leaderboard unavailable here: it works on the website.",empty:"No scores yet. Be the first!",iosHint:"To play fullscreen on iPhone: tap Share, then “Add to Home Screen”.",active:"Active power-ups",noPerks:"No power-ups active in this run.",close:"Close",aDiscard:"Discard",thiefN:"THIEF",aJolly:"Joker",jollyNo:"The Joker is useless here",cdThief:"Thief: it stays in the column. When that column explodes, its points are TAKEN from your score. A ✸ Bomb cancels it.",ob_parity:"Even/odd column!",ob_works:"Roadworks!",ob_lava:"Lava column!",idleLock:"Idle column: locked!",even:"EVEN",odd:"ODD",works:"WORKS",robbed:"ROBBED!",thiefOff:"Thief foiled!",wrongPar:"That card can't go here",aFile:"File −1",aSweep:"Sweep",saved2:"Saved!",net:"Caught!",noOffer:"You've maxed everything!",
+contShort:"CONTINUE",cfTitle:"New {m} game?",cfSub:"Your saved game (round {r}) will be lost.",cfYes:"Yes, start over",destroyed:"Destroyed",bonusD:"DESTRUCTION BONUS!",cdBomb:"Blows up the column at once: points = total × {m}. On a special column it destroys the obstacle, the lock too.",cdX2:"Doubles the column's total, then disappears.",cdMinus:"Takes 2 off the column's total (never below 0).",cdFog:"Worth 0. For 3 turns you can't see the total of the column you put it on.",cdSeven:"A 7: careful, it busts easily!",left:"cards left",askName:"What's your name?",askSub:"Your name appears in the online leaderboard. No sign-up needed.",play:"Play",cancel:"Cancel",needName:"Type a name to play.",badName:"That name isn't allowed, so you got a random one. Pick another or keep it.",playingAs:"Playing as",rulesB:"Rules",achT:"CHALLENGES",achT2:"Challenges",achSub:"Trophies: TRYHARD games only · progress stays on this phone",achDone:"Challenge complete!",achTheme:"You unlocked the theme",trophy:"trophy",tier1:"BRONZE",tier2:"SILVER",tier3:"GOLD",tier4:"LEGEND",achOk:"complete",achRec:"Best: round {v}",achRecS:"Best: {v} points",achMonkBest:"Best without buying: round {v}",achStreak:"Best streak: {v}",achChampHint:"Checked every Monday and at the start of each month",ach_r12:"Reach round 12",ach_c500:"Destroy {n} columns",ach_r17:"Reach round 17",ach_p10k:"{n} points in one game",ach_curse25:"Blow up {n} cursed columns",ach_r20:"Reach round 20",ach_p15k:"{n} points in one game",ach_clean3:"{n} rounds in a row without losing hearts",ach_monk6:"\"The Monk\": round {n} without buying anything",ach_r25:"Reach round 25",ach_p25k:"{n} points in one game",ach_champ:"1st of the week or player of the month",th_classic:"🃏 Classic",dlyT:"Today's challenges",dlyNew:"new in {t}",dlyRit:"Claim +1",dlyGot:"Claimed",dlyBank:"Bonus moves for the next mine: {n}",dlyUnl:"Daily reward unlocked",dlyGo:"Claim it in Challenges",dlyDay:"Day complete!",dlyNote:"They count in EZ and TRYHARD. Each reward gives +1 mine move. Claim all 3 today to complete the day.",dlyDays:"Days completed: {n}",dlyMenu:"today {n}/3",mineBonus:"+{n} bonus",dc_p3k:"Score 3,000 points in one game",dc_r5:"Reach round 5",dc_clean3:"3 rounds in a row without losing hearts",dc_cols15:"Blow up 15 columns",dc_rboom4:"Blow up 4 columns in one round",dc_combo3:"Hit a ×3 combo",dc_spec2:"Destroy 2 special columns (TRYHARD)",dc_depth10:"Dig down to 10 m in the mine",dc_gems25:"Collect 25 gems",dc_buy3:"Buy 3 power-ups",dc_bag1:"Use a backpack item (TRYHARD)",dc_games3:"Finish 3 games",dc_bomb8:"Blast a column worth 8+ with ✸",ach_d10:"Complete {n} challenge days",ach_d30:"Complete {n} challenge days",ach_d75:"Complete {n} challenge days",thB:"Themes",thT:"Themes",thSub:"Unlock themes by beating TRYHARD challenges. They only change the look, the game stays the same.",thOn:"In use",thUse:"Use",thSoon:"Coming soon",thNeed:"Challenge: {c}",mineC:"Crypts",mineH:"Catacombs",mineHelpH:"Each pumpkin bomb digs 2 tiles in the chosen direction. Every 10 metres treat values multiply.",mineHelpC:"Each keg opens 2 tiles in the chosen direction. Every 10 metres treasure values multiply.",th_castle:"🏰 Castle",th_halloween:"💀 Halloween",th_pirates:"🏴‍☠️ Pirates",th_space:"🚀 Space",th_winter:"❄️ Winter",th_gold:"👑 Royal gold",th_neon:"🕹️ Neon arcade",th_champion:"🎖️ Champion",bagT:"BACKPACK",bagS:"Usable before the first card",bagEmpty:"empty",bagUse:"Use",bagPick:"Pick an item",bagInShop:"used in the shop",buyNow:"Next round",buyKeep:"Keep it",buyBag:"In the backpack",bagFull:"Backpack full",thiefBag:"The Thief took:",potm:"Player of {m}:",games:"games",potmMe:"that's you! 🎉",rerollB:"Reroll the offers",mineKeys:"(or use the arrow keys ← ↓ →)",perAll:"ALL TIME",perWeek:"THIS WEEK",wkLeft:"Resets Monday at 00:00 · {d}d {h}h left",wkTitle:"Week",wkFirst:"nobody has played yet, be the first!",wkYouTop:"you're 1st!",wkYou:"you're",wkGo:"your turn!",gameBy:"have fun · by",pickName:"choose a name",change:"change",savedAs:"Saved to the leaderboard as",saving:"Saving to the leaderboard…",pendingMsg:"You're offline: the score will be sent to the leaderboard as soon as possible.",howTo:"How to play",ezSub:"No obstacles, power-ups last all run",hardSub:"Obstacles, bad cards, timed power-ups",turns:"turns",ob_lock:"Column locked!",ob_target:"New target!",ob_crack:"Crack!",ob_curse:"Cursed column!",freed:"Freed!",crumble:"Collapsed!",oneRound:"Next round only",board:"Leaderboard",namePh:"Your name",saveSc:"Save to leaderboard",loading:"Loading…",offline:"Leaderboard unavailable here: it works on the website.",empty:"No scores yet. Be the first!",iosHint:"To play fullscreen on iPhone: tap Share, then “Add to Home Screen”.",active:"Active power-ups",noPerks:"No power-ups active in this run.",close:"Close",aDiscard:"Discard",thiefN:"THIEF",aJolly:"Joker",jollyNo:"The Joker is useless here",cdThief:"Thief: it stays in the column. When that column explodes, its points are TAKEN from your score. A ✸ Bomb cancels it.",ob_parity:"Even/odd column!",ob_works:"Roadworks!",ob_lava:"Lava column!",ob_lavaH:"Zombie hands!",idleLock:"Idle column: locked!",even:"EVEN",odd:"ODD",works:"WORKS",robbed:"ROBBED!",thiefOff:"Thief foiled!",wrongPar:"That card can't go here",aFile:"File −1",aSweep:"Sweep",saved2:"Saved!",net:"Caught!",noOffer:"You've maxed everything!",
 lock:"Unlocks at round ",perfect:"10! Perfect!",mine:"Mine",bombsL:"Bombs",depth:"Depth",collect:"Go to the shop →",gotL:"gems found",shop:"Shop",inflL:"You're rich! Inflation",nextRound:"Next round →",maxed:"Maxed",mineHelp:"Each bomb digs 2 tiles in the chosen direction. Every 10 metres gem values multiply.",noBombs:"No explosions: no mine this time."}};
 const PERKS=[['peek',2,1],['heart',99,1],['discard',3,1],['boom',5,1],['net',1,1],['file',1,1],['sweep',1,2],['turbo',1,2],['chain',1,3],['fuse',1,3],['steady',1,3],['jolly',1,3],['gold',1,4],['dyna',1,4],['shield',3,5],['nose',1,5],['big',1,6],['light',1,6],['defib',1,7],['pile4',1,7],['tf',1,3],['reroll',1,2]].map(([id,max,u])=>({id,max,u}));
 const MAXH=5;
@@ -409,6 +450,208 @@ loop();
 function bigTxt(txt,col){const e=document.createElement('div');e.className='bigt';e.textContent=txt;e.style.color=col;document.body.appendChild(e);setTimeout(()=>e.remove(),1000)}
 function floatTxt(x,y,txt,col,big){const e=document.createElement('div');e.className='float'+(big?' big':'');e.textContent=txt;e.style.color=col;e.style.left=(x-70)+'px';e.style.top=(y-20)+'px';e.style.width='140px';e.style.textAlign='center';document.body.appendChild(e);setTimeout(()=>e.remove(),1000)}
 function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+// ---------- themes: medieval castle (pixel-art textures generated once, all CSS scoped to html.th-castle) ----------
+let CASTLE=false;
+const STONE=['#5d6178','#7a7f98','#464a5e','#8a8fa8','#3e4153'];
+const KEG=u=>`<svg class="${u?'used':''}" viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x="6" y="0" width="1" height="1" fill="#ffe066"/><rect x="7" y="1" width="1" height="1" fill="#ff5a36"/><rect x="5" y="1" width="1" height="2" fill="#a07850"/><rect x="2" y="3" width="6" height="7" fill="#7a5230"/><rect x="3" y="3" width="1" height="7" fill="#a07850"/><rect x="2" y="4" width="6" height="1" fill="#3a2a1a"/><rect x="2" y="8" width="6" height="1" fill="#3a2a1a"/><rect x="4" y="6" width="2" height="1" fill="#ff5a36"/></svg>`;
+const MINERK='<svg class="miner" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="3" y="0" width="2" height="1" fill="#ff5a36"/><rect x="2" y="1" width="4" height="3" fill="#c9cbd6"/><rect x="2" y="2" width="4" height="1" fill="#12131a"/><rect x="5" y="1" width="1" height="1" fill="#f3f1ea"/><rect x="2" y="4" width="4" height="3" fill="#8a8ea3"/><rect x="3" y="4" width="2" height="3" fill="#4dd4ff"/><rect x="0" y="4" width="2" height="3" fill="#7a5230"/><rect x="0" y="5" width="2" height="1" fill="#ffb000"/><rect x="7" y="1" width="1" height="5" fill="#f3f1ea"/><rect x="6" y="5" width="2" height="1" fill="#ffb000"/><rect x="2" y="7" width="1" height="1" fill="#3e4153"/><rect x="5" y="7" width="1" height="1" fill="#3e4153"/></svg>';
+// treasures: 1 = gold coins, 3 = chalice, 5 = crown
+const TRE={1:'<rect x="1" y="5" width="6" height="2" fill="#c08a00"/><rect x="2" y="3" width="4" height="2" fill="#ffb000"/><rect x="3" y="3" width="2" height="1" fill="#ffe066"/><rect x="1" y="5" width="2" height="1" fill="#ffe066"/>',3:'<rect x="1" y="1" width="6" height="2" fill="#ffe066"/><rect x="2" y="3" width="4" height="1" fill="#ffb000"/><rect x="3" y="4" width="2" height="2" fill="#ffb000"/><rect x="2" y="6" width="4" height="1" fill="#c08a00"/><rect x="3" y="1" width="2" height="1" fill="#4dd4ff"/>',5:'<rect x="0" y="3" width="8" height="3" fill="#ffb000"/><rect x="0" y="2" width="1" height="1" fill="#ffb000"/><rect x="3" y="1" width="2" height="2" fill="#ffb000"/><rect x="7" y="2" width="1" height="1" fill="#ffb000"/><rect x="0" y="6" width="8" height="1" fill="#c08a00"/><rect x="3" y="4" width="2" height="1" fill="#ff4f8b"/><rect x="1" y="4" width="1" height="1" fill="#4dd4ff"/><rect x="6" y="4" width="1" height="1" fill="#4dd4ff"/>'};
+{const mk=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');f((x,y,cw,ch,col)=>{g.fillStyle=col;g.fillRect(x,y,cw,ch)});return c.toDataURL()};
+const brick=mk(16,8,p=>{p(0,0,16,8,'#5d6178');p(0,0,16,1,'#464a5e');p(0,4,16,1,'#464a5e');p(3,1,1,3,'#464a5e');p(11,5,1,3,'#464a5e');p(5,1,3,1,'#6b708a');p(13,5,2,1,'#6b708a');p(9,2,1,1,'#53576c');p(1,6,1,1,'#53576c')});
+const merl=mk(9,6,p=>{p(0,0,5,5,'#6b708a');p(0,0,5,1,'#8a8fa8');p(4,0,1,5,'#3e4153');p(0,5,9,1,'#3e4153')});
+const flame=mk(9,4,p=>{p(0,2,5,2,'#ff5a36');p(1,1,3,1,'#ff5a36');p(2,0,1,1,'#ffb000');p(1,2,3,2,'#ffb000');p(2,3,1,1,'#ffe066')});
+const wall=mk(12,10,p=>{p(0,0,6,3,'#262838');p(0,3,12,7,'#262838');p(0,6,12,1,'#1e2030');p(3,3,1,3,'#1e2030');p(9,7,1,3,'#1e2030')});
+const grass=mk(8,6,p=>{p(0,0,8,6,'#3f5a2a');p(0,0,8,1,'#5aa04f');p(1,1,1,1,'#5aa04f');p(5,1,1,1,'#5aa04f');p(3,2,1,1,'#2c4a20');p(0,4,8,2,'#4a311c');p(2,4,1,1,'#3a2a1a');p(6,5,1,1,'#3a2a1a')});
+const dirt=mk(16,16,p=>{p(0,0,16,16,'#4a311c');p(2,3,3,2,'#5a3d24');p(10,1,2,1,'#3a2614');p(7,7,4,2,'#3a2614');p(13,10,2,1,'#3a2614');p(1,12,3,2,'#5a3d24');p(9,13,1,1,'#3a2614');p(4,9,1,1,'#3a2614');p(12,4,2,2,'#5a3d24')});
+const skull=mk(6,5,p=>{p(0,0,6,3,'#d8d4c8');p(1,3,4,2,'#d8d4c8');p(1,1,1,1,'#ff2e4d');p(4,1,1,1,'#ff2e4d');p(2,4,1,1,'#16090d')});
+// deck as a treasure chest: open lid (back), front body, closed chest when the deck is empty
+const chB=(p,y0)=>{p(0,y0,30,16,'#5a3a1e');p(0,y0,30,2,'#7a5230');p(0,y0+7,30,1,'#3a2614');p(0,y0+13,30,1,'#3a2614');p(0,y0+15,30,1,'#2a1a10');p(0,y0,2,16,'#8a8fa8');p(28,y0,2,16,'#5d6178');p(0,y0+3,30,2,'#8a8fa8');p(0,y0+4,30,1,'#5d6178');[[0,y0+1],[28,y0+1],[0,y0+12],[28,y0+12]].forEach(([a,b])=>p(a,b,1,1,'#c9cbd6'))};
+const chFront=mk(30,16,p=>chB(p,0));
+const chLid=mk(28,8,p=>{p(0,0,28,8,'#7a5230');p(0,0,28,1,'#a07850');p(2,2,24,6,'#3a2614');p(0,0,2,8,'#8a8fa8');p(26,0,2,8,'#5d6178');p(12,0,4,2,'#8a8fa8')});
+const chClosed=mk(30,24,p=>{p(1,0,28,8,'#7a5230');p(0,2,30,6,'#7a5230');p(2,0,26,1,'#a07850');p(1,1,28,1,'#8f6239');p(0,2,2,6,'#8a8fa8');p(28,2,2,6,'#5d6178');p(13,0,4,8,'#8a8fa8');p(14,6,2,3,'#3e4153');p(0,7,30,1,'#2a1a10');chB(p,8)});
+const SKY=['#0f1020','#121428','#15182f','#191d37','#1d223e','#21284a','#262e52','#2a335a','#2e3862','#323d6a'];
+const skyG='linear-gradient('+SKY.map((c,k)=>c+' '+(k*10)+'% '+(k*10+10)+'%').join(',')+')';
+// crypts: cellar with kegs (band 0, variant 1), cut-stone crypt (band 1), dragon lair (band 2), courtyard on top
+let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;const T16=f=>mk(16,16,f),CT={};
+[['#5d6178','#464a5e','#7a7f98'],['#3f2440','#2a1830','#5a2f5a']].forEach((q,i)=>{const d=i+1;for(let v=0;v<4;v++)CT['r'+d+v]=T16(p=>{p(0,0,16,16,q[0]);for(let r=0;r<4;r++){p(0,r*4,16,1,q[1]);const o=(r+v)%2?0:4;p(o,r*4,1,4,q[1]);p(o+8,r*4,1,4,q[1])}p(0,0,16,1,q[2]);p(2,1,3,1,q[2]);p(10,5,3,1,q[2]);
+if(d===1&&v===1){p(6,6,4,3,'#d8d4c8');p(7,9,2,1,'#d8d4c8');p(7,7,1,1,'#12131a');p(9,7,1,1,'#12131a')}
+if(d===2&&v%2===0){p(3,10,5,1,'#ff5a36');p(7,11,4,1,'#ffb000');p(10,12,2,1,'#ff5a36')}})});
+CT.r01=T16(p=>{p(0,0,16,16,'#6e4b34');for(let i=0;i<30;i++)p((rnd()*16)|0,(rnd()*16)|0,1,1,rnd()<.5?'#4f3424':'#8a6244');p(4,2,8,12,'#7a5230');p(5,2,1,12,'#8f6239');p(4,2,8,1,'#a07850');p(4,4,8,1,'#3a2a1a');p(4,11,8,1,'#3a2a1a')});
+CT.sky=T16(p=>{for(let y=0;y<9;y++)p(0,y,16,1,'hsl(225 35% '+(20+y*2)+'%)');p(0,9,16,4,'#5d6178');p(0,7,5,2,'#6b708a');p(9,7,5,2,'#6b708a');p(0,9,16,1,'#464a5e');p(6,10,1,3,'#464a5e');p(0,13,16,3,'#3f5a2a');p(0,13,16,1,'#5aa04f')});
+const C='html.th-castle ';let css=`
+html:not(.th-castle):not(.th-halloween) .tw-wall,html:not(.th-castle):not(.th-halloween) .tw-top,html:not(.th-castle):not(.th-halloween) .tw-torch,html:not(.th-castle):not(.th-halloween) .tw-rod{display:none}
+html.th-castle{background:${skyG} fixed}${C}body{background:transparent}
+${C}#piles{position:relative;background:url(${wall}) 0 calc(100% - 36px)/24px 20px repeat-x,linear-gradient(#262838,#262838) bottom/100% 36px no-repeat;image-rendering:pixelated}
+${C}#piles::after{content:"";position:absolute;left:-50vw;right:-50vw;bottom:-2px;height:14px;background:url(${grass}) 0 0/16px 12px repeat-x;image-rendering:pixelated;z-index:5;pointer-events:none}
+${C}#piles::before{content:"";position:absolute;left:-50vw;right:-50vw;top:calc(100% + 1px);height:100vh;background:url(${dirt}) 0 0/32px 32px repeat;image-rendering:pixelated;z-index:-1;pointer-events:none}
+${C}.pile{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;animation:none!important;outline:0;--tap:#1f5f8a;--tapd:#174866;--ring:inset 0 0 0 0 transparent}
+${C}.pile.warm{--tap:#a8650a;--tapd:#7e4b07}${C}.pile.hot{--tap:#9a2414;--tapd:#711a0f}
+${C}.tw-wall{position:absolute;left:0;right:0;top:18px;bottom:0;background:url(${brick}) 0 0/32px 16px;image-rendering:pixelated;box-shadow:var(--ring),inset 3px 0 0 #7a7f98,inset -3px 0 0 #3e4153}
+${C}.tw-top{position:absolute;left:0;right:0;top:0;height:18px;background:url(${merl}) 0 6px/18px 12px repeat-x;image-rendering:pixelated}
+${C}.pile.hot .tw-top::after{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:url(${flame}) 0 0/18px 8px repeat-x;image-rendering:pixelated;transform-origin:bottom;animation:twfl .3s steps(1) infinite}
+@keyframes twfl{50%{transform:scaleY(.6)}}
+${C}.tw-rod{position:absolute;top:19px;left:50%;transform:translateX(-50%);width:calc(min(64%,74px) + 10px);height:4px;background:#7a5230;box-shadow:inset 0 1px 0 #a07850,-2px 0 0 #ffd27a,2px 0 0 #ffd27a}
+${C}.pile .head{top:22px;left:50%;right:auto;width:min(64%,74px);padding:5px 2px 13px;transform:translateX(-50%);transform-origin:top;z-index:2;background:linear-gradient(#ffd27a,#ffd27a) center calc(100% - 14px)/60% 2px no-repeat,var(--tap);box-shadow:inset 3px 0 0 #ffd27a,inset -3px 0 0 #ffd27a,inset 6px 0 0 var(--tapd);clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),80% calc(100% - 9px),80% calc(100% - 6px),65% calc(100% - 6px),65% calc(100% - 3px),57% calc(100% - 3px),57% 100%,43% 100%,43% calc(100% - 3px),35% calc(100% - 3px),35% calc(100% - 6px),20% calc(100% - 6px),20% calc(100% - 9px),0 calc(100% - 9px));animation:twsw 2.4s steps(2) infinite}
+@keyframes twsw{50%{transform:translateX(-50%) skewX(2deg)}}
+${C}.pile .sum{font-size:24px;color:#f3f1ea!important;text-shadow:0 2px 0 #0007}${C}.pile.hot .sum{color:#ffe066!important}
+${C}.pile .tgt{color:#f3f1eacc}${C}.pile .cbar{width:80%;margin-top:4px}
+${C}.pile .stk{top:88px;z-index:1}${C}.pile[data-ob=parity] .stk{top:108px}
+${C}.pbadge{top:86px}${C}.crk,${C}.lavatag{top:86px}${C}.wmini{top:80px}${C}.pile.fogged::after{top:80px}${C}.wov{padding-top:90px}
+${C}.tw-torch{display:none;position:absolute;left:8px;top:96px;width:6px;height:10px;background:#7a5230;box-shadow:0 -2px 0 #3a2a1a}
+${C}.tw-torch::before{content:"";position:absolute;left:-1px;top:-10px;width:8px;height:8px;background:#ff5a36;box-shadow:inset 2px -2px 0 #ffb000,inset 3px -4px 0 #ffe066;animation:twfl .24s steps(1) infinite;transform-origin:bottom}
+${C}.pile.warm .tw-torch,${C}.pile.hot .tw-torch{display:block}
+${C}.pile.gold{--ring:inset 0 0 0 3px #ffe066}${C}.pile.gold .tw-wall,${C}.pile.gold .tw-top{filter:sepia(1) saturate(2.6) hue-rotate(5deg) brightness(1.05)}${C}.pile.gold .tgt::after{color:#ffe066}
+${C}.pile[data-ob=target]{--ring:inset 0 0 0 3px #5ee6a0}${C}.pile[data-ob=target] .sum{color:#5ee6a0!important}
+${C}.pile[data-ob=parity]{--ring:inset 0 0 0 3px #4dd4ff99}${C}.pile.par1{--ring:inset 0 0 0 3px #ff9be099}
+${C}.pile[data-ob=works] .tw-wall{outline:3px dashed #ffb000aa;outline-offset:-3px}
+${C}.pile[data-ob=lava]{--ring:inset 0 0 0 3px #ff5a1f}${C}.pile[data-ob=crack]{--ring:inset 0 0 0 3px #ff5a3699}
+${C}.pile.jpick{--ring:inset 0 0 0 3px #c08bff}
+${C}.pile[data-ob=curse]{--tap:#16090d;--tapd:#0a0406}
+${C}.pile[data-ob=curse] .tw-wall{animation:twhell 1.2s ease-in-out infinite}
+@keyframes twhell{0%,100%{filter:sepia(1) hue-rotate(-50deg) saturate(3) brightness(.5);box-shadow:inset 0 0 10px #ff2e4d55,inset 3px 0 0 #6a1b2a}50%{filter:sepia(1) hue-rotate(-50deg) saturate(3.5) brightness(.7);box-shadow:inset 0 0 26px #ff2e4daa,inset 3px 0 0 #6a1b2a}}
+${C}.pile[data-ob=curse] .tw-top{filter:sepia(1) hue-rotate(-50deg) saturate(3) brightness(.55)}
+${C}.pile[data-ob=curse] .tw-top::after{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:url(${flame}) 0 0/18px 8px repeat-x;image-rendering:pixelated;transform-origin:bottom;animation:twfl .3s steps(1) infinite;filter:hue-rotate(-30deg) saturate(2.5) brightness(1.6)}
+${C}.pile[data-ob=curse] .head{padding-top:18px;background:url(${skull}) center 4px/12px 10px no-repeat,var(--tap);box-shadow:inset 3px 0 0 #ff2e4d,inset -3px 0 0 #ff2e4d}
+${C}.pile[data-ob=curse] .tw-rod{box-shadow:inset 0 1px 0 #a07850,-2px 0 0 #ff2e4d,2px 0 0 #ff2e4d}
+${C}.pile.x2flash .tw-wall{animation:twx2 .5s ease-out}
+@keyframes twx2{0%,40%{filter:sepia(1) hue-rotate(160deg) saturate(3) brightness(1.3)}}
+${C}.card{--fr:#5a3a1e;--pa:#e8dcb8;color:#2a1d10!important;border:4px solid var(--fr)!important;border-radius:6px!important;background:linear-gradient(#c9cbd6 0 0) 1px 1px/4px 4px no-repeat,linear-gradient(#c9cbd6 0 0) right 1px top 1px/4px 4px no-repeat,linear-gradient(#c9cbd6 0 0) left 1px bottom 1px/4px 4px no-repeat,linear-gradient(#c9cbd6 0 0) right 1px bottom 1px/4px 4px no-repeat,linear-gradient(#a07850 0 0) center bottom 14px/46% 2px no-repeat,var(--pa)!important}
+${C}.card.small{border-width:3px!important;background:var(--pa)!important}
+${C}.card.bomb{--fr:#7a1a12;--pa:#e8b8a0;color:#9a2414!important}${C}.card.x2{--fr:#1d4a66;--pa:#cfe6ee;color:#12131a!important}
+${C}.card.minus{--fr:#3f3552;--pa:#d6cfe6;color:#3f3552!important}${C}.card.fog{--fr:#4a4e60;--pa:#c9cbd6;color:#4a4e60!important}
+${C}.card.seven{--fr:#b8860b;--pa:#f3e6c0;color:#d4142f!important}${C}.card.jolly{--fr:#4b2c7a;--pa:#e3d6f5;color:#4b2c7a!important}
+${C}.card.thief{--fr:#5a1a2a;--pa:#2a1d22;color:#ff5a7a!important}${C}.card.small.qm{--fr:#3a2a1a;--pa:#8a8ea3;color:#3a2a1a!important}
+${C}.pile .stk::after{left:calc(50% - 6px);right:auto;width:12px;height:var(--ph,0px);bottom:-10px;border:0;border-radius:0;background:linear-gradient(90deg,#7a5230 0 4px,#5a3a1e 4px 9px,#3a2a1a 9px);z-index:-1}
+${C}.pile .pc{height:26px;left:12%;right:12%;justify-content:center;align-items:center;padding:0;font-size:16px;border-radius:2px;color:#2a1d10;background:var(--pa,#e8dcb8)!important;box-shadow:inset 0 0 0 3px #3a2a1a,inset 0 5px 0 #ffffff40,0 3px 0 #0006!important;border:0!important}
+${C}.pile .pc span+span{display:none}
+${C}.pile .pc::before,${C}.pile .pc::after{content:"";position:absolute;top:11px;width:3px;height:3px;background:#3a2a1a}${C}.pile .pc::before{left:7px}${C}.pile .pc::after{right:7px}
+${C}.pile .pc.bomb{--pa:#ff5a36;color:#fff}${C}.pile .pc.x2{--pa:#4dd4ff}${C}.pile .pc.ch{--pa:#cfeffa}${C}.pile .pc.jolly{--pa:#c08bff;color:#fff}${C}.pile .pc.minus{--pa:#8a7ab0;color:#fff}${C}.pile .pc.fog{--pa:#9aa0b8;color:#fff}${C}.pile .pc.seven{--pa:#f3e6c0;color:#d4142f}${C}.pile .pc.thief{--pa:#2a1d22;color:#ff5a7a}${C}.pile .pc.melt{--pa:#ffb27a;box-shadow:inset 0 0 0 3px #3a2a1a,0 0 12px #ff5a1f!important}
+${C}.pile .pc.thief svg{height:16px;width:auto}
+${C}#deckLbl{color:#f3e6c0;text-shadow:0 2px 0 #000a}${C}.dpile b{text-shadow:0 2px 0 #000,0 0 6px #000}
+${C}#deckV.empty .dpile b{color:#f3e6c0;text-shadow:0 2px 0 #000,0 0 8px #000}
+${C}.dpile{width:60px;height:56px}
+${C}.dpile::before{content:"";position:absolute;left:2px;right:2px;top:2px;height:16px;background:url(${chLid}) 0 0/100% 100%;image-rendering:pixelated;z-index:0}
+${C}.dpile::after{content:"";position:absolute;left:0;right:0;bottom:0;height:32px;background:url(${chFront}) 0 0/100% 100%;image-rendering:pixelated;z-index:2;filter:drop-shadow(0 3px 0 #0008)}
+${C}.dpile i{inset:auto;top:9px;width:16px;height:22px;border-radius:1px;background:#e8dcb8;box-shadow:inset 0 0 0 1px #a07850,inset 0 3px 0 #fff5;opacity:1;z-index:1}
+${C}.dpile i:nth-child(1){left:10px;transform:rotate(-12deg)}${C}.dpile i:nth-child(2){left:22px;top:6px;transform:rotate(2deg)}${C}.dpile i:nth-child(3){left:34px;transform:rotate(13deg)}
+${C}.dpile b{inset:auto;left:50%;bottom:5px;transform:translateX(-50%);width:30px;height:18px;display:grid;place-items:center;font-size:13px;background:#3e4153;box-shadow:inset 0 0 0 2px #c9cbd6,inset 0 -2px 0 2px #2a2c38;border-radius:2px;z-index:3;text-shadow:0 1px 0 #000}
+${C}#deckV.empty .dpile::before{display:none}${C}#deckV.empty .dpile::after{height:48px;background-image:url(${chClosed})}
+${C}#deckV.empty .dpile b{bottom:4px;color:#f3e6c0}
+${C}#info,${C}.sub{text-shadow:0 1px 0 #000}
+${C}.gem{filter:drop-shadow(0 0 3px #ffb000)}
+${C}#mgrid{border-color:#3e4153;background:#12131a}
+.tp-castle{background:linear-gradient(transparent 62%,#3f5a2a 62% 68%,#4a311c 68%),${skyG}}
+`;for(const k in CT)css+=`${C}.t-${k}{background-image:url(${CT[k]})}`;
+const st=document.createElement('style');st.textContent=css;document.head.appendChild(st)}
+// ---------- themes: Halloween graveyard (all CSS scoped to html.th-halloween) ----------
+let HALLO=false;
+// Halloween: a little ghost pops out of the exploded tombstone and shouts BOO!
+function booFx(x,y,big){if(!window.GHOSTU)return;const e=document.createElement('div');e.className='boofx'+(big?' big':'');e.style.left=Math.max(70,Math.min(innerWidth-70,x))+'px';e.style.top=(y-70)+'px';e.innerHTML=`<i style="background-image:url(${GHOSTU})"></i><b>BOO!</b>`;document.body.appendChild(e);setTimeout(()=>e.remove(),1300);tone(220,.28,'sine',.07,440);tone(330,.22,'sine',.05,660,.06)}
+const BONE=['#d8d4c8','#efe9dc','#9fe870','#c08bff','#8f88a3'];
+const PUMPB=u=>`<svg class="${u?'used':''}" viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x="6" y="0" width="1" height="1" fill="#ffe066"/><rect x="7" y="1" width="1" height="1" fill="#9fe870"/><rect x="5" y="1" width="1" height="2" fill="#3f7a3a"/><rect x="2" y="3" width="6" height="1" fill="#ff7a1a"/><rect x="1" y="4" width="8" height="5" fill="#ff7a1a"/><rect x="2" y="9" width="6" height="1" fill="#e8380e"/><rect x="4" y="4" width="1" height="5" fill="#e8580e"/><rect x="2" y="5" width="2" height="1" fill="#2a1408"/><rect x="6" y="5" width="2" height="1" fill="#2a1408"/><rect x="3" y="7" width="4" height="1" fill="#2a1408"/><rect x="4" y="7" width="1" height="1" fill="#ffb000"/></svg>`;
+const MINERH='<svg class="miner" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="2" y="0" width="4" height="3" fill="#efe9dc"/><rect x="3" y="1" width="1" height="1" fill="#12131a"/><rect x="5" y="1" width="1" height="1" fill="#12131a"/><rect x="3" y="3" width="2" height="1" fill="#d8d4c8"/><rect x="2" y="4" width="4" height="1" fill="#efe9dc"/><rect x="3" y="5" width="2" height="1" fill="#d8d4c8"/><rect x="2" y="6" width="1" height="2" fill="#efe9dc"/><rect x="5" y="6" width="1" height="2" fill="#efe9dc"/><rect x="6" y="2" width="1" height="4" fill="#7a5230"/><rect x="6" y="1" width="2" height="1" fill="#c9cbd6"/><rect x="5" y="1" width="1" height="1" fill="#9fe870"/><rect x="1" y="4" width="1" height="2" fill="#efe9dc"/></svg>';
+// treats: 1 = candy, 3 = green potion, 5 = golden skull
+const TREH={1:'<rect x="0" y="3" width="2" height="2" fill="#ff7a1a"/><rect x="6" y="3" width="2" height="2" fill="#ff7a1a"/><rect x="2" y="2" width="4" height="4" fill="#ffb000"/><rect x="3" y="3" width="2" height="1" fill="#fff3b0"/><rect x="2" y="5" width="4" height="1" fill="#c96a00"/>',3:'<rect x="3" y="0" width="2" height="2" fill="#a07850"/><rect x="3" y="2" width="2" height="1" fill="#c9cbd6"/><rect x="1" y="3" width="6" height="5" fill="#9fe870"/><rect x="2" y="3" width="1" height="2" fill="#e8ffd0"/><rect x="1" y="7" width="6" height="1" fill="#3f7a3a"/>',5:'<rect x="1" y="0" width="6" height="5" fill="#ffd23a"/><rect x="2" y="2" width="1" height="1" fill="#c08bff"/><rect x="5" y="2" width="1" height="1" fill="#c08bff"/><rect x="2" y="5" width="4" height="2" fill="#ffd23a"/><rect x="3" y="5" width="1" height="1" fill="#7a5a00"/><rect x="4" y="6" width="1" height="1" fill="#7a5a00"/><rect x="1" y="0" width="6" height="1" fill="#fff3b0"/>'};
+{const mk=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');f((x,y,cw,ch,col)=>{g.fillStyle=col;g.fillRect(x,y,cw,ch)});return c.toDataURL()};
+const stone=mk(32,32,p=>{p(0,0,32,32,'#8f88a3');[[3,4],[19,2],[27,11],[9,15],[22,21],[5,26],[14,29],[29,27]].forEach(([x,y])=>p(x,y,1,1,'#7d7692'));[[12,6],[25,16],[2,19],[17,24]].forEach(([x,y])=>p(x,y,2,1,'#9a94ad'));[[8,9],[21,13],[11,22]].forEach(([x,y])=>p(x,y,1,1,'#a59fb6'))});
+const moss=mk(8,6,p=>{p(0,2,8,4,'#2f5e2b');p(0,1,2,1,'#3f7a3a');p(3,0,1,2,'#3f7a3a');p(5,1,3,1,'#3f7a3a');p(1,3,1,1,'#55963f');p(6,3,1,1,'#55963f')});
+const fence=mk(12,22,p=>{p(2,4,2,18,'#1a1226');p(8,4,2,18,'#1a1226');p(2,2,2,2,'#1a1226');p(3,1,1,1,'#1a1226');p(8,2,2,2,'#1a1226');p(9,1,1,1,'#1a1226');p(0,9,12,2,'#1a1226');p(0,17,12,2,'#1a1226')});
+const grass=mk(8,6,p=>{p(0,2,8,4,'#2a1a22');p(0,1,1,1,'#556b2f');p(1,0,1,2,'#3a4a2a');p(3,1,1,1,'#556b2f');p(4,0,1,2,'#6b7a3a');p(6,1,1,1,'#3a4a2a');p(7,0,1,2,'#556b2f');p(0,2,8,1,'#3a4a2a')});
+const soil=mk(32,32,p=>{p(0,0,32,32,'#24161e');[[2,3],[12,9],[1,12],[20,22],[26,5],[8,26]].forEach(([x,y])=>p(x,y,3,2,'#2e1c26'));[[10,1],[9,13],[4,9],[28,16],[17,4],[23,29]].forEach(([x,y])=>p(x,y,1,1,'#1a0f15'));p(18,14,4,1,'#6a6058');p(17,13,1,1,'#6a6058');p(22,15,1,1,'#6a6058')});
+const bat=mk(16,7,p=>{p(6,1,4,4,'#0b0612');p(7,0,1,1,'#0b0612');p(8,0,1,1,'#0b0612');p(0,1,6,2,'#0b0612');p(1,3,4,1,'#0b0612');p(10,1,6,2,'#0b0612');p(11,3,4,1,'#0b0612');p(7,2,1,1,'#ff5a36');p(8,2,1,1,'#ff5a36')});
+const bats=mk(120,60,p=>{[[10,8],[70,4],[96,30],[40,40]].forEach(([x,y],k)=>{const s=k%2?1:0;p(x+6,y+1,4,3,'#0b0612');p(x,y+1+s,6,2,'#0b0612');p(x+10,y+1+s,6,2,'#0b0612')})});
+const candle=mk(4,12,p=>{p(1,0,2,2,'#ffb000');p(1,1,2,1,'#ffe066');p(1,3,2,8,'#efe6d0');p(0,11,4,1,'#5a4a3a');p(1,3,1,8,'#fff')});
+const ghost=mk(10,11,p=>{p(2,0,6,1,'#f3f1ea');p(1,1,8,8,'#f3f1ea');p(1,9,2,1,'#f3f1ea');p(4,9,2,1,'#f3f1ea');p(7,9,2,1,'#f3f1ea');p(3,3,1,2,'#2a2338');p(6,3,1,2,'#2a2338');p(4,6,2,1,'#2a2338');p(1,1,1,7,'#d8d4e8')});
+const hand=mk(9,14,p=>{p(1,0,1,3,'#8fbf62');p(3,0,1,2,'#8fbf62');p(5,0,1,2,'#8fbf62');p(7,1,1,3,'#8fbf62');p(1,0,1,1,'#d8e8b0');p(3,0,1,1,'#d8e8b0');p(5,0,1,1,'#d8e8b0');p(7,1,1,1,'#d8e8b0');p(1,3,7,4,'#7fae5a');p(0,4,1,3,'#7fae5a');p(2,4,1,1,'#4f7a3a');p(5,5,2,1,'#4f7a3a');p(2,7,5,3,'#6a9a4a');p(2,10,5,4,'#3a2a3a');p(3,11,1,1,'#5a4a5a');p(6,12,1,2,'#24161e')});
+const runes=mk(32,32,p=>{const G='#3f6a34';[[4,4,[[0,0,1,5],[1,2,2,1],[3,0,1,5]]],[20,6,[[0,0,3,1],[1,1,1,4],[0,4,3,1]]],[10,18,[[0,0,1,4],[1,4,3,1],[3,1,1,3]]],[24,22,[[1,0,1,5],[0,2,3,1]]],[3,26,[[0,0,3,1],[2,1,1,2],[0,3,3,1]]]].forEach(([x,y,R])=>R.forEach(([a,b,w,h])=>p(x+a,y+b,w,h,G)))});
+window.GHOSTU=ghost;const skullH=mk(6,5,p=>{p(0,0,6,3,'#efe9dc');p(1,3,4,2,'#efe9dc');p(1,1,1,1,'#9fe870');p(4,1,1,1,'#9fe870');p(2,4,1,1,'#2a2338')});
+const mound=mk(30,18,p=>{p(6,6,18,2,'#4a2e1e');p(3,8,24,3,'#4a2e1e');p(1,11,28,7,'#3a2416');p(8,7,3,1,'#5a3a26');p(16,9,4,1,'#5a3a26');p(5,13,3,1,'#2a1a10');p(20,14,4,1,'#2a1a10');p(0,17,30,1,'#1a0f0a');p(21,0,1,8,'#7a5230');p(20,0,3,1,'#a07850');p(19,8,5,4,'#8a8ea3');p(20,12,3,1,'#5d6178');p(19,8,1,4,'#c9cbd6')});
+const hole=mk(30,18,p=>{p(2,10,26,8,'#3a2416');p(4,8,22,2,'#4a2e1e');p(6,11,18,5,'#0b0612');p(8,10,14,1,'#1a0f15');p(0,16,30,2,'#2a1a10');p(26,2,1,10,'#7a5230');p(25,2,3,1,'#a07850');p(24,12,4,3,'#8a8ea3')});
+const sky='radial-gradient(circle at 78% 21%,#ffe0a0 0 26px,#ffb347 27px 34px,#ff8c1a44 35px 62px,transparent 63px),url('+bats+') 30% 6%/180px 90px no-repeat,linear-gradient(#14081f,#2b1146 45%,#3a1a4a 75%,#1a0b2e)';
+// catacombs: graveyard soil with bones (band 0), crypt with coffins (band 1), cursed depths with green ectoplasm (band 2), graveyard on top
+let sd=23;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;const T16=f=>mk(16,16,f),HT={};
+for(let v=0;v<4;v++)HT['r0'+v]=T16(p=>{p(0,0,16,16,'#3a2430');for(let i=0;i<40;i++)p((rnd()*16)|0,(rnd()*16)|0,1,1,rnd()<.5?'#2a1a22':'#4a3040');if(v===1){p(3,7,9,2,'#d8d4c8');p(2,6,2,4,'#efe9dc');p(11,6,2,4,'#efe9dc')}if(v===3){p(6,4,4,3,'#d8d4c8');p(7,7,2,1,'#d8d4c8');p(7,5,1,1,'#2a1a22');p(9,5,1,1,'#2a1a22')}p(0,0,16,1,'#4a3040')});
+for(let v=0;v<4;v++)HT['r1'+v]=T16(p=>{p(0,0,16,16,'#4a4258');for(let r=0;r<4;r++){p(0,r*4,16,1,'#35304a');const o=(r+v)%2?0:4;p(o,r*4,1,4,'#35304a');p(o+8,r*4,1,4,'#35304a')}p(0,0,16,1,'#5e5672');if(v===2){p(4,3,8,11,'#5a3a1e');p(5,2,6,1,'#5a3a1e');p(5,4,6,9,'#7a5230');p(7,6,2,5,'#d8c8a0');p(6,7,4,1,'#d8c8a0')}});
+for(let v=0;v<4;v++)HT['r2'+v]=T16(p=>{p(0,0,16,16,'#1e1028');for(let i=0;i<30;i++)p((rnd()*16)|0,(rnd()*16)|0,1,1,rnd()<.5?'#2a1638':'#140a1c');if(v%2===0){p(3,10,5,1,'#9fe870');p(7,11,4,1,'#5ec850');p(10,12,2,1,'#9fe870')}p(0,0,16,1,'#2a1638')});
+HT.sky=T16(p=>{for(let y=0;y<10;y++)p(0,y,16,1,'hsl(275 45% '+(10+y*1.6)+'%)');p(11,2,3,3,'#ffd27a');p(2,6,4,6,'#8f88a3');p(3,5,2,1,'#8f88a3');p(10,8,3,4,'#8f88a3');p(0,12,16,4,'#2a1a22');p(0,12,16,1,'#3a4a2a');p(4,11,1,1,'#556b2f');p(13,11,1,1,'#556b2f')});
+HT.w0=T16(p=>{p(0,0,16,16,'#140a1c');for(let i=0;i<24;i++)p((rnd()*16)|0,(rnd()*16)|0,1,1,'#1e1028')});HT.w1=HT.w0;HT.wb=HT.w0;
+HT.wl=T16(p=>{p(0,0,16,16,'#140a1c');p(7,3,2,2,'#ffb000');p(7,4,2,1,'#ffe066');p(7,5,2,6,'#efe6d0');p(6,11,4,1,'#5a4a3a')});
+const H='html.th-halloween ';let css=`
+html.th-halloween{background:${sky} fixed}${H}body{background:transparent}
+${H}#score,${H}.px{color:#ffb347}${H}#info,${H}.sub{color:#b9a3d6;text-shadow:0 1px 0 #000}${H}.ib{background:#2a1640;border-color:#4a2a6a}
+${H}#hearts{color:#ff7a1a;text-shadow:0 0 6px #ff7a1a88,0 2px 0 #3a0a00;animation:hbeat 1.4s ease-in-out infinite;display:inline-block;transform-origin:left center}
+@keyframes hbeat{0%,30%,100%{transform:scale(1)}12%{transform:scale(1.12)}20%{transform:scale(.96)}}
+${H}#shields{color:#c08bff;text-shadow:0 0 6px #c08bff88}
+${H}body::after{content:"";position:fixed;top:13%;left:-40px;width:32px;height:14px;background:url(${bat}) 0 0/100% 100%;image-rendering:pixelated;pointer-events:none;animation:batfly 16s linear infinite;z-index:1}
+@keyframes batfly{0%{transform:translate(0,0)}25%{transform:translate(30vw,-18px)}50%{transform:translate(60vw,10px)}75%{transform:translate(90vw,-12px)}100%{transform:translate(calc(100vw + 80px),0)}}
+${H}#piles{position:relative;background:url(${fence}) 0 calc(100% - 4px)/24px 44px repeat-x;image-rendering:pixelated}
+${H}#piles::after{content:"";position:absolute;left:-50vw;right:-50vw;bottom:-2px;height:46px;background:url(${grass}) 0 100%/16px 12px repeat-x,radial-gradient(60px 14px at 50% 60%,#c8b6ff2e,transparent 70%) 0 0/160px 40px repeat-x;image-rendering:pixelated;z-index:5;pointer-events:none;animation:hfog 14s linear infinite}
+@keyframes hfog{to{background-position:0 100%,160px 0}}
+${H}#piles::before{content:"";position:absolute;left:-50vw;right:-50vw;top:calc(100% + 1px);height:100vh;background:url(${soil}) 0 0/64px 64px repeat;image-rendering:pixelated;z-index:-1;pointer-events:none}
+${H}.pile{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;animation:none!important;outline:0;--ring:inset 0 0 0 0 transparent;--glow:inset 0 0 0 0 transparent}
+${H}.tw-wall{position:absolute;left:0;right:0;top:0;bottom:0;border-radius:50% 50% 3px 3px/44px 44px 3px 3px;background:url(${moss}) 0 100%/16px 12px repeat-x,url(${stone}) 0 0/64px 64px;image-rendering:pixelated;box-shadow:var(--ring),var(--glow),inset 0 0 0 3px #1e1828,inset 7px 7px 0 0 #d8d3e6,inset -7px -6px 0 0 #3e3850,inset 0 0 0 11px #8f88a3,inset 2px 2px 0 12px #4e475f,inset -2px -2px 0 12px #c9c3d8}
+${H}.tw-top{position:absolute;left:0;right:0;top:12px;height:12px;text-align:center;font:10px Silkscreen,monospace;color:#3a3349;letter-spacing:2px;text-shadow:0 1px 0 #b7b0c8}${H}.tw-top::before{content:"R.I.P."}
+${H}.pile.warm{--glow:inset 0 0 14px #ffb34766}${H}.pile.hot{--glow:inset 0 0 22px #9fe870aa}
+${H}.pile.hot .tw-wall{animation:hglow 1s ease-in-out infinite}@keyframes hglow{50%{filter:brightness(1.12)}}
+${H}.tw-torch{display:none;position:absolute;left:8px;right:8px;bottom:14px;height:18px;background:url(${candle}) left top/6px 18px no-repeat,url(${candle}) right top/6px 18px no-repeat;image-rendering:pixelated;z-index:1}
+${H}.pile.warm .tw-torch,${H}.pile.hot .tw-torch{display:block;animation:hcand .4s steps(1) infinite}@keyframes hcand{50%{filter:brightness(1.35)}}
+${H}.tw-rod{display:none;position:absolute;right:5px;top:58px;width:18px;height:20px;background:url(${ghost}) 0 0/100% 100%;image-rendering:pixelated;z-index:3;opacity:.85;animation:hghost 2.2s ease-in-out infinite}
+${H}.pile.hot .tw-rod{display:block}@keyframes hghost{50%{transform:translate(-4px,-6px)}}
+${H}.pile .head{top:26px;z-index:2}
+${H}.pile .sum{font-size:24px;color:#2a2338!important;text-shadow:0 1px 0 #b7b0c8}${H}.pile.warm .sum{color:#a33a00!important}${H}.pile.hot .sum{color:#1e5a10!important;text-shadow:0 0 8px #9fe870}
+${H}.pile .tgt{color:#3a3349;text-shadow:0 1px 0 #b7b0c8}${H}.pile .cbar{width:70%;margin-top:4px}
+${H}.pile .stk{top:88px;z-index:1}${H}.pile[data-ob=parity] .stk{top:108px}
+${H}.pbadge{top:86px}${H}.crk,${H}.lavatag{top:86px}${H}.wmini{top:80px}${H}.pile.fogged::after{top:80px}${H}.wov{padding-top:90px}
+${H}.pile.gold{--ring:inset 0 0 0 3px #ffe066}${H}.pile.gold .tw-wall{filter:sepia(1) saturate(2.4) hue-rotate(5deg) brightness(1.1)}${H}.pile.gold .sum,${H}.pile.gold .tgt{color:#3a2600!important}
+${H}.pile[data-ob=target]{--ring:inset 0 0 0 3px #5ee6a0}${H}.pile[data-ob=target] .sum{color:#1e5a10!important}
+${H}.pile[data-ob=parity]{--ring:inset 0 0 0 3px #4dd4ff}${H}.pile.par1{--ring:inset 0 0 0 3px #ff9be0}
+${H}.pile[data-ob=works] .tw-wall{outline:3px dashed #ffb000aa;outline-offset:-3px}
+${H}.pile[data-ob=crack]{--ring:inset 0 0 0 3px #ff5a3699}${H}.pile.jpick{--ring:inset 0 0 0 3px #c08bff}
+${H}.pile[data-ob=curse] .tw-wall{animation:hcpulse 1.4s ease-in-out infinite}@keyframes hcpulse{50%{filter:brightness(1.25)}}
+@keyframes hcurse{0%,100%{filter:sepia(1) hue-rotate(220deg) saturate(2.5) brightness(.55);box-shadow:inset 0 0 10px #9fe87055}50%{filter:sepia(1) hue-rotate(220deg) saturate(3) brightness(.75);box-shadow:inset 0 0 26px #9fe870aa}}
+${H}.pile[data-ob=curse] .tw-top::before{content:"";display:block;margin:0 auto;width:14px;height:12px;background:url(${skullH}) 0 0/100% 100%;image-rendering:pixelated}
+${H}.pile[data-ob=curse] .sum{color:#9fe870!important;text-shadow:0 0 6px #9fe870}${H}.pile[data-ob=curse] .tgt{color:#ffe066!important;text-shadow:0 2px 0 #000}
+${H}.pile.x2flash .tw-wall{animation:twx2 .5s ease-out}
+${H}.crksvg{top:70px;height:calc(100% - 70px);filter:drop-shadow(0 0 2px #9fe870) drop-shadow(0 0 6px #9fe870aa);z-index:1}${H}.crksvg path{stroke:#140a1c!important;stroke-opacity:1!important}
+${H}.crk{z-index:3;background:#140a1cdd;left:25%;right:25%;border-radius:6px;padding:2px 0;color:#9fe870;text-shadow:0 2px 0 #000,0 0 8px #9fe870}${H}.pile[data-ob=crack] .tw-wall{transform-origin:50% 100%;transform:rotate(-1.5deg)}
+${H}.pile[data-ob=crack]:has(.crksvg.c1) .tw-wall{animation:hcrk .25s steps(2) infinite}@keyframes hcrk{50%{transform:rotate(1deg) translateX(1px)}}
+${H}.pile[data-ob=curse] .tw-wall{background:url(${moss}) 0 100%/16px 12px repeat-x,url(${runes}) 0 0/64px 64px,linear-gradient(#2a1d38,#140a1c);box-shadow:var(--ring),inset 0 0 0 3px #0b0612,inset 7px 7px 0 0 #4a3a5e,inset -7px -6px 0 0 #0b0612,inset 0 0 0 11px #241830,inset 0 0 30px #9fe87066}
+${H}.pile[data-ob=curse] .tw-wall::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(40% 18% at 30% 70%,#9fe87030,transparent),radial-gradient(35% 15% at 70% 40%,#c08bff30,transparent);animation:hmist 3s ease-in-out infinite alternate}
+@keyframes hmist{to{transform:translateY(-14px);opacity:.5}}
+${H}.pile[data-ob=curse] .tw-top::before{width:22px;height:18px;margin-top:-4px;filter:drop-shadow(0 0 4px #9fe870);animation:heye 1.6s steps(2) infinite}@keyframes heye{50%{filter:drop-shadow(0 0 9px #9fe870) brightness(1.3)}}
+${H}.pile[data-ob=curse] .cbar{background:#0b0612}${H}.pile[data-ob=curse] .cbar i{background:#9fe870;box-shadow:0 0 6px #9fe870}
+${H}.lavab svg{display:none}${H}.lavab{height:56px;overflow:visible}${H}.pile[data-ob=lava]{z-index:6}
+${H}.lavab .body{z-index:1;top:34px;background:url(${soil}) 0 0/64px 64px;border-top:2px solid #3a2416;box-shadow:0 -3px 0 #2a1a22}
+${H}.lavab i{width:28px;height:44px;bottom:6px;z-index:0;margin-left:-14px!important;border-radius:0;opacity:1;margin-left:-9px;background:url(${hand}) 0 0/100% 100%;image-rendering:pixelated;animation:hgrab 1.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes hgrab{0%,100%{transform:translateY(8px) rotate(-6deg)}45%{transform:translateY(-4px) rotate(5deg)}60%{transform:translateY(-2px) rotate(-2deg) scaleY(.92)}}
+${H}.lavatag{color:#9fe870;text-shadow:0 2px 0 #000,0 0 6px #9fe870}${H}.lavatag svg{display:none}${H}.lavatag::before{content:"";display:inline-block;width:11px;height:17px;margin-right:4px;vertical-align:-3px;background:url(${hand}) 0 0/100% 100%;image-rendering:pixelated}
+${H}.pile[data-ob=lava]{--ring:inset 0 0 0 3px #7fae5a}${H}.pile[data-ob=lava] .stk{bottom:52px}${H}.pile[data-ob=lava] .tw-wall{animation:hsink 1.6s ease-in-out infinite}@keyframes hsink{50%{transform:translateY(4px) rotate(.6deg)}}
+${H}.pile .pc.melt{--wd:#4f7a3a;color:#e8ffd0}
+${H}.pile .stk::after{display:none}
+${H}.pile .pc{height:24px;left:9%;right:9%;justify-content:center;align-items:center;padding:0;font-size:15px;border-radius:2px;color:#f2e6c9;text-shadow:0 1px 0 #2a1408;background:repeating-linear-gradient(0deg,var(--wd,#8a5530) 0 5px,#0000002a 5px 7px,var(--wd,#8a5530) 7px 12px)!important;box-shadow:inset 0 0 0 2px #2a1408,0 3px 0 #0007!important;border:0!important;clip-path:polygon(0 50%,9% 0,100% 8%,100% 92%,9% 100%)}
+${H}.pile .pc span+span{display:none}
+${H}.pile .pc::before,${H}.pile .pc::after{content:"";position:absolute;top:10px;width:3px;height:3px;background:#c9b48a}${H}.pile .pc::before{left:14%}${H}.pile .pc::after{right:8px}
+${H}.pile .pc.bomb{--wd:#8a2414}${H}.pile .pc.x2{--wd:#3a6a80}${H}.pile .pc.ch{--wd:#5a7a8a}${H}.pile .pc.jolly{--wd:#5a3490}${H}.pile .pc.minus{--wd:#4a3e60}${H}.pile .pc.fog{--wd:#5a5e70}${H}.pile .pc.seven{--wd:#a07a1a;color:#fff}${H}.pile .pc.thief{--wd:#2a1d22;color:#ff5a7a}
+${H}.pile .pc.thief svg{height:15px;width:auto}
+@keyframes booup{0%{transform:translate(-50%,10px) scale(.3);opacity:0}18%{transform:translate(-50%,-14px) scale(1.15);opacity:1}35%{transform:translate(-50%,-20px) scale(1)}75%{opacity:1}100%{transform:translate(-50%,-70px) scale(.9);opacity:0}}
+.boofx{position:fixed;z-index:13;pointer-events:none;display:flex;align-items:center;gap:4px;transform:translate(-50%,0);animation:booup 1.25s ease-out forwards}.boofx i{display:block;width:34px;height:37px;background-size:100% 100%;image-rendering:pixelated;animation:hghost .5s ease-in-out infinite}.boofx b{font:22px Silkscreen,monospace;color:#9fe870;text-shadow:0 3px 0 #000,0 0 10px #9fe870}.boofx.big i{width:48px;height:53px}.boofx.big b{font-size:30px}
+${H}.card{--wd:#8a5530;--ink2:#f2e6c9;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--ink2)!important;isolation:isolate;filter:drop-shadow(0 5px 0 #0008);text-shadow:0 2px 0 #2a1408}
+${H}.card::before{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(28% 0,72% 0,100% 20%,84% 100%,16% 100%,0 20%);background:linear-gradient(#f2e6c9 0 0) 50% 9%/4px 15%  no-repeat,linear-gradient(#f2e6c9 0 0) 50% 13%/22% 4px no-repeat,repeating-linear-gradient(90deg,var(--wd) 0 9px,#00000026 9px 11px,var(--wd) 11px 18px)}
+${H}.card.small::before{background:repeating-linear-gradient(90deg,var(--wd) 0 6px,#00000026 6px 8px)}
+${H}.card .cn{display:none}
+${H}.card.bomb{--wd:#7a1a12;--ink2:#ffb000}${H}.card.x2{--wd:#2a4a5a;--ink2:#cfeffa}${H}.card.minus{--wd:#3f3552;--ink2:#e3d6f5}${H}.card.fog{--wd:#4a4e60;--ink2:#e6e6ee}
+${H}.card.seven{--wd:#a07a1a;--ink2:#fff}${H}.card.jolly{--wd:#4b2c7a;--ink2:#fff}${H}.card.thief{--wd:#1a1b22;--ink2:#ff5a7a}${H}.card.small.qm{--wd:#3a2a30;--ink2:#c9c2b0}
+${H}.dpile{width:62px;height:40px;margin-top:10px}${H}.dpile i{display:none}
+${H}.dpile::after{content:"";position:absolute;inset:0;background:url(${mound}) 0 0/100% 100%;image-rendering:pixelated;filter:drop-shadow(0 3px 0 #0008)}
+${H}.dpile b{inset:auto;left:4px;right:14px;bottom:2px;top:auto;font-size:15px;color:#ffb347;z-index:2;text-shadow:0 2px 0 #000}
+${H}#deckV.empty .dpile::after{background-image:url(${hole})}${H}#deckV.empty .dpile b{color:#b9a3d6}
+${H}#deckLbl{color:#d8c8f0;text-shadow:0 2px 0 #000a}
+${H}.gem{filter:drop-shadow(0 0 3px #9fe870)}${H}#mgrid{border-color:#3a1a4a;background:#140a1c}
+`;for(const k in HT)css+=`${H}.t-${k}{background-image:url(${HT[k]})}`;
+const st=document.createElement('style');st.textContent=css;document.head.appendChild(st)}
+
+
 
 // ---------- game ----------
 function genDeck(r){const n=14+r*2,d=[],bombP=Math.max(.03,.09-r*.008)+(S&&S.perks.dyna?.05:0),x2P=.06;
@@ -436,11 +679,91 @@ const hi=c=>c&&c.t==='n'&&c.v>=6;
 for(let i=2;i<d.length;i++)if(hi(d[i])&&hi(d[i-1])&&hi(d[i-2]))d[i]={t:'n',v:1+((Math.random()*4)|0)};
 return d}
 const boomMult=()=>1+.5*(S.perks.boom||0);
-function newRun(mode){S={mode:mode||(S&&S.mode)||'ez',round:1,score:0,hearts:3,perks:{},combo:1,gems:0};meta.lastMode=S.mode;store.set('bd_meta',meta);startRound()}
+// ---------- CHALLENGES (TRYHARD only) ----------
+// stats and completed challenges live on this device, like records
+const ach=Object.assign({st:{},done:{}},store.get('bd_ach',{}));const achSave=()=>store.set('bd_ach',ach);
+const AST=k=>ach.st[k]||0,AMAX=(k,v)=>{if(v>AST(k)){ach.st[k]=v;achSave()}};
+// tier: 1 bronze, 2 silver, 3 gold, 4 legend; th: theme unlocked (themes arrive in a later update)
+const ACH=[
+{id:'r12',tier:1,th:'castle',goal:12,val:()=>AST('roundH'),kind:'round'},
+{id:'c500',tier:1,goal:500,val:()=>AST('cols'),kind:'count'},
+{id:'d10',tier:1,goal:10,val:()=>AST('days'),kind:'count'},
+{id:'r17',tier:2,th:'halloween',goal:17,val:()=>AST('roundH'),kind:'round'},
+{id:'p10k',tier:2,th:'pirates',goal:10000,val:()=>AST('scoreH'),kind:'score'},
+{id:'curse25',tier:2,goal:25,val:()=>AST('curse'),kind:'count'},
+{id:'d30',tier:2,goal:30,val:()=>AST('days'),kind:'count'},
+{id:'r20',tier:3,th:'space',goal:20,val:()=>AST('roundH'),kind:'round'},
+{id:'p15k',tier:3,th:'winter',goal:15000,val:()=>AST('scoreH'),kind:'score'},
+{id:'clean3',tier:3,goal:3,val:()=>AST('clean'),kind:'streak'},
+{id:'monk6',tier:3,goal:6,val:()=>AST('monk'),kind:'round'},
+{id:'d75',tier:3,goal:75,val:()=>AST('days'),kind:'count'},
+{id:'r25',tier:4,th:'gold',goal:25,val:()=>AST('roundH'),kind:'round'},
+{id:'p25k',tier:4,th:'neon',goal:25000,val:()=>AST('scoreH'),kind:'score'},
+{id:'champ',tier:4,th:'champion',goal:1,val:()=>AST('champ'),kind:'champ'}];
+const TIER=['','🥉','🥈','🥇','👑'];
+function achAdd(k,n){ach.st[k]=AST(k)+n;achSave();achCheck()}
+function achRound(){if(!isH()||!S)return;AMAX('roundH',S.round);if(S.monk)AMAX('monk',S.round);achCheck()}
+function achRoundEnd(){if(!isH()||!S)return;S.clean=S.hearts>=(S.hStart||0)?(S.clean||0)+1:0;AMAX('clean',S.clean);AMAX('scoreH',S.score);achCheck()}
+// completes any challenge whose goal is reached and announces it
+function achCheck(){if(S&&isH())AMAX('scoreH',S.score);let n=0;ACH.forEach(a=>{if(ach.done[a.id]||a.val()<a.goal)return;ach.done[a.id]=Date.now();n++;achToast(a)});if(n){achSave();updWho()}}
+let achQ=[],achBusy=false;
+function achToast(a){achQ.push(a);if(achBusy)return;const nx=()=>{const q=achQ.shift();if(!q){achBusy=false;return}achBusy=true;const el=$('achToast');
+el.classList.toggle('dly',!!q.html);el.innerHTML=q.html||`<b>${TIER[q.tier]} ${t('achDone')}</b><span>${achName(q)}</span>`+(q.th?`<small>${t('achTheme')} ${t('th_'+q.th)}</small>`:'');el.hidden=false;el.classList.remove('in');void el.offsetWidth;el.classList.add('in');
+[784,988,1175,1568].forEach((f,k)=>tone(f,.12,'square',.06,0,k*.08));setTimeout(()=>{el.hidden=true;nx()},3200)};nx()}
+const achName=a=>t('ach_'+a.id).replace('{n}',a.goal.toLocaleString('it-IT'));
+function achBest(){let b=0;ACH.forEach(a=>{if(ach.done[a.id])b=Math.max(b,a.tier)});return b}
+function achProg(a){const v=Math.min(a.val(),a.goal);if(ach.done[a.id])return t('achOk');
+if(a.kind==='round')return t(a.id==='monk6'?'achMonkBest':'achRec').replace('{v}',a.val());if(a.kind==='score')return t('achRecS').replace('{v}',a.val().toLocaleString('it-IT'));
+if(a.kind==='streak')return t('achStreak').replace('{v}',a.val());if(a.kind==='champ')return t('achChampHint');return v.toLocaleString('it-IT')+' / '+a.goal.toLocaleString('it-IT')}
+function showAch(){const tiers=[1,2,3,4];$('achTitle').textContent=t('achT');$('achSub').textContent=t('achSub');$('achClose').textContent=t('close');
+$('achTot').innerHTML=tiers.map(k=>{const L=ACH.filter(a=>a.tier===k);return`<span>${TIER[k]} ${L.filter(a=>ach.done[a.id]).length}/${L.length}</span>`}).join('');
+$('achList').innerHTML=dlyHTML()+tiers.map(k=>`<h3>${TIER[k]} ${t('tier'+k)}</h3>`+ACH.filter(a=>a.tier===k).map(a=>{const ok=!!ach.done[a.id],pc=Math.round(Math.min(1,a.val()/a.goal)*100);
+return`<div class="ach ${ok?'ok':''}"><div class="at">${achName(a)}<i>${ok?'✔ ':''}${a.th?t('th_'+a.th):t('trophy')}</i></div><div class="bar"><b style="width:${ok?100:pc}%"></b></div><div class="ap">${achProg(a)}</div></div>`}).join('')).join('');
+$('achOv').hidden=false}
+// first run: take this player's TRYHARD round and score from the online board, so earlier games count
+async function achSeed(){if(ach.st.seeded||!meta.name)return;try{const{f,d}=await withTO(db());const snap=await withTO(f.getDocs(f.query(f.collection(d,colFor('hard')),f.where('name','==',cleanName(meta.name)),f.limit(100))));
+let r=0,sc=meta.bestH||0;snap.docs.forEach(x=>{const v=x.data();r=Math.max(r,v.round|0);sc=Math.max(sc,v.score|0)});AMAX('roundH',r);AMAX('scoreH',sc);ach.st.seeded=1;achSave();achCheck()}catch(e){}}
+// champion: 1st of last week's TRYHARD board, or most TRYHARD games last month (checked once per week / month)
+async function achChamp(){if(ach.done.champ||!meta.name)return;const me=cleanName(meta.name).toLowerCase(),wk=weekId(),n=new Date(),mk=n.getFullYear()+'-'+n.getMonth();
+try{const{f,d}=await withTO(db());const c=f.collection(d,colFor('hard'));
+if(ach.st.wkChk!==wk){const prev=weekId(new Date(Date.now()-7*864e5));const snap=await withTO(f.getDocs(f.query(c,f.where('week','==',prev),f.limit(400))));const r=best1(snap.docs.map(x=>x.data()));if(r[0]&&String(r[0].name).toLowerCase()===me)ach.st.champ=1;ach.st.wkChk=wk;achSave()}
+if(ach.st.moChk!==mk){const from=f.Timestamp.fromDate(new Date(n.getFullYear(),n.getMonth()-1,1)),to=f.Timestamp.fromDate(new Date(n.getFullYear(),n.getMonth(),1));
+const snap=await withTO(f.getDocs(f.query(c,f.where('ts','>=',from),f.where('ts','<',to),f.limit(3000))));const cnt={};snap.docs.forEach(x=>{const k=String(x.data().name||'').toLowerCase();if(k)cnt[k]=(cnt[k]||0)+1});
+const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];if(top===me)ach.st.champ=1;ach.st.moChk=mk;achSave()}
+achCheck()}catch(e){}}
+
+// ---------- daily challenges: 3 a day (same for everyone, picked from the date), EZ and TRYHARD both count ----------
+// each one gives +1 mine move once claimed in the Challenges screen; claiming all 3 the same day counts a "day" for the d10/d30/d75 trophies
+const DC=[{id:'p3k',c:'score',g:3000,k:'score'},{id:'r5',c:'round',g:5,k:'round'},{id:'clean3',c:'round',g:3,k:'clean'},{id:'cols15',c:'cols',g:15,k:'cols'},{id:'rboom4',c:'cols',g:4,k:'rboom'},
+{id:'combo3',c:'combo',g:3,k:'combo'},{id:'spec2',c:'spec',g:2,k:'spec',h:1},{id:'depth10',c:'mine',g:10,k:'depth'},{id:'gems25',c:'mine',g:25,k:'gems'},{id:'buy3',c:'shop',g:3,k:'buy'},
+{id:'bag1',c:'shop',g:1,k:'bag',h:1},{id:'games3',c:'play',g:3,k:'games'},{id:'bomb8',c:'bomb',g:1,k:'bomb8'}];
+let DOFF=0;const dayKey=(d=new Date(Date.now()+DOFF*864e5))=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+function dlyPick(day){let h=2166136261;for(const ch of day){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}const rnd=()=>(h=Math.imul(h^(h>>>15),2246822507)>>>0,h=(h^(h>>>13))>>>0,h/4294967296);
+const L=DC.slice();for(let i=L.length-1;i>0;i--){const j=(rnd()*(i+1))|0;[L[i],L[j]]=[L[j],L[i]]}const out=[],used=new Set();let hard=0;
+for(const d of L){if(out.length>=3)break;if(used.has(d.c)||(d.h&&hard))continue;used.add(d.c);if(d.h)hard++;out.push(d.id)}return out}
+let dly=store.get('bd_daily',null);const dlySave=()=>store.set('bd_daily',dly);
+function D(){const k=dayKey();if(!dly||dly.day!==k){dly={day:k,ids:dlyPick(k),st:{},done:{},got:{},bank:dly?dly.bank||0:0};dlySave()}return dly}
+const dDef=id=>DC.find(d=>d.id===id),dVal=d=>Math.min(D().st[d.k]||0,d.g);
+function dSet(k,v,add){const q=D();const old=q.st[k]||0,nv=add?old+v:Math.max(old,v);if(nv===old)return;q.st[k]=nv;
+q.ids.forEach(id=>{const d=dDef(id);if(d.k===k&&!q.done[id]&&nv>=d.g){q.done[id]=1;achToast({html:`<b>🎁 ${t('dlyUnl')}</b><span>${t('dc_'+id)}</span><small>${t('dlyGo')}</small>`})}});dlySave();updChB()}
+function updChB(){const q=D(),g=q.ids.filter(x=>q.got[x]).length;$('chB').innerHTML='🏆<b>'+t('achT2')+'</b><small>'+t('dlyMenu').replace('{n}',g)+'</small>'+(dlyClaimable()?'<i class="dot"></i>':'')}
+const dMax=(k,v)=>dSet(k,v,false),dAdd=(k,n)=>dSet(k,n,true);
+const dlyClaimable=()=>{const q=D();return q.ids.filter(id=>q.done[id]&&!q.got[id]).length};
+function dlyClaim(id,btn){const q=D();if(!q.done[id]||q.got[id])return;au();q.got[id]=1;q.bank=(q.bank||0)+1;
+dlySave();updChB();
+if(btn){const r=btn.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,26,['#ffb000','#ffe066','#5ee6a0'],8)}[659,880,1175].forEach((f,k)=>tone(f,.1,'triangle',.08,0,k*.07));
+if(q.ids.every(x=>q.got[x])){ach.st.days=AST('days')+1;achSave();achToast({html:`<b>🎉 ${t('dlyDay')}</b><span>${t('dlyDays').replace('{n}',AST('days'))}</span>`});achCheck()}
+showAch()}
+function dlyLeft(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),s=Math.max(0,(m-n)/1000|0),h=s/3600|0,mi=(s%3600)/60|0;return h?h+'h '+mi+'m':mi+'m'}
+function dlyHTML(){const q=D();return`<div class="dly"><div class="dlyh"><b>🎁 ${t('dlyT')}</b><span id="dlyLeft">${t('dlyNew').replace('{t}',dlyLeft())}</span></div>`+q.ids.map(id=>{const d=dDef(id),v=dVal(d),ok=!!q.done[id],got=!!q.got[id];
+return`<div class="ach dc ${ok?'ok':''}"><div class="at"><span>${t('dc_'+id)}</span>${got?`<i>✔ ${t('dlyGot')}</i>`:ok?`<button class="rt" data-dc="${id}">${t('dlyRit')}</button>`:`<i class="pr">${d.g>=1000?v.toLocaleString('it-IT')+' / '+d.g.toLocaleString('it-IT'):v+' / '+d.g}</i>`}</div><div class="bar"><b style="width:${Math.round(v/d.g*100)}%"></b></div></div>`}).join('')+
+(q.bank?`<div class="dbank">⛏ ${t('dlyBank').replace('{n}',q.bank)}</div>`:'')+`<p class="dnote">${t('dlyNote')}</p></div>`}
+
+function newRun(mode){S={mode:mode||(S&&S.mode)||'ez',round:1,score:0,hearts:3,perks:{},combo:1,gems:0,monk:true,clean:0};meta.lastMode=S.mode;store.set('bd_meta',meta);startRound()}
 function startRound(){setTimeout(saveRound,0);S.piles=Array.from({length:S.perks.pile4?4:3},()=>({cards:[],sum:0}));
-S.deck=genDeck(S.round);S.cur=S.deck.pop();S.booms=0;S.combo=1;S.discards=S.perks.discard||0;S.shields=S.perks.shield||0;S.tfUsed=false;S.netUsed=S.jollyUsed=S.jolly=S.fileUsed=S.sweepUsed=S.steadyUsed=S.sweeping=false;S.bustsRound=0;S.fog=0;S.bagLock=false;if(!S.bag)S.bag=[];$('bagTray').hidden=true;if(isH())S.defibUsed=false;S.gold=S.perks.gold?Math.floor(Math.random()*S.piles.length):-1;spawnOb();busy=0;buildPiles();render()}
+S.deck=genDeck(S.round);S.cur=S.deck.pop();S.booms=0;S.combo=1;S.discards=S.perks.discard||0;S.shields=S.perks.shield||0;S.tfUsed=false;S.netUsed=S.jollyUsed=S.jolly=S.fileUsed=S.sweepUsed=S.steadyUsed=S.sweeping=false;S.bustsRound=0;S.fog=0;S.bagLock=false;if(!S.bag)S.bag=[];$('bagTray').hidden=true;if(isH())S.defibUsed=false;S.gold=S.perks.gold?Math.floor(Math.random()*S.piles.length):-1;spawnOb();busy=0;buildPiles();render();S.hStart=S.hearts;achRound();dMax('round',S.round)}
 function buildPiles(){const p=$('piles');p.style.gridTemplateColumns=`repeat(${S.piles.length},minmax(0,1fr))`;
-p.innerHTML=S.piles.map((_,i)=>`<div class="pile" data-i="${i}"><div class="head"><div class="sum">0</div><div class="tgt">/ ${TARGET}</div><div class="cbar"><i></i></div></div><div class="stk"></div><div class="obl"></div></div>`).join('')}
+p.innerHTML=S.piles.map((_,i)=>`<div class="pile" data-i="${i}"><i class="tw-wall"></i><i class="tw-top"></i><i class="tw-torch"></i><i class="tw-rod"></i><div class="head"><div class="sum">0</div><div class="tgt">/ ${TARGET}</div><div class="cbar"><i></i></div></div><div class="stk"></div><div class="obl"></div></div>`).join('')}
 const label=c=>c.t==='bomb'?'✸':c.t==='x2'?'×2':c.t==='minus'?'−2':c.t==='fog'?'≋':c.t==='thief'?MASKS:c.v;
 const ccls=c=>c.t==='n'?(c.jl?'jolly':c.v===7?'seven':''):c.t;
 function cardHTML(c,small,deal){if(!c)return'';if(!small&&c.t==='thief')return`<div class="card thief ${deal?'deal':''}">${MASK}<span>${t('thiefN')}</span></div>`;return`<div class="card ${ccls(c)} ${small?'small':''} ${deal?'deal':''}">${small?'':`<span class="cn">${label(c)}</span>`}${label(c)}</div>`}
@@ -457,8 +780,8 @@ el.querySelector('.obl').innerHTML=iw?`<div class="idlew w${IDLE-p.idle}">${LOCK
 el.classList.toggle('par1',p.ob==='parity'&&!!p.par);el.classList.toggle('wkon',p.ob==='works'&&!!p.wk);el.classList.toggle('jpick',!!S.jolly&&jollyOk(p));
 el.classList.toggle('warm',r>=.5&&r<.8);el.classList.toggle('hot',r>=.8);
 const sm=el.querySelector('.sum');sm.textContent=FG?'?':p.sum;sm.style.color=r>=.8?'var(--hot)':r>=.5?'var(--amb)':'var(--ink)';
-const PH=$('piles').clientHeight,MINH=140,ph=FG?(el.offsetHeight||MINH):Math.round(MINH+(PH-MINH)*Math.min(p.sum,TG)/TG);el.style.height=ph+'px';
-const st=el.querySelector('.stk'),n=p.cards.length,sh=ph-4-58-8,step=n>1?Math.min(30,Math.max(6,(sh-64)/(n-1))):0;
+const GEO=CASTLE||HALLO,PH=$('piles').clientHeight-(GEO?10:0),MINH=GEO?170:140,ph=FG?(el.offsetHeight||MINH):Math.round(MINH+(PH-MINH)*Math.min(p.sum,TG)/TG);el.style.height=ph+'px';
+const st=el.querySelector('.stk'),n=p.cards.length,sh=ph-4-(GEO?88:58)-8,step=n>1?(GEO?Math.min(28,Math.max(6,(sh-26)/(n-1))):Math.min(30,Math.max(6,(sh-64)/(n-1)))):0;st.style.setProperty('--ph',CASTLE&&n?((n-1)*step+36)+'px':'0px');
 const mj=p.ob==='lava'?p.cards.findIndex(c=>c.t==='n'):-1;st.innerHTML=p.cards.map((c,k)=>`<div class="pc ${c.ch?'ch':ccls(c)}${k===mj?' melt':''}" style="bottom:${k*step}px;z-index:${k}"><span>${FG?'?':label(c)}</span><span>${FG?'?':label(c)}</span></div>`).join('')});
 $('cur').innerHTML=cardHTML(S.cur,false,deal);if(S.cur&&cardDesc(S.cur))$('cur').firstElementChild.insertAdjacentHTML('beforeend','<span class="qbadge">?</span>');
 $('peek').innerHTML=S.perks.peek?S.deck.slice(-(1+S.perks.peek)).reverse().map((c,k)=>cardHTML(c,true).replace('class="card',`style="z-index:${9-k}" class="card`)).join(''):'';
@@ -509,7 +832,7 @@ if(isX2){pel.classList.remove('x2flash');void pel.offsetWidth;pel.classList.add(
 setTimeout(()=>{
 // the ×2 card has done its job: remove it from the pile so it doesn't look like a value
 if(isX2){const k=p.cards.lastIndexOf(c);if(k>=0){const el=pel.querySelector('.stk').children[k];if(el){const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,14,['#4dd4ff','#bfefff','#ffffff'],5)}p.cards.splice(k,1)}}
-if(c.t==='bomb'){const pts=Math.round(p.sum*(S.perks.dyna?8:5)*(i===S.gold?2:1)*boomMult());S.score+=pts;bigTxt('BOOM!','#ff5a36');if(p.cards.some(q=>q.t==='thief')){const[x,y]=pileCenter(i);floatTxt(x,y-90,t('thiefOff'),'#5ee6a0')}blow(i,pts,true)}
+if(c.t==='bomb'){if(p.sum>=8)dAdd('bomb8',1);const pts=Math.round(p.sum*(S.perks.dyna?8:5)*(i===S.gold?2:1)*boomMult());S.score+=pts;if(!HALLO)bigTxt('BOOM!','#ff5a36');if(p.cards.some(q=>q.t==='thief')){const[x,y]=pileCenter(i);floatTxt(x,y-90,t('thiefOff'),'#5ee6a0')}blow(i,pts,true)}
 else if(p.sum===tg(p))explode(i);
 else if(p.sum===tg(p)+1&&S.perks.net&&!S.netUsed){S.netUsed=true;p.sum=tg(p);const[x,y]=pileCenter(i);floatTxt(x,y-60,t('net'),'#4dd4ff');explode(i)}
 else if(p.sum>tg(p))bust(i);
@@ -541,7 +864,7 @@ fx.innerHTML='<i class="sm" style="left:-10%;top:15%;width:70%;height:60%"></i><
 document.body.appendChild(fx);setTimeout(()=>fx.remove(),900);burst(b.left+b.width/2,b.top+b.height/2,22,['#c08bff','#ffe066','#ffffff','#e3ccff'],7);
 [784,988,1175,1568].forEach((f,k)=>tone(f,.12,'triangle',.06,0,k*.06))}
 function blow(i,pts,big){S.lastBoom=true;return blow0(i,pts,big)}
-function blow0(i,pts,big){const[x,y]=pileCenter(i);burst(x,y,big?60:38,HOT,big?16:12);rings.push({x,y,r:10,v:big?22:16,l:1,c:'#ffe066'});
+function blow0(i,pts,big){const[x,y]=pileCenter(i);burst(x,y,big?60:38,HOT,big?16:12);if(CASTLE)burst(x,y,big?24:16,STONE,big?12:9);if(HALLO){burst(x,y,big?24:16,BONE,big?12:9);booFx(x,y,big)}rings.push({x,y,r:10,v:big?22:16,l:1,c:'#ffe066'});
 floatTxt(x,y-30,'+'+pts,'#ffe066',true);S.booms=(S.booms||0)+1;sfx.boom(big);shake($('game'));if(navigator.vibrate)try{navigator.vibrate(big?60:35)}catch(e){}
 resetPile(i,true)}
 // ---------- column obstacles (one at a time) ----------
@@ -568,7 +891,7 @@ function spawnOb(){if(!S||!S.piles||S.piles.some(p=>p.ob))return;let type;
 if(S.testObs){const L=S.testOnly||OBS;type=L[(S.testIdx=(S.testIdx||0)+1)%L.length]}
 else{if(!isH()||S.round<3||Math.random()>Math.min(.9,.5+.05*(S.round-3)))return;const pool=OBS.filter(o=>S.round>=OBU[o]);type=pool[(Math.random()*pool.length)|0]}
 let ks=S.piles.map((p,k)=>k).filter(k=>k!==S.gold&&k!==S.lastOb);const em=ks.filter(k=>!S.piles[k].cards.length);if(em.length)ks=em;if(!ks.length)return;
-const k=ks[(Math.random()*ks.length)|0];setOb(S.piles[k],type);S.lastOb=k;bigTxt(t('ob_'+type),type==='curse'?'#ff2e4d':type==='parity'?'#ff9be0':type==='lava'?'#ff7a1a':'#ffb000');tone(140,.3,'sawtooth',.08,70)}
+const k=ks[(Math.random()*ks.length)|0];setOb(S.piles[k],type);S.lastOb=k;bigTxt(t('ob_'+type+(HALLO&&type==='lava'?'H':'')),type==='curse'?'#ff2e4d':type==='parity'?'#ff9be0':type==='lava'?(HALLO?'#9fe870':'#ff7a1a'):'#ffb000');tone(140,.3,'sawtooth',.08,70)}
 function obResolved(i,txt){const[x,y]=pileCenter(i);floatTxt(x,y-90,txt||t('freed'),'#5ee6a0');if(S.testObs)setTimeout(()=>{spawnOb();render()},900)}
 // fly an element out of a column with a little gravity arc
 function flyEl(html,x,y,dx,up,rot,dur,cls){const e=document.createElement('div');e.className='flyfx '+(cls||'');e.innerHTML=html;e.style.left=x+'px';e.style.top=y+'px';document.body.appendChild(e);
@@ -584,7 +907,7 @@ else if(ob==='target'){[0,120,240].forEach(d=>setTimeout(()=>rings.push({x,y:top
 else if(ob==='crack'){for(let n=0;n<22;n++){if(parts.length>260)parts.shift();parts.push({x:r.left+R()*r.width,y:r.top+R()*r.height*.8,vx:(R()-.5)*4,vy:-R()*4,s:(6+R()*7)|0,c:['#5b5f73','#3a3d4d','#ff5a36','#8a8fa6'][(R()*4)|0],l:1,d:.01+R()*.008})}noise(.4,.3,600)}
 else if(ob==='lock'){flyEl(LOCK,x,top+40,(R()<.5?-1:1)*120,160,(R()<.5?-1:1)*360,1300)}
 if(gold){for(let n=0;n<34;n++){if(parts.length>260)parts.shift();const a=-Math.PI/2+(R()-.5)*1.6,sp=8+R()*9;parts.push({x,y:r.top+r.height*.4,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,s:(4+R()*4)|0,c:['#ffe066','#ffb000','#fff3b0','#ffd23a'][(R()*4)|0],l:1,d:.007+R()*.006})}[1319,1568,2093].forEach((f,k)=>tone(f,.12,'triangle',.06,0,k*.07))}}
-function resetPile(i,resolved){const o=S.piles[i];if(resolved&&o&&(o.ob||i===S.gold))specialFx(i,o.ob,i===S.gold);S.piles[i]={cards:[],sum:0};if(o&&o.ob){if(resolved)obResolved(i);else{const q=S.piles[i];q.ob=o.ob;q.n=o.n;q.target=o.target;q.par=o.par;q.wk=o.wk;if(o.ob==='curse')newTarget(q)}}}
+function resetPile(i,resolved){const o=S.piles[i];if(resolved&&!S.over){dAdd('cols',1);if(o&&o.ob)dAdd('spec',1)}if(resolved&&isH()&&!S.over){achAdd('cols',1);if(o&&o.ob==='curse')achAdd('curse',1)}if(resolved&&o&&(o.ob||i===S.gold))specialFx(i,o.ob,i===S.gold);S.piles[i]={cards:[],sum:0};if(o&&o.ob){if(resolved)obResolved(i);else{const q=S.piles[i];q.ob=o.ob;q.n=o.n;q.target=o.target;q.par=o.par;q.wk=o.wk;if(o.ob==='curse')newTarget(q)}}}
 function obTick(){S.bagLock=true;$('bagTray').hidden=true;S.piles.forEach((p,k)=>{if(p.fog>0){p.fog--;if(!p.fog)fogGone(k)}if(p.ob==='works')p.wk=!p.wk});
 S.piles.forEach((p,k)=>{if(p.ob!=='lava')return;const j=p.cards.findIndex(c=>c.t==='n');if(j<0)return;const c=p.cards[j];c.v--;p.sum=Math.max(0,p.sum-1);
 const el=document.querySelectorAll('.pile')[k];if(el){const r=el.getBoundingClientRect();floatTxt(r.left+r.width/2,r.bottom-70,'−1','#ff7a1a',true);burst(r.left+r.width/2,r.bottom-50,8,LAVA,5)}
@@ -609,7 +932,7 @@ pts=Math.round((10*n*S.combo*(i===S.gold?2:1)*(p.ob==='curse'?2:1)+(S.perks.big&
 // THIEF in the column: the points are taken away instead of added, and the combo doesn't grow
 if(p.cards.some(q=>q.t==='thief')){S.score=Math.max(0,S.score-pts);bigTxt(t('robbed')+' −'+pts,'#ff5a7a');if(S.bag&&S.bag.length){const k=(Math.random()*S.bag.length)|0,it=S.bag.splice(k,1)[0],[x,y]=pileCenter(i);floatTxt(x,y-70,t('thiefBag')+' '+T[lang].p[it][0],'#ff5a7a')}tone(330,.35,'triangle',.08,160);S.booms=(S.booms||0)+1;S.lastBoom=true;resetPile(i,true);return}
 S.score+=pts;
-if(S.combo>=2)bigTxt(t('combo').toUpperCase()+' ×'+S.combo,'#ffb000');else bigTxt(t('perfect'),'#5ee6a0');
+dMax('combo',S.combo);dMax('score',S.score);if(S.combo>=2)bigTxt(t('combo').toUpperCase()+' ×'+S.combo,'#ffb000');else bigTxt(t('perfect'),'#5ee6a0');
 S.combo+=S.perks.turbo?2:1;blow(i,pts,false);
 if(S.perks.chain){busy++;setTimeout(()=>{[i-1,i+1].forEach(j=>{const q=S.piles[j];if(q&&q.ob!=='lock'&&!(q.ob==='works'&&q.wk)&&q.sum+1<=tg(q)&&q.cards.length){q.sum++;q.cards.push({t:'n',v:1,ch:true});if(q.sum===tg(q))explode(j)}});busy--;render();checkEnd()},260)}}
 function bust(i){S.lastBoom=false;redFlash();const[x,y]=pileCenter(i);burst(x,y,18,COLD,7);sfx.bust();shake(document.querySelectorAll('.pile')[i]);
@@ -624,17 +947,17 @@ function saveRound(){if(!S||!S.mode||S.over||S.hearts<=0||!S.piles)return; // th
 const o=JSON.parse(JSON.stringify(S));o.mid=true;delete o.offer;delete o.bought;delete o.fresh;store.set(runKey(S.mode),o)}
 function checkEnd(){if(busy||!S||S.cur||S.hearts<=0)return;busy++;setTimeout(roundEnd,600)}
 function saveMeta(){if(S){const k=bk();meta[k]=Math.max(meta[k]||0,S.score)}store.set('bd_meta',meta)}
-const mineBombs=()=>S.booms+(S.perks.nose&&!S.bustsRound?1:0);
+const mineBombs=()=>S.booms+(S.perks.nose&&!S.bustsRound?1:0)+(D().bank||0);
 function roundEnd(){
 // DESTRUCTION BONUS: the last card made a column explode and every column is now empty -> 100 points per column destroyed this round
 const dBonus=S.lastBoom&&S.booms>0&&S.piles.every(p=>!p.cards.length)?S.booms*100:0;if(dBonus)S.score+=dBonus;
-meta.bestRound=Math.max(meta.bestRound,S.round);saveMeta();
-{const pk={...S.perks};if(isH())TEMP.forEach(k=>delete pk[k]);store.set(runKey(S.mode),{mode:S.mode,round:S.round+1,score:S.score,hearts:S.hearts,perks:pk,gems:S.gems,defibUsed:!!S.defibUsed,bag:S.bag||[]})}
+S.dclean=S.hearts>=(S.hStart||0)?(S.dclean||0)+1:0;dMax('clean',S.dclean);dMax('rboom',S.booms||0);dMax('score',S.score);achRoundEnd();meta.bestRound=Math.max(meta.bestRound,S.round);saveMeta();
+{const pk={...S.perks};if(isH())TEMP.forEach(k=>delete pk[k]);store.set(runKey(S.mode),{mode:S.mode,round:S.round+1,score:S.score,hearts:S.hearts,perks:pk,gems:S.gems,defibUsed:!!S.defibUsed,bag:S.bag||[],monk:!!S.monk,clean:S.clean||0})}
 sfx.perk();bigTxt(t('roundDone'),'#4dd4ff');
 if(dBonus)setTimeout(()=>{bigTxt(t('bonusD')+' +'+dBonus,'#ffe066');const x=innerWidth/2,y=innerHeight*.58;burst(x,y,70,HOT,15);rings.push({x,y,r:10,v:26,l:1,c:'#ffe066'});sfx.boom(true);[523,659,784,1046,1318].forEach((f,k)=>tone(f,.16,'square',.07,0,.15+k*.08));render()},1000);
 setTimeout(()=>{if(mineBombs()>0)mineStart();else{shopOpen();$('pSub').textContent=t('noBombs')+' · ◆ '+S.gems}},dBonus?2400:1000)}
 // ---------- mine ----------
-const MINER='<svg class="miner" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="2" y="0" width="4" height="2" fill="#ffb000"/><rect x="5" y="1" width="1" height="1" fill="#fff"/><rect x="2" y="2" width="4" height="2" fill="#f1c7a0"/><rect x="3" y="2" width="1" height="1" fill="#222"/><rect x="1" y="4" width="6" height="3" fill="#4dd4ff"/><rect x="0" y="4" width="1" height="2" fill="#f1c7a0"/><rect x="2" y="7" width="1" height="1" fill="#333"/><rect x="5" y="7" width="1" height="1" fill="#333"/></svg>';
+const MINER0='<svg class="miner" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="2" y="0" width="4" height="2" fill="#ffb000"/><rect x="5" y="1" width="1" height="1" fill="#fff"/><rect x="2" y="2" width="4" height="2" fill="#f1c7a0"/><rect x="3" y="2" width="1" height="1" fill="#222"/><rect x="1" y="4" width="6" height="3" fill="#4dd4ff"/><rect x="0" y="4" width="1" height="2" fill="#f1c7a0"/><rect x="2" y="7" width="1" height="1" fill="#333"/><rect x="5" y="7" width="1" height="1" fill="#333"/></svg>';
 let M=null;const MSTEP=10; // metres between depth multipliers
 // ---------- pixel textures (16x16, generated once) ----------
 const TX={};
@@ -655,25 +978,25 @@ let css='';for(const k in TX)css+=`.t-${k}{background-image:url(${TX[k]})}`;cons
 const hsh=(x,y)=>((x*73856093)^(y*19349663))>>>0;
 function tileOf(x,y,v){if(v<0){if(y===0)return'sky';const h=hsh(x,y)%100;return h<9?'wb':h<15?'wl':h<55?'w0':'w1'}const d=y<6?0:y<13?1:2;return'r'+d+(hsh(x,y)%4)}
 const GEMC={1:'#5ee6a0',3:'#4dd4ff',5:'#ff4f8b'};
-const gemSVG=v=>`<svg class="gem" style="color:${GEMC[v]}" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M2 1h4l2 2-4 5-4-5z" fill="${GEMC[v]}"/><path d="M2 1h2v1H3v1H0z" fill="#fff9"/><path d="M4 8 8 3H6z" fill="#0004"/></svg>`;
+const gemSVG=v=>HALLO?`<svg class="gem" viewBox="0 0 8 8" shape-rendering="crispEdges">${TREH[v]}</svg>`:CASTLE?`<svg class="gem" viewBox="0 0 8 8" shape-rendering="crispEdges">${TRE[v]}</svg>`:`<svg class="gem" style="color:${GEMC[v]}" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M2 1h4l2 2-4 5-4-5z" fill="${GEMC[v]}"/><path d="M2 1h2v1H3v1H0z" fill="#fff9"/><path d="M4 8 8 3H6z" fill="#0004"/></svg>`;
 function genRow(d){return Array.from({length:7},()=>Math.random()<.1+Math.min(d*.015,.25)?(d>8&&Math.random()<.3?5:d>3&&Math.random()<.45?3:1):0)}
-function mineStart(){M={x:3,y:0,b:mineBombs(),b0:mineBombs(),rows:[],got:0};M.rows.push([-1,-1,-1,-1,-1,-1,-1]);
-$('mT').textContent=t('mine');$('mLeg').innerHTML=[1,3,5].map(v=>`<span>${gemSVG(v)} = ${v}</span>`).join('');$('mEnd').hidden=true;$('mgrid').innerHTML='<div id="mtrack"></div>';$('mHelp').textContent=t('mineHelp').replace('2',S.perks.fuse?'3':'2')+(matchMedia('(pointer:fine)').matches?' '+t('mineKeys'):'');$('mDone').textContent=t('collect');$('mineOv').hidden=false;renderMine()}
+function mineStart(){const mb=mineBombs();M={x:3,y:0,b:mb,b0:mb,rows:[],got:0,bonus:D().bank||0};dly.bank=0;dlySave();M.rows.push([-1,-1,-1,-1,-1,-1,-1]);
+$('mT').textContent=t(HALLO?'mineH':CASTLE?'mineC':'mine');$('mLeg').innerHTML=[1,3,5].map(v=>`<span>${gemSVG(v)} = ${v}</span>`).join('');$('mEnd').hidden=true;$('mgrid').innerHTML='<div id="mtrack"></div>';$('mHelp').textContent=t(HALLO?'mineHelpH':CASTLE?'mineHelpC':'mineHelp').replace('2',S.perks.fuse?'3':'2')+(matchMedia('(pointer:fine)').matches?' '+t('mineKeys'):'');$('mDone').textContent=t('collect');$('mineOv').hidden=false;renderMine()}
 function renderMine(){while(M.rows.length<M.y+12)M.rows.push(genRow(M.rows.length));const st=Math.max(0,M.y-2);let h='';
-for(let y=0;y<st+10;y++)for(let x=0;x<7;x++){const v=M.rows[y][x];const tl=tileOf(x,y,v);const ml=y>0&&y%MSTEP===0;h+=`<div class="mc t-${tl} ${v<0?'e':''} ${tl==='wl'?'lamp':''} ${ml?'mline':''}" data-c="${x},${y}">${ml&&x===0?`<span class="mlab">×${1+y/MSTEP}</span>`:''}${M.x===x&&M.y===y?MINER:v>0?gemSVG(v):''}</div>`}
+for(let y=0;y<st+10;y++)for(let x=0;x<7;x++){const v=M.rows[y][x];const tl=tileOf(x,y,v);const ml=y>0&&y%MSTEP===0;h+=`<div class="mc t-${tl} ${v<0?'e':''} ${tl==='wl'?'lamp':''} ${ml?'mline':''}" data-c="${x},${y}">${ml&&x===0?`<span class="mlab">×${1+y/MSTEP}</span>`:''}${M.x===x&&M.y===y?(HALLO?MINERH:CASTLE?MINERK:MINER0):v>0?gemSVG(v):''}</div>`}
 const tr=$('mtrack');tr.innerHTML=h;tr.style.transform=`translateY(${-st*tr.clientWidth/7}px)`;$('mInfo').textContent=`◆ ${M.got}`;
-const BOMB=u=>`<svg class="${u?'used':''}" viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x="6" y="0" width="1" height="1" fill="#ffe066"/><rect x="7" y="1" width="1" height="1" fill="#ff5a36"/><rect x="5" y="1" width="1" height="2" fill="#a07850"/><rect x="3" y="3" width="4" height="1" fill="#545a78"/><rect x="2" y="4" width="6" height="5" fill="#545a78"/><rect x="3" y="9" width="4" height="1" fill="#545a78"/><rect x="1" y="5" width="1" height="3" fill="#545a78"/><rect x="8" y="5" width="1" height="3" fill="#545a78"/><rect x="3" y="5" width="1" height="2" fill="#c9cbd6"/></svg>`;
+const BOMB=u=>HALLO?PUMPB(u):CASTLE?KEG(u):`<svg class="${u?'used':''}" viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x="6" y="0" width="1" height="1" fill="#ffe066"/><rect x="7" y="1" width="1" height="1" fill="#ff5a36"/><rect x="5" y="1" width="1" height="2" fill="#a07850"/><rect x="3" y="3" width="4" height="1" fill="#545a78"/><rect x="2" y="4" width="6" height="5" fill="#545a78"/><rect x="3" y="9" width="4" height="1" fill="#545a78"/><rect x="1" y="5" width="1" height="3" fill="#545a78"/><rect x="8" y="5" width="1" height="3" fill="#545a78"/><rect x="3" y="5" width="1" height="2" fill="#c9cbd6"/></svg>`;
 const mul=1+Math.floor(M.y/MSTEP);
-$('mBombs').innerHTML=`<div class="mb-it">${BOMB(M.b<=0)}<b>×${M.b}</b></div><div class="mb-sep"></div><div class="mb-it"><div class="mb-d"><span>${t('depth')}</span><strong>${M.y}m</strong></div><b class="mul">×${mul}</b></div>`;
+$('mBombs').innerHTML=`<div class="mb-it">${BOMB(M.b<=0)}<b>×${M.b}${M.bonus?`<span class="mb-bonus">${t('mineBonus').replace('{n}',M.bonus)}</span>`:''}</b></div><div class="mb-sep"></div><div class="mb-it"><div class="mb-d"><span>${t('depth')}</span><strong>${M.y}m</strong></div><b class="mul">×${mul}</b></div>`;
 const out=M.b<=0;$('mD').disabled=out;$('mL').disabled=out||M.x===0;$('mR').disabled=out||M.x===6;if(out&&$('mEnd').hidden)setTimeout(()=>{if(!M||M.b>0)return;$('mGot').innerHTML='+'+M.got+' '+gemSVG(3);$('mGotL').textContent=t('gotL');$('mEnd').hidden=false;if(M.got)[784,988,1175,1568].forEach((f,i)=>tone(f,.14,'triangle',.08,0,i*.07))},700)}
 function dig(dx,dy){if(!M||M.b<=0)return;au();const hit=[];let x=M.x,y=M.y;
 for(let k=0;k<(S.perks.fuse?3:2);k++){const nx=x+dx,ny=y+dy;if(nx<0||nx>6)break;x=nx;y=ny;hit.push([x,y])}
 if(!hit.length)return;M.b--;
 const rects=hit.map(([a,b])=>{const c=document.querySelector(`[data-c="${a},${b}"]`);return c?c.getBoundingClientRect():null});
-let g=0;hit.forEach(([a,b])=>{const v=M.rows[b][a];if(v>0)g+=v*(1+Math.floor(b/MSTEP));M.rows[b][a]=-1});M.x=x;M.y=y;renderMine();
+let g=0;hit.forEach(([a,b])=>{const v=M.rows[b][a];if(v>0)g+=v*(1+Math.floor(b/MSTEP));M.rows[b][a]=-1});M.x=x;M.y=y;renderMine();dMax('depth',M.y);
 rects.forEach(r=>{if(r)burst(r.left+r.width/2,r.top+r.height/2,12,M.y<6?['#8a6244','#4f3424','#a39587','#ffb000']:M.y<13?['#74747f','#41414b','#aaaab6','#ffb000']:['#564a70','#2c2540','#8a7ab0','#ffb000'],8)});
 sfx.boom(false);shake($('mgrid'));
-if(g){S.gems+=g;M.got+=g;const r=rects[rects.length-1]||{left:innerWidth/2,top:200,width:0,height:0};
+if(g){S.gems+=g;M.got+=g;dAdd('gems',g);const r=rects[rects.length-1]||{left:innerWidth/2,top:200,width:0,height:0};
 floatTxt(r.left+r.width/2,r.top,'+'+g+' ◆','#4dd4ff',true);[880,1175,1568].forEach((f,i)=>tone(f,.12,'triangle',.08,0,.15+i*.06))}}
 $('mL').addEventListener('click',()=>dig(-1,0));$('mR').addEventListener('click',()=>dig(1,0));$('mD').addEventListener('click',()=>dig(0,1));
 $('mDone').addEventListener('click',shopOpen);
@@ -701,7 +1024,7 @@ if(S.gems<pr||isMax(id)){shake(b);tone(150,.15,'square',.08);return}
 const bagOk=isH()&&!['heart','shield','tf','reroll'].includes(id);
 if(bagOk&&!ch){S.pick=S.pick===id?null:id;tone(660,.05,'triangle',.05);renderShop();return}
 const toBag=ch&&ch.dataset.buy==='bag';if(toBag&&(S.bag||[]).length>=BAG_MAX){shake(ch);return}
-S.pick=null;S.gems-=pr;if(id==='heart')S.hearts++;else if(toBag){(S.bag=S.bag||[]).push(id)}else S.perks[id]=(S.perks[id]||0)+1;sfx.perk();
+S.pick=null;S.gems-=pr;S.monk=false;dAdd('buy',1);if(id==='heart')S.hearts++;else if(toBag){(S.bag=S.bag||[]).push(id)}else S.perks[id]=(S.perks[id]||0)+1;sfx.perk();
 const idx=S.offer.indexOf(id);S.offer.splice(idx,1);S.bought.push(id);
 const cand=PERKS.filter(q=>q.u<=meta.bestRound+1&&!isMax(q.id)&&!S.offer.includes(q.id)&&!S.bought.includes(q.id)&&price(q.id)<=S.gems);
 S.fresh=null;if(cand.length){const n=cand[(Math.random()*cand.length)|0].id;S.offer.splice(idx,0,n);S.fresh=n}
@@ -711,9 +1034,9 @@ const ok=p=>p.u<=meta.bestRound+1&&!isMax(p.id)&&!S.bought.includes(p.id),cur=S.
 // prefer items not shown before; fill up with the old ones if the pool is small
 S.offer=pool.slice(0,3).map(p=>p.id);PERKS.filter(p=>ok(p)&&cur.includes(p.id)&&p.id!=='reroll').sort(()=>Math.random()-.5).forEach(p=>{if(S.offer.length<3)S.offer.push(p.id)});
 S.fresh=null;[523,659,784,1046].forEach((f,k)=>tone(f,.08,'square',.05,0,k*.05));renderShop()});
-$('nextR').addEventListener('click',()=>{S.round++;store.set(runKey(S.mode),{mode:S.mode,round:S.round,score:S.score,hearts:S.hearts,perks:S.perks,gems:S.gems,defibUsed:!!S.defibUsed,bag:S.bag||[]});
+$('nextR').addEventListener('click',()=>{S.round++;store.set(runKey(S.mode),{mode:S.mode,round:S.round,score:S.score,hearts:S.hearts,perks:S.perks,gems:S.gems,defibUsed:!!S.defibUsed,bag:S.bag||[],monk:!!S.monk,clean:S.clean||0});
 $('perkOv').hidden=true;startRound();floatTxt(innerWidth/2,140,t('round')+' '+S.round,'#4dd4ff',true)});
-function gameOver(){if(S.over)return;S.over=true; // guard: bust + crack collapse in the same turn would schedule it twice
+function gameOver(){if(S.over)return;S.over=true;achCheck();dMax('score',S.score);dAdd('games',1); // guard: bust + crack collapse in the same turn would schedule it twice
 const rec=S.score>(meta[bk()]||0);meta.bestRound=Math.max(meta.bestRound,S.round-1);saveMeta();store.del(runKey(S.mode));sfx.over();
 $('oTitle').textContent=t('over');$('oSub').innerHTML=`<span class="px" style="font-size:36px;color:var(--ink)">${S.score}</span><br>${rec?t('newRec'):t('best')+' '+meta[bk()]} · ${t('reached')} ${S.round}`;
 $('again').textContent=t('again');$('toMenu').textContent=t('menu');
@@ -734,8 +1057,8 @@ async function showPotm(){const el=$('lbMonth');try{const p=await playerOfMonth(
 const mon=new Date().toLocaleString(lang==='it'?'it-IT':'en-US',{month:'long'});el.innerHTML=`🎖️ ${t('potm').replace('{m}',mon)} <b>${esc(p.name)}</b> · ${p.n} ${t('games')}`+(p.me?` <i>${t('potmMe')}</i>`:'');el.hidden=false}catch(e){el.hidden=true}}
 const best1=rows=>{const seen=new Set();return rows.sort((a,b)=>(b.score|0)-(a.score|0)).filter(r=>{const k=String(r.name||'').toLowerCase();if(seen.has(k))return false;seen.add(k);return true})};
 async function topScores(m,per,all){const{f,d}=await withTO(db());const c=f.collection(d,colFor(m));
-const snap=await withTO(f.getDocs(per==='week'?f.query(c,f.where('week','==',weekId()),f.limit(400)):f.query(c,f.orderBy('score','desc'),f.limit(60))));
-const r=best1(snap.docs.map(x=>x.data()));return all?r:r.slice(0,10)}
+const snap=await withTO(f.getDocs(per==='week'?f.query(c,f.where('week','==',weekId()),f.limit(400)):f.query(c,f.orderBy('score','desc'),f.limit(10))));
+const rows=snap.docs.map(x=>x.data()),r=per==='week'?best1(rows):rows.sort((a,b)=>(b.score|0)-(a.score|0));return all?r:r.slice(0,10)}
 // ISO week of the player's local date, e.g. "2026-W51": the weekly board resets every Monday at 00:00
 function weekId(dt){const x=dt||new Date(),u=new Date(Date.UTC(x.getFullYear(),x.getMonth(),x.getDate())),dw=u.getUTCDay()||7;u.setUTCDate(u.getUTCDate()+4-dw);const y=u.getUTCFullYear();return y+'-W'+String(Math.ceil(((u-Date.UTC(y,0,1))/864e5+1)/7)).padStart(2,'0')}
 function weekLeft(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+((8-(n.getDay()||7))%7||7));const h=Math.max(0,Math.floor((m-n)/36e5));return t('wkLeft').replace('{d}',Math.floor(h/24)).replace('{h}',h%24)}
@@ -774,7 +1097,7 @@ const n=cleanName(raw);if(n!==raw.replace(/\s+/g,' ').slice(0,14)&&/^Anonimous\d
 meta.name=n;store.set('bd_meta',meta);$('nameOv').hidden=true;const cb=nameCb;nameCb=null;updWho();if(cb)cb()});
 $('nameIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('nameOk').click()});
 $('nameNo').addEventListener('click',()=>{$('nameOv').hidden=true;nameCb=null});
-function updWho(){$('whoL').hidden=false;$('whoN').textContent=meta.name?t('playingAs')+' '+meta.name+' · ':'';$('whoC').textContent=meta.name?t('change'):t('pickName')}
+function updWho(){$('whoL').hidden=false;{const b=achBest();$('whoN').innerHTML=meta.name?esc(t('playingAs')+' '+meta.name)+(b?` <span class="trb t${b}">${TIER[b]}</span>`:'')+' · ':''}$('whoC').textContent=meta.name?t('change'):t('pickName')}
 $('whoC').addEventListener('click',()=>askName(null,true));
 setTimeout(flushPending,1500);
 $('saveSc').addEventListener('click',async()=>{const b=$('saveSc');if(b.disabled)return;b.disabled=true;const name=cleanName($('pname').value);$('pname').value=name;meta.name=name;store.set('bd_meta',meta);
@@ -795,10 +1118,10 @@ try{const r=await topScores(m,'week',true),mn=cleanName(meta.name||'').toLowerCa
 const top=r[0]?`<i>1° ${esc(r[0].name)} ${(r[0].score|0).toLocaleString('it-IT')}</i>`:'';
 el.innerHTML=`🏆 ${t('wkTitle')} ${md}: `+(!r.length?t('wkFirst'):k===0?`<b>${t('wkYouTop')}</b>`:top+' · '+(k>0?`${t('wkYou')} <b>${k+1}°</b>`:t('wkGo')));el.hidden=false}catch(e){el.hidden=true}}
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function showMenu(){weekTeaser();
+function showMenu(){weekTeaser();achSeed();achChamp();
 $('mBest').textContent=(meta.best||meta.bestH)?t('best')+' · EZ '+(meta.best||0)+' · TRYHARD '+(meta.bestH||0):'';
 $('rules').innerHTML=T[lang].rules.map(r=>`<li>${r}</li>`).join('');
-$('howB').textContent=t('howTo');updWho();$('newG').innerHTML='<b>EZ</b><small>'+t('ezSub')+'</small>';$('newH').innerHTML='<b>TRYHARD</b><small>'+t('hardSub')+'</small>';$('lbB').textContent=t('board');
+$('howB').innerHTML='❓<b>'+t('rulesB')+'</b>';applyTheme();$('thB').innerHTML='🎨<b>'+t('thB')+'</b><small>'+THEMES.filter(x=>TH_READY.includes(x)&&thOpen(x)).length+'/'+THEMES.length+'</small>';updChB();updWho();$('newG').innerHTML='<b>EZ</b><small>'+t('ezSub')+'</small>';$('newH').innerHTML='<b>TRYHARD</b><small>'+t('hardSub')+'</small>';$('lbB').textContent=t('board');
 const mob=/[?&]mobile/.test(location.search),ios=/iPhone|iPad|iPod/.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;$('iosHint').hidden=!(ios&&!standalone);$('iosHint').textContent=t('iosHint');[['contE','ez','newG'],['contH','hard','newH']].forEach(([id,m,nb])=>{const r=store.get(runKey(m),null),c=$(id);c.hidden=!r;$(nb).classList.toggle('slim',!!r);
 if(r){c.innerHTML='';const b=document.createElement('b');b.textContent=t('contShort');const sm=document.createElement('small');sm.textContent=t('round')+' '+r.round+' · '+(r.score|0)+' · '+'♥'.repeat(Math.max(0,r.hearts|0));c.append(b,sm)}});$('menu').hidden=false}
 
@@ -840,9 +1163,9 @@ $('bagSlots').innerHTML=[0,1,2].map(k=>{const id=B[k];if(!id)return`<div class="
 return`<button class="slot ${k===bagSel?'sel':''} ${bagUsable(id)?'':'dim'}" data-k="${k}"><span class="ic">${PI[id]||''}</span>${L[0]}${BAG_SHOP.includes(id)?`<small>${t('bagInShop')}</small>`:''}</button>`}).join('');
 const id=B[bagSel],go=$('bagGo');go.disabled=!id||!bagUsable(id);go.textContent=id?t('bagUse')+' '+T[lang].p[id][0]:t('bagPick')}
 $('bagB').addEventListener('click',()=>{if(!S||!isH()||S.bagLock||!(S.bag||[]).length||busy)return;au();bagSel=-1;renderBag();$('bagTray').hidden=!$('bagTray').hidden});
-$('bagNo').addEventListener('click',()=>{$('bagTray').hidden=true});
+$('bagNo').addEventListener('click',()=>{$('bagTray').hidden=true});$('bagBk').addEventListener('click',()=>{$('bagTray').hidden=true});
 $('bagSlots').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;bagSel=+b.dataset.k;tone(660,.05,'triangle',.05);renderBag()});
-$('bagGo').addEventListener('click',()=>{const id=(S.bag||[])[bagSel];if(!id||S.bagLock||!bagUsable(id))return;S.bag.splice(bagSel,1);bagSel=-1;
+$('bagGo').addEventListener('click',()=>{const id=(S.bag||[])[bagSel];if(!id||S.bagLock||!bagUsable(id))return;dAdd('bag',1);S.bag.splice(bagSel,1);bagSel=-1;
 S.perks[id]=(S.perks[id]||0)+1;
 // power-ups that shape the round are applied now, as if bought before it
 if(id==='discard')S.discards=(S.discards||0)+1;
@@ -879,6 +1202,56 @@ $('mute').addEventListener('click',()=>{meta.muted=!meta.muted;store.set('bd_met
 document.documentElement.lang=lang;
 $('howB').addEventListener('click',()=>{au();$('rTitle').textContent=t('howTo');$('sigL').textContent=t('gameBy');$('rClose').textContent=t('close');$('rulesOv').hidden=false});
 $('rClose').addEventListener('click',()=>$('rulesOv').hidden=true);
+
+// ---------- themes ----------
+const DEV_TH=false; // true only in preview builds: every theme usable without the challenge
+const THEMES=['classic','castle','halloween','pirates','space','winter','gold','neon','champion'],TH_READY=['classic','castle','halloween'];
+const thAch=id=>ACH.find(a=>a.th===id);
+const thOpen=id=>id==='classic'||DEV_TH||!!(thAch(id)&&ach.done[thAch(id).id]);
+const R_=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`,SV=b=>`<svg viewBox="0 0 10 10" shape-rendering="crispEdges">${b}</svg>`;
+const THI={classic:R_(6,0,1,1,'#ffe066')+R_(7,1,1,1,'#ff5a36')+R_(5,1,1,2,'#a07850')+R_(3,3,4,1,'#545a78')+R_(2,4,6,5,'#545a78')+R_(3,9,4,1,'#545a78')+R_(1,5,1,3,'#545a78')+R_(8,5,1,3,'#545a78')+R_(3,5,1,2,'#c9cbd6'),
+castle:R_(1,1,2,2,'#6b708a')+R_(4,1,2,2,'#6b708a')+R_(7,1,2,2,'#6b708a')+R_(1,3,8,7,'#5d6178')+R_(1,5,8,1,'#464a5e')+R_(1,8,8,1,'#464a5e')+R_(1,3,1,7,'#7a7f98')+R_(3,4,4,4,'#1f5f8a')+R_(3,4,1,4,'#ffd27a')+R_(6,4,1,4,'#ffd27a')+R_(4,8,2,2,'#3a2614'),
+halloween:R_(4,0,2,2,'#3f7a3a')+R_(2,2,6,1,'#ff7a1a')+R_(1,3,8,5,'#ff7a1a')+R_(2,8,6,1,'#e8380e')+R_(4,3,1,5,'#e8580e')+R_(2,4,2,1,'#12131a')+R_(6,4,2,1,'#12131a')+R_(3,6,4,1,'#12131a')+R_(4,7,1,1,'#ffb000'),
+pirates:R_(3,1,4,1,'#12131a')+R_(2,2,6,4,'#12131a')+R_(3,6,4,2,'#12131a')+R_(3,3,1,2,'#f3f1ea')+R_(6,3,1,2,'#f3f1ea')+R_(4,6,1,1,'#f3f1ea')+R_(5,6,1,1,'#f3f1ea')+R_(1,8,1,1,'#12131a')+R_(8,8,1,1,'#12131a')+R_(2,9,6,1,'#12131a')+R_(0,9,1,1,'#12131a')+R_(9,9,1,1,'#12131a'),
+space:R_(4,0,2,1,'#ff5a36')+R_(3,1,4,5,'#c9cbd6')+R_(4,2,2,2,'#4dd4ff')+R_(2,5,1,3,'#ff5a36')+R_(7,5,1,3,'#ff5a36')+R_(3,6,4,1,'#8a8ea3')+R_(4,7,2,2,'#ffb000')+R_(4,9,2,1,'#ffe066'),
+winter:R_(4,0,2,10,'#4dd4ff')+R_(0,4,10,2,'#4dd4ff')+R_(1,1,2,2,'#9ad0ec')+R_(7,1,2,2,'#9ad0ec')+R_(1,7,2,2,'#9ad0ec')+R_(7,7,2,2,'#9ad0ec')+R_(4,4,2,2,'#fff')+R_(3,1,1,1,'#4dd4ff')+R_(6,1,1,1,'#4dd4ff'),
+gold:R_(0,3,1,2,'#ffb000')+R_(4,1,2,2,'#ffb000')+R_(9,3,1,2,'#ffb000')+R_(0,5,10,3,'#ffb000')+R_(0,8,10,1,'#c08a00')+R_(4,6,2,1,'#ff4f8b')+R_(1,6,1,1,'#4dd4ff')+R_(8,6,1,1,'#4dd4ff')+R_(2,4,1,1,'#ffb000')+R_(7,4,1,1,'#ffb000'),
+neon:R_(2,1,1,1,'#ff2e9a')+R_(7,1,1,1,'#ff2e9a')+R_(3,2,4,1,'#ff2e9a')+R_(2,3,6,1,'#ff2e9a')+R_(1,4,2,1,'#ff2e9a')+R_(4,4,2,1,'#ff2e9a')+R_(7,4,2,1,'#ff2e9a')+R_(0,5,10,1,'#ff2e9a')+R_(0,6,1,2,'#ff2e9a')+R_(2,6,6,1,'#ff2e9a')+R_(9,6,1,2,'#ff2e9a')+R_(2,7,1,1,'#ff2e9a')+R_(7,7,1,1,'#ff2e9a')+R_(3,8,2,1,'#4dd4ff')+R_(5,8,2,1,'#4dd4ff'),
+champion:R_(2,0,2,4,'#ff5a36')+R_(6,0,2,4,'#4dd4ff')+R_(3,4,4,1,'#ffb000')+R_(2,5,6,4,'#ffb000')+R_(3,9,4,1,'#c08a00')+R_(4,6,2,2,'#fff3b0')};
+const THB={classic:'#ff5a36',castle:'#1f5f8a;box-shadow:inset 0 0 0 3px #ffd27a,0 4px 0 #0006',halloween:'#ff7a1a',pirates:'#12131a;box-shadow:inset 0 0 0 3px #f3f1ea,0 4px 0 #0006',space:'#4b2c7a',winter:'#4dd4ff',gold:'#ffb000',neon:'#ff2e9a',champion:'#c08bff'};
+const THF={castle:'background:#e8dcb8;box-shadow:inset 0 0 0 3px #5a3a1e,0 4px 0 #0007'};
+const THLK=R_(3,1,4,1,'#ffb000')+R_(2,2,1,3,'#ffb000')+R_(7,2,1,3,'#ffb000')+R_(1,5,8,5,'#ffb000')+R_(1,5,8,1,'#ffe066')+R_(4,6,2,3,'#12131a');
+const thParts=id=>{const n=t('th_'+id),k=n.indexOf(' ');return[n.slice(0,k),n.slice(k+1)]};
+function applyTheme(){let th=meta.theme||'classic';if(!TH_READY.includes(th)||!thOpen(th))th='classic';CASTLE=th==='castle';HALLO=th==='halloween';document.documentElement.classList.toggle('th-castle',CASTLE);document.documentElement.classList.toggle('th-halloween',HALLO);return th}
+function showThemes(){const cur=applyTheme();$('thTitle').textContent=t('thT');$('thSub').textContent=t('thSub');$('thClose').textContent=t('close');
+$('thGrid').innerHTML=THEMES.map(id=>{const[e,nm]=thParts(id),op=thOpen(id),rd=TH_READY.includes(id),a=thAch(id);
+const st=id===cur?`<span class="pl">${t('thOn')}</span>`:!op&&a?`<span class="pl">🔒 ${achName(a)}</span>`:!rd?`<span class="pl soon">${t('thSoon')}</span>`:`<span class="pl go">${t('thUse')}</span>`;
+return`<button class="thc ${id===cur?'on':''} ${op?'':'lk'}" data-th="${id}" ${op&&rd&&id!==cur?'':'disabled'}><div class="thp tp-${id}"><i class="tcb" style="background:${THB[id]}"></i><div class="tcf ${op?'':'back'}" style="${op&&THF[id]||''}">${SV(op?THI[id]:THLK)}</div></div><b>${nm}</b>${st}</button>`}).join('');
+$('thOv').hidden=false}
+$('thGrid').addEventListener('click',e=>{const b=e.target.closest('.thc');if(!b||b.disabled)return;au();meta.theme=b.dataset.th;store.set('bd_meta',meta);applyTheme();if(S&&S.piles){buildPiles();render()}[660,880].forEach((f,i)=>tone(f,.09,'triangle',.07,0,i*.07));showThemes()});
+$('thB').addEventListener('click',()=>{au();showThemes()});$('thClose').addEventListener('click',()=>$('thOv').hidden=true);
+applyTheme();
+// ---------- preview-only test panel (DEV_TH): put any special column on a chosen column ----------
+if(DEV_TH){const css=document.createElement('style');css.textContent=`#devB{position:fixed;left:6px;top:42%;opacity:.85;z-index:21;width:40px;height:40px;border-radius:10px;border:2px solid #c08bff;background:#2a1d45;font-size:20px;cursor:pointer}
+#devOv{z-index:30}#devOv .box{max-width:420px}#devOv h3{font:12px Silkscreen,monospace;margin:12px 0 6px;color:var(--dim)}.devg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.devg button{background:var(--panel);border:1px solid #3a3c4a;color:var(--ink);border-radius:8px;padding:9px 4px;font:700 13px "Space Grotesk";cursor:pointer}.devg button.on{border-color:#5ee6a0;color:#5ee6a0}`;document.head.appendChild(css);
+document.body.insertAdjacentHTML('beforeend','<button id="devB" title="Test">🧪</button><div class="ov" id="devOv" hidden><div class="box"><h2>🧪 Test</h2><h3 id="devCL"></h3><div class="devg" id="devC"></div><h3 id="devOL"></h3><div class="devg" id="devO"></div><h3 id="devTL"></h3><div class="devg" id="devT"></div><h3 id="devDL"></h3><div class="devg" id="devD"></div><button class="btn" id="devX" style="margin-top:14px"></button></div></div>');
+let dc=0;const it=lang==='it';const OBN={lock:it?'Lucchetto':'Lock',target:it?'Bersaglio':'Target',crack:it?'Crepa':'Crack',curse:it?'Maledetta':'Cursed',parity:it?'Pari/Dispari':'Even/Odd',works:it?'Lavori':'Roadworks',lava:'Lava',gold:it?'Oro':'Gold',fog:it?'Nebbia':'Fog',clear:it?'✕ Pulisci':'✕ Clear'};
+const clr=p=>{delete p.ob;delete p.n;delete p.target;delete p.par;delete p.wk;p.fog=0};
+function devR(){const n=S.piles.length;$('devCL').textContent=it?'Colonna':'Column';$('devOL').textContent=it?'Colonna speciale':'Special column';$('devTL').textContent=it?'Tema':'Theme';$('devDL').textContent=it?'Sfide di oggi':'Daily';$('devD').innerHTML=`<button data-d="win">${it?'Completa tutte':'Complete all'}</button><button data-d="next">${it?'Giorno dopo':'Next day'}</button><button data-d="days">${it?'+9 giornate':'+9 days'}</button>`;$('devX').textContent=t('close');
+$('devC').innerHTML=S.piles.map((_,k)=>`<button data-c="${k}" class="${k===dc?'on':''}">${k+1}</button>`).join('');
+$('devO').innerHTML=Object.keys(OBN).map(k=>`<button data-o="${k}">${OBN[k]}</button>`).join('');
+$('devT').innerHTML=TH_READY.map(k=>`<button data-t="${k}" class="${(meta.theme||'classic')===k?'on':''}">${t('th_'+k)}</button>`).join('')}
+$('devB').addEventListener('click',()=>{if(!S||!S.piles)return;dc=Math.min(dc,S.piles.length-1);devR();$('devOv').hidden=false});
+$('devX').addEventListener('click',()=>$('devOv').hidden=true);
+$('devOv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.c){dc=+b.dataset.c;devR();return}
+if(b.dataset.d){const q=D();if(b.dataset.d==='win')q.ids.forEach(id=>{const d=dDef(id);dSet(d.k,d.g,false)});if(b.dataset.d==='next'){DOFF++;D();updChB()}if(b.dataset.d==='days'){ach.st.days=AST('days')+9;achSave();achCheck()}$('devOv').hidden=true;return}
+if(b.dataset.t){meta.theme=b.dataset.t;store.set('bd_meta',meta);applyTheme();render();devR();return}
+const o=b.dataset.o;if(!o)return;const p=S.piles[dc];
+if(o==='gold'){S.gold=S.gold===dc?-1:dc}else if(o==='fog'){clr(p);p.fog=4}else{S.piles.forEach(q=>{if(q.ob)clr(q)});clr(p);if(o!=='clear')setOb(p,o)}
+$('devOv').hidden=true;render()})}
+$('chB').addEventListener('click',()=>{au();showAch()});$('achList').addEventListener('click',e=>{const b=e.target.closest('[data-dc]');if(b)dlyClaim(b.dataset.dc,b)});
+setInterval(()=>{if($('achOv').hidden)return;if(!dly||dly.day!==dayKey()){showAch();updChB();return}const e=$('dlyLeft');if(e)e.textContent=t('dlyNew').replace('{t}',dlyLeft())},30000);$('achClose').addEventListener('click',()=>$('achOv').hidden=true);
 S={round:1,score:0,hearts:3,perks:{},combo:1};startRound();showMenu();
 }
 </script>
